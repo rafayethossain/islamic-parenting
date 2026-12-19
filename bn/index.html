@@ -9,6 +9,7 @@
     <!-- PWA -->
     <link rel="manifest" href="../manifest.webmanifest">
     <meta name="theme-color" content="#245240">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     
     <!-- Fonts -->
@@ -18,228 +19,23 @@
     
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
-    
-    <style>
-        :root {
-            --card-parenting: #e8f4f0;
-            --card-salat: #fff9e6;
-            --card-siyam: #f0f4ff;
-            --card-locked: #f5f5f5;
-        }
-
-        body.hub-page {
-            background-color: var(--bg-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 2rem;
-        }
-
-        .hub-container {
-            max-width: 1100px;
-            width: 100%;
-            margin: 0 auto;
-            text-align: center;
-            animation: fadeIn 0.8s ease-out;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .hub-header {
-            margin-bottom: 4rem;
-        }
-
-        .hub-header h1 {
-            font-size: clamp(2.5rem, 8vw, 4rem);
-            margin-bottom: 1rem;
-            letter-spacing: -1px;
-        }
-
-        .hub-header .tagline {
-            font-family: var(--font-ui);
-            text-transform: uppercase;
-            font-size: 0.85rem;
-            letter-spacing: 3px;
-            color: #7A5A1A;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .hub-header p.intro-text {
-            font-size: 1.3rem;
-            color: var(--text-color);
-            opacity: 0.85;
-            max-width: 650px;
-            margin: 0 auto;
-            line-height: 1.6;
-        }
-
-        .module-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 2.5rem;
-            margin-top: 2rem;
-        }
-
-        .module-card {
-            background-color: var(--white);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 3rem 2rem;
-            display: flex;
-            flex-direction: column;
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-            text-decoration: none;
-            color: inherit;
-            position: relative;
-            overflow: hidden;
-            text-align: left;
-        }
-
-        .module-card::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 6px;
-            background: var(--accent-green);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .module-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
-            border-color: var(--accent-green);
-        }
-
-        .module-card:hover::after {
-            opacity: 1;
-        }
-
-        .module-card.parenting { background-color: var(--card-parenting); }
-        .module-card.salat { background-color: var(--card-salat); }
-        .module-card.siyam { background-color: var(--card-siyam); }
-        
-        .module-card.salat::after { background: var(--accent-gold); }
-        .module-card.salat:hover { border-color: var(--accent-gold); }
-
-        .module-card.siyam::after { background: #4a90e2; }
-        .module-card.siyam:hover { border-color: #4a90e2; }
-
-        .module-card h3 {
-            margin-top: 0;
-            font-size: 1.8rem;
-            margin-bottom: 1rem;
-        }
-
-        .module-card p {
-            font-size: 1.05rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-            flex-grow: 1;
-        }
-
-        .card-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-family: var(--font-ui);
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        .start-btn {
-            color: var(--accent-green);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: gap 0.2s;
-        }
-
-        .module-card.salat .start-btn { color: #7A5A1A; }
-
-        .module-card:hover .start-btn {
-            gap: 0.8rem;
-        }
-
-        .lang-toggle {
-            margin-top: 4rem;
-        }
-
-        .lang-btn {
-            display: inline-block;
-            padding: 0.9rem 2rem;
-            border: 2px solid #8A6420;
-            color: #7A5A1A;
-            text-decoration: none;
-            border-radius: 50px;
-            font-family: var(--font-ui);
-            font-weight: 700;
-            font-size: 0.95rem;
-            min-height: 48px;
-            transition: all 0.3s;
-        }
-
-        .lang-btn:hover {
-            background: var(--accent-gold);
-            color: white;
-        }
-
-        /* Dark Mode adjustments for cards */
-        body.dark-mode .module-card.parenting { background-color: #1a2a24; }
-        body.dark-mode .module-card.salat { background-color: #2a261a; }
-        body.dark-mode .module-card.siyam { background-color: #1a1e2a; }
-        body.dark-mode .module-card { background-color: var(--dark-white); }
-            /* Mobile-First Refinements */
-        @media (max-width: 600px) {
-            .hub-container {
-                padding: 2rem 1rem;
-            }
-            .hub-header {
-                margin-bottom: 2.5rem;
-            }
-            .hub-header h1 {
-                font-size: 2.2rem;
-            }
-            .hub-header p.intro-text {
-                font-size: 1.1rem;
-            }
-            .module-grid {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-            .module-card {
-                padding: 2rem 1.5rem;
-            }
-            .module-card h3 {
-                font-size: 1.5rem;
-            }
-            body.hub-page {
-                align-items: flex-start; /* Better for scrolling on short screens */
-                padding-top: 3rem;
-            }
-        }
-        </style>
 </head>
 <body class="hub-page">
 
     <div class="hub-container" id="main-content">
+        <main>
         <header class="hub-header">
             <span class="tagline">ডিজিটাল স্যাঙ্কচুয়ারি</span>
             <h1>জান্নাতের সন্তান</h1>
             <p class="intro-text">আধুনিক যুগে তারবিয়াত, চরিত্র গঠন এবং আধ্যাত্মিক স্থিতিস্থাপকতার জন্য একটি চিরসবুজ প্রফেটিক ব্লু-প্রিন্ট।</p>
         </header>
 
+        <h2 class="sr-only">শিক্ষামূলক মডিউলসমূহ</h2>
         <div class="module-grid">
             <!-- Parenting Module -->
             <a href="parenting/index.html" class="module-card parenting">
+
+                <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 11c0-3 2.5-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5z"/></svg></div>
                 <h3>প্যারেন্টিং ব্লু-প্রিন্ট</h3>
                 <p>রিফক এবং তারবিয়াতের প্রফেটিক পদ্ধতির মাধ্যমে সত্যবাদী, দায়িত্বশীল এবং মানসিকভাবে শক্তিশালী সন্তান গড়ে তুলুন।</p>
                 <div class="card-footer">
@@ -250,6 +46,8 @@
 
             <!-- Salat Module -->
             <a href="salat/index.html" class="module-card salat">
+
+                <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21v-7l7-5 7 5v7"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M12 3v3"/><path d="M10.5 4.5h3"/></svg></div>
                 <h3>সালাত শিক্ষা</h3>
                 <p>সালাতকে একটি বোঝা নয়, বরং আল্লাহর সাথে একটি আনন্দময় কথোপকথনে রূপান্তর করুন। ৭-১০ বছর বয়সীদের জন্য একটি বিশেষ টুলকিট।</p>
                 <div class="card-footer">
@@ -260,6 +58,8 @@
 
             <!-- Siyam Module -->
             <a href="siyam/index.html" class="module-card siyam">
+
+                <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/><path d="M17 4l.6 1.4L19 6l-1.4.6L17 8l-.6-1.4L15 6l1.4-.6z"/></svg></div>
                 <h3>সিয়াম ও রমজান</h3>
                 <p>রমজানের আধ্যাত্মিক ফসলের জন্য কচি হৃদয়কে প্রস্তুত করা। রোজার মাধ্যমে ধৈর্য ও কৃতজ্ঞতা বোধ জাগ্রত করা।</p>
                 <div class="card-footer">
@@ -272,8 +72,10 @@
         <div class="lang-toggle">
             <a href="../en/index.html" class="lang-btn">View English Version</a>
         </div>
+        </main>
 
         <hr style="margin: 4rem auto 0; max-width: 200px; border: none; border-top: 2px solid var(--accent-gold); opacity: 0.3;">
+        </main>
 
         <footer class="main-footer">
             <div class="footer-content">

@@ -1,3 +1,9 @@
 # Python cache (QA scripts in tasks/)
 __pycache__/
 *.pyc
+
+# Generated QA artifacts (regenerate with scripts in tasks/)
+tasks/axe_report.json
+tasks/browser_qa_report.json
+tasks/_*_out.txt
+tasks/qa-shots/

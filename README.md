@@ -74,6 +74,11 @@ To ensure users receive the latest content updates, follow these steps after mak
 - **version.json**: Acts as the remote source of truth; specifically excluded from Service Worker caching.
 - **Immediate Activation**: New Service Workers take control immediately upon installation using `skipWaiting` and `clients.claim`.
 
+## 📝 Changelog
+
+- **1.0.22 / jannah-toolkit-v27 (2026-12-19)** — UI/UX pass 3: hub inline styles consolidated into shared CSS; headless-browser QA across all 74 pages (370 loads, no overflow or console errors) with fixes to the EN Salat diagram, parenting font link, toolkit grids, and Ramadan tracker scroll/labels; axe WCAG audit clean on all pages (light + dark) including hub landmarks, heading order, and dark-mode contrast; SVG icons on hub cards and mobile-readable diagram steps; favicons on every page. QA scripts live in `tasks/` (`browser_qa.mjs`, `axe_check.mjs`, `heading_audit.py`).
+- **1.0.21 / jannah-toolkit-v26 (2026-04-27)** — UI/UX pass 2: WCAG control-border tokens, content recovery for stripped punctuation, Bengali typography/meta checks, SW precache correction.
+
 ## 🚀 Deployment
 Hosted on GitHub Pages at [https://rafayethossain.github.io/islamic-parenting](https://rafayethossain.github.io/islamic-parenting).
 

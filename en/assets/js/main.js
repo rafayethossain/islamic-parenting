@@ -291,7 +291,7 @@
             container.className = 'habit-tracker-container';
             container.innerHTML = `
                 <div class="habit-header">
-                    <h4>Barakah Tracker</h4>
+                    <h3>Barakah Tracker</h3>
                     <span id="streak-count">🔥 ${this.getStreak(habits)}</span>
                 </div>
                 <div class="habit-grid" id="habit-grid"></div>

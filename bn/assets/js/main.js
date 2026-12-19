@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
             container.className = 'habit-tracker-container';
             container.innerHTML = `
                 <div class="habit-header">
-                    <h4>বারাকাহ ট্র্যাকার</h4>
+                    <h3>বারাকাহ ট্র্যাকার</h3>
                     <span id="streak-count">🔥 ${this.getStreak(habits)}</span>
                 </div>
                 <div class="habit-grid" id="habit-grid"></div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jannah-toolkit-v26';
+const CACHE_NAME = 'jannah-toolkit-v27';
 
 const ASSETS = [
     './',
@@ -20,8 +20,11 @@ const ASSETS = [
     './bn/assets/js/ambient.js',
     './en/assets/icons/icon-192.png',
     './en/assets/icons/icon-512.png',
+    './en/assets/icons/favicon-32.png',
     './bn/assets/icons/icon-192.png',
     './bn/assets/icons/icon-512.png',
+    './bn/assets/icons/favicon-32.png',
+    './favicon.ico',
     'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap',
     'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap'
 ];
