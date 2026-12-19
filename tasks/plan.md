@@ -99,7 +99,7 @@ Deliver a mobile-first, readable, premium-humane UI that meets WCAG 2.2 AA, keep
 | 27 | Final mobile QA on real-device sizes (320/360/390/414) | Dev | QA notes | Done (headless Chrome) — 320/375/768/1024/1440 at 0 overflow; real-device pass still recommended |
 | 28 | Clean up dead/duplicate styles and document decisions | Dev | CSS/notes | Done — hub inline styles consolidated; QA scripts + harness documented in `tasks/`; generated reports git-ignored |
 | 29 | Release: bump version/cache, update README changelog notes | Dev | version/sw/README | Done — `1.0.22` / `jannah-toolkit-v27`; README changelog added |
-| 30 | Post-release verification on GitHub Pages | Dev | Live checklist | In progress — verify live `version.json`/`sw.js`/CSS after push |
+| 30 | Post-release verification on GitHub Pages | Dev | Live checklist | Done — live `version.json` shows `1.0.22` / `jannah-toolkit-v27`; live `sw.js`, EN CSS and hub contain the pass-3 changes (verified 2026-12-19) |
 
 ## Added scope (user request, 2026-04-27)
 - **Modern Bengali fonts:** use `Noto Sans Bengali` (UI/body) + `Noto Serif Bengali` (headings) with `Hind Siliguri` fallback; mobile-readable sizes/line-height.

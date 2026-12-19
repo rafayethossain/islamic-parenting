@@ -69,5 +69,5 @@ Last updated: 2026-12-19 (pass 3)
 - [ ] Human Bengali proofreading pass for wording/style nuances (beyond encoding/mojibake fixes)
 - [ ] Lighthouse run + manual keyboard/screen-reader walk-through (headless axe is clean)
 - [ ] Offline/update-toast behavior test in a real browser (SW precache list is verified statically)
-- [ ] PWA update-flow verification on live GitHub Pages after deploy
-- [ ] Commit/push (deploy) — in progress with pass 3
+- [x] PWA update-flow verification on live GitHub Pages after deploy — live `version.json` = `1.0.22` / `jannah-toolkit-v27`; live `sw.js`/CSS/hub verified (2026-12-19)
+- [x] Commit/push (deploy) — `29d821d` on `main`, synced with `origin/main`
