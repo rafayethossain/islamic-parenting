@@ -1,0 +1,3 @@
+# Python cache (QA scripts in tasks/)
+__pycache__/
+*.pyc

@@ -106,12 +106,12 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.appendChild(badge);
             setTimeout(() => badge.remove(), 5000);
             
-            if (window.navigator.vibrate) window.navigator.vibrate([100, 50, 100]);
+            if (window.navigator.vibrate && !prefersReducedMotion()) window.navigator.vibrate([100, 50, 100]);
         },
 
         showCompletionToast(id) {
             console.log("Completed:", id);
-            if (window.navigator.vibrate) window.navigator.vibrate(50);
+            if (window.navigator.vibrate && !prefersReducedMotion()) window.navigator.vibrate(50);
         },
 
         checkAndAwardInitial() {
@@ -121,6 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const SwipeNavigator = {
         startX: 0,
         endX: 0,
@@ -182,7 +183,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.add('sanctuary-mode');
             localStorage.setItem('sanctuary_mode', 'active');
             document.querySelector('.sanctuary-toggle').innerHTML = '👁️ ইন্টারফেস দেখান';
-            if (window.navigator.vibrate) window.navigator.vibrate(10);
+            if (window.navigator.vibrate && !prefersReducedMotion()) window.navigator.vibrate(10);
         },
 
         disable() {
@@ -259,7 +260,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 feedbackEl.style.display = 'block';
                 feedbackEl.style.borderLeftColor = 'var(--accent-green)';
                 feedbackEl.innerHTML = `<strong>চমৎকার!</strong><br>${option.feedback}`;
-                if (window.navigator.vibrate) window.navigator.vibrate([50, 30, 50]);
+                if (window.navigator.vibrate && !prefersReducedMotion()) window.navigator.vibrate([50, 30, 50]);
                 
                 // Mark chapter as fully "interactively" complete
                 ProgressManager.save(id + '-quiz');
@@ -268,7 +269,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 feedbackEl.style.display = 'block';
                 feedbackEl.style.borderLeftColor = '#e57373';
                 feedbackEl.innerHTML = `<strong>আবার ভাবুন...</strong><br>${option.feedback}<br><br><button onclick="location.reload()" style="background:none; border:none; color:var(--accent-gold); cursor:pointer; font-weight:700; text-decoration:underline;">আবার চেষ্টা করুন</button>`;
-                if (window.navigator.vibrate) window.navigator.vibrate(200);
+                if (window.navigator.vibrate && !prefersReducedMotion()) window.navigator.vibrate(200);
             }
         }
     };
@@ -333,7 +334,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             if (habits[dateStr]) {
                 ParticleEffect.burst(window.innerWidth / 2, window.innerHeight / 2);
-                if (window.navigator.vibrate) window.navigator.vibrate([50, 30, 50]);
+                if (window.navigator.vibrate && !prefersReducedMotion()) window.navigator.vibrate([50, 30, 50]);
             }
         },
 
@@ -355,6 +356,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const ParticleEffect = {
         burst(x, y) {
+            if (prefersReducedMotion()) return;
             for (let i = 0; i < 20; i++) {
                 const p = document.createElement('div');
                 p.className = 'particle';
@@ -388,7 +390,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- End Phase 3 ---
 
     // 0. Save Language Preference
-    localStorage.setItem('preferredLang', 'bn');
+    localStorage.setItem('preferredLanguage', 'bn');
+    localStorage.setItem('preferredLang', 'bn'); // legacy key
 
     // 1. Reading Progress Bar & Back to Top
     const backToTopBtn = document.createElement('button');
@@ -451,10 +454,19 @@ document.addEventListener('DOMContentLoaded', () => {
         overlay.classList.remove('active');
     });
 
-    // 2.6 Active Link ARIA
+    // 2.6 Active Link ARIA + skip link/main id
     const activeLink = document.querySelector('.sidebar-nav a.active');
     if (activeLink) {
         activeLink.setAttribute('aria-current', 'page');
+    }
+    const main = document.querySelector('main.main-content') || document.querySelector('.hub-container');
+    if (main && !main.id) main.id = 'main-content';
+    if (main && !document.querySelector('.skip-link')) {
+        const skip = document.createElement('a');
+        skip.className = 'skip-link';
+        skip.href = '#main-content';
+        skip.textContent = document.documentElement.lang === 'bn' ? 'মূল কনটেন্টে যান' : 'Skip to content';
+        document.body.insertBefore(skip, document.body.firstChild);
     }
 
     if (currentTheme === 'dark') {
@@ -627,3 +639,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+

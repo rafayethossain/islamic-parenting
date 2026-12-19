@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jannah-toolkit-v22';
+const CACHE_NAME = 'jannah-toolkit-v26';
 
 const ASSETS = [
     './',
@@ -16,11 +16,13 @@ const ASSETS = [
     './bn/assets/css/style.css',
     './en/assets/js/main.js',
     './bn/assets/js/main.js',
+    './en/assets/js/ambient.js',
+    './bn/assets/js/ambient.js',
     './en/assets/icons/icon-192.png',
     './en/assets/icons/icon-512.png',
     './bn/assets/icons/icon-192.png',
     './bn/assets/icons/icon-512.png',
-    'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap',
+    'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap',
     'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap'
 ];
 
@@ -45,11 +47,14 @@ const salatModules = [
 ];
 
 salatModules.forEach(mod => {
-    ASSETS.push(`./en/salat/${mod}`);
+    // EN salat currently has modules 01-09 only
+    if (!(mod === 'module-10.html')) ASSETS.push(`./en/salat/${mod}`);
     ASSETS.push(`./bn/salat/${mod}`);
 });
 
 // Siyam modules
+// EN siyam currently has modules 01-09 + quick-toolkit + tracker.
+// BN siyam has modules 01-10 + quick-toolkit + tracker + template-siyam.
 const siyamModules = [
     'module-01.html', 'module-02.html', 'module-03.html', 
     'module-04.html', 'module-05.html', 'module-06.html', 
@@ -58,9 +63,12 @@ const siyamModules = [
 ];
 
 siyamModules.forEach(mod => {
-    ASSETS.push(`./en/siyam/${mod}`);
+    if (!(mod === 'module-10.html')) ASSETS.push(`./en/siyam/${mod}`);
     ASSETS.push(`./bn/siyam/${mod}`);
 });
+
+// BN-only siyam extras
+ASSETS.push('./bn/siyam/template-siyam.html');
 
 self.addEventListener('install', event => {
     self.skipWaiting(); // Force the waiting service worker to become the active service worker
@@ -77,8 +85,12 @@ self.addEventListener('install', event => {
 });
 
 self.addEventListener('fetch', event => {
-    // Skip cross-origin requests
-    if (!event.request.url.startsWith(self.location.origin)) return;
+    if (event.request.method !== 'GET') return;
+    const url = new URL(event.request.url);
+    const isSameOrigin = url.origin === self.location.origin;
+    const isFont = url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
+    // Skip unrelated cross-origin requests
+    if (!isSameOrigin && !isFont) return;
 
     // EXCLUDE version.json from cache - always Network First
     if (event.request.url.includes('version.json')) {

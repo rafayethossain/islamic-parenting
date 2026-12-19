@@ -8,7 +8,7 @@
     
     <!-- PWA -->
     <link rel="manifest" href="../manifest.webmanifest">
-    <meta name="theme-color" content="#2E5A47">
+    <meta name="theme-color" content="#245240">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     
     <!-- Fonts -->
@@ -64,7 +64,7 @@
             text-transform: uppercase;
             font-size: 0.85rem;
             letter-spacing: 3px;
-            color: var(--accent-gold);
+            color: #7A5A1A;
             font-weight: 700;
             margin-bottom: 1rem;
             display: block;
@@ -163,7 +163,7 @@
             transition: gap 0.2s;
         }
 
-        .module-card.salat .start-btn { color: #856404; }
+        .module-card.salat .start-btn { color: #7A5A1A; }
 
         .module-card:hover .start-btn {
             gap: 0.8rem;
@@ -175,14 +175,15 @@
 
         .lang-btn {
             display: inline-block;
-            padding: 0.8rem 2rem;
-            border: 2px solid var(--accent-gold);
-            color: var(--accent-gold);
+            padding: 0.9rem 2rem;
+            border: 2px solid #8A6420;
+            color: #7A5A1A;
             text-decoration: none;
             border-radius: 50px;
             font-family: var(--font-ui);
-            font-weight: 600;
-            font-size: 0.9rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            min-height: 48px;
             transition: all 0.3s;
         }
 
@@ -229,7 +230,7 @@
 </head>
 <body class="hub-page">
 
-    <div class="hub-container">
+    <div class="hub-container" id="main-content">
         <header class="hub-header">
             <span class="tagline">The Digital Sanctuary</span>
             <h1>Raising Children of Jannah</h1>
@@ -239,30 +240,33 @@
         <div class="module-grid">
             <!-- Parenting Module -->
             <a href="parenting/index.html" class="module-card parenting">
+                <div class="card-icon" aria-hidden="true"></div>
                 <h3>Parenting Blueprint</h3>
                 <p>Nurturing honest, responsible, and emotionally resilient children through the Prophetic methodology of Rifq and Tarbiyah.</p>
                 <div class="card-footer">
-                    <span style="opacity: 0.7;">8 Pillars • Complete Guide</span>
+                    <span class="card-meta">8 Pillars • Complete Guide</span>
                     <span class="start-btn">Begin Journey <span>→</span></span>
                 </div>
             </a>
 
             <!-- Salat Module -->
             <a href="salat/index.html" class="module-card salat">
+                <div class="card-icon" aria-hidden="true"></div>
                 <h3>Prayer Training</h3>
                 <p>Transforming Salat from a duty into a joyful conversation with Allah. A child-centric toolkit for 7-10 year olds.</p>
                 <div class="card-footer">
-                    <span style="opacity: 0.7;">8 Modules • Interactive</span>
+                    <span class="card-meta">9 Modules • Interactive</span>
                     <span class="start-btn">Explore Salat <span>→</span></span>
                 </div>
             </a>
 
             <!-- Siyam Module -->
             <a href="siyam/index.html" class="module-card siyam">
+                <div class="card-icon" aria-hidden="true"></div>
                 <h3>Fasting & Siyam</h3>
                 <p>Preparing young hearts for the spiritual harvest of Ramadan. Nurturing patience and gratitude through fasting.</p>
                 <div class="card-footer">
-                    <span style="opacity: 0.7;">8 Modules • With Tracker</span>
+                    <span class="card-meta">9 Modules • With Tracker</span>
                     <span class="start-btn">Explore Siyam <span>→</span></span>
                 </div>
             </a>
@@ -286,6 +290,7 @@
     <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
 
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/ambient.js" defer></script>
     <script>
         // Save preference when user visits English hub
         localStorage.setItem('preferredLanguage', 'en');

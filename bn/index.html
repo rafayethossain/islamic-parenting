@@ -8,13 +8,13 @@
     
     <!-- PWA -->
     <link rel="manifest" href="../manifest.webmanifest">
-    <meta name="theme-color" content="#2E5A47">
+    <meta name="theme-color" content="#245240">
     <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
     
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
@@ -64,7 +64,7 @@
             text-transform: uppercase;
             font-size: 0.85rem;
             letter-spacing: 3px;
-            color: var(--accent-gold);
+            color: #7A5A1A;
             font-weight: 700;
             margin-bottom: 1rem;
             display: block;
@@ -163,7 +163,7 @@
             transition: gap 0.2s;
         }
 
-        .module-card.salat .start-btn { color: #856404; }
+        .module-card.salat .start-btn { color: #7A5A1A; }
 
         .module-card:hover .start-btn {
             gap: 0.8rem;
@@ -175,14 +175,15 @@
 
         .lang-btn {
             display: inline-block;
-            padding: 0.8rem 2rem;
-            border: 2px solid var(--accent-gold);
-            color: var(--accent-gold);
+            padding: 0.9rem 2rem;
+            border: 2px solid #8A6420;
+            color: #7A5A1A;
             text-decoration: none;
             border-radius: 50px;
             font-family: var(--font-ui);
-            font-weight: 600;
-            font-size: 0.9rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            min-height: 48px;
             transition: all 0.3s;
         }
 
@@ -229,7 +230,7 @@
 </head>
 <body class="hub-page">
 
-    <div class="hub-container">
+    <div class="hub-container" id="main-content">
         <header class="hub-header">
             <span class="tagline">ডিজিটাল স্যাঙ্কচুয়ারি</span>
             <h1>জান্নাতের সন্তান</h1>
@@ -242,7 +243,7 @@
                 <h3>প্যারেন্টিং ব্লু-প্রিন্ট</h3>
                 <p>রিফক এবং তারবিয়াতের প্রফেটিক পদ্ধতির মাধ্যমে সত্যবাদী, দায়িত্বশীল এবং মানসিকভাবে শক্তিশালী সন্তান গড়ে তুলুন।</p>
                 <div class="card-footer">
-                    <span style="opacity: 0.7;">৮টি স্তম্ভ • পূর্ণাঙ্গ গাইড</span>
+                    <span class="card-meta">৮টি স্তম্ভ • পূর্ণাঙ্গ গাইড</span>
                     <span class="start-btn">যাত্রা শুরু করুন <span>→</span></span>
                 </div>
             </a>
@@ -252,7 +253,7 @@
                 <h3>সালাত শিক্ষা</h3>
                 <p>সালাতকে একটি বোঝা নয়, বরং আল্লাহর সাথে একটি আনন্দময় কথোপকথনে রূপান্তর করুন। ৭-১০ বছর বয়সীদের জন্য একটি বিশেষ টুলকিট।</p>
                 <div class="card-footer">
-                    <span style="opacity: 0.7;">৯টি মডিউল • ইন্টারঅ্যাক্টিভ</span>
+                    <span class="card-meta">১০টি মডিউল • ইন্টারঅ্যাক্টিভ</span>
                     <span class="start-btn">সালাত শিখুন <span>→</span></span>
                 </div>
             </a>
@@ -262,7 +263,7 @@
                 <h3>সিয়াম ও রমজান</h3>
                 <p>রমজানের আধ্যাত্মিক ফসলের জন্য কচি হৃদয়কে প্রস্তুত করা। রোজার মাধ্যমে ধৈর্য ও কৃতজ্ঞতা বোধ জাগ্রত করা।</p>
                 <div class="card-footer">
-                    <span style="opacity: 0.7;">৮টি মডিউল • ট্র্যাকারসহ</span>
+                    <span class="card-meta">১০টি মডিউল • ট্র্যাকারসহ</span>
                     <span class="start-btn">সিয়াম শিখুন <span>→</span></span>
                 </div>
             </a>
@@ -288,6 +289,7 @@
     <button class="theme-toggle" id="theme-btn" aria-label="ডার্ক মোড পরিবর্তন করুন">🌓</button>
 
     <script src="assets/js/main.js"></script>
+    <script src="assets/js/ambient.js" defer></script>
     <script>
         // Save preference when user visits Bengali hub
         localStorage.setItem('preferredLanguage', 'bn');
