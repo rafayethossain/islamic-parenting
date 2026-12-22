@@ -108,4 +108,5 @@ Last updated: 2026-12-20 (FTR Wave 1)
 - [x] FTR-18 (D-06): closure gates assigned to the owner; plan remains "Not complete" until human/live evidence exists
 - [x] Gates: static 74/74, meta 0, heading 0, typo 0, contrast 25/25, smoke 19/19, question-mark guard 0, browser QA 370 loads + 56 interaction probes 0 issues, axe 150 runs 0 violations, PWA QA 46 checks 0 issues, `ftr_audit.py --strict` 0 flags
 - [x] Release bumped with `update-version.ps1`: `1.0.26` / `jannah-toolkit-v31`
+- [x] CI fix + ambient WebGL guard after the first QA runs failed on the runner: release `1.0.27` / `jannah-toolkit-v32`
 - [ ] Commit/push/deploy (not requested yet)

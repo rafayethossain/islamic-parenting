@@ -9,6 +9,13 @@
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = navigator.connection && navigator.connection.saveData;
   if (reduce || saveData) return;
+  const webglSupported = (() => {
+    try {
+      const probe = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (probe.getContext('webgl2') || probe.getContext('webgl')));
+    } catch { return false; }
+  })();
+  if (!webglSupported) return;
 
   const canvas = document.createElement('canvas');
   canvas.id = 'ambient-canvas';
@@ -32,7 +39,15 @@
     try { THREE = await load(); } catch { canvas.remove(); return; }
     if (!THREE || !canvas.getContext) { canvas.remove(); return; }
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' });
+    const renderer = (() => {
+      try {
+        return new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: 'low-power' });
+      } catch {
+        canvas.remove();
+        return null;
+      }
+    })();
+    if (!renderer) return;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
     camera.position.z = 18;
