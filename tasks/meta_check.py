@@ -38,7 +38,9 @@ def main():
             issues.append((rel, 'missing/empty meta description'))
 
         tc = re.search(r'<meta\s+name="theme-color"\s+content="([^"]*)"', s, re.I)
-        if tc and tc.group(1).strip().lower() != THEME:
+        if not tc:
+            issues.append((rel, f'missing meta theme-color (expected {THEME})'))
+        elif tc.group(1).strip().lower() != THEME.lower():
             issues.append((rel, f'theme-color {tc.group(1)} != {THEME}'))
 
     for title, where in titles.items():

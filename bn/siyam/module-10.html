@@ -35,81 +35,9 @@
     
     <!-- Styles -->
     <link rel="stylesheet" href="../assets/css/style.css">
-    <style>
-        .toolkit-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 25px;
-            margin: 2rem 0;
-        }
-        .toolkit-card {
-            background: var(--card-bg);
-            border-radius: 15px;
-            padding: 25px;
-            border-bottom: 4px solid var(--accent-gold);
-            transition: transform 0.3s ease;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-        }
-        .toolkit-card:hover {
-            transform: translateY(-5px);
-        }
-        .toolkit-icon {
-            font-size: 2.5rem;
-            margin-bottom: 15px;
-            text-align: center;
-        }
-        .toolkit-card h3 {
-            margin: 10px 0;
-            color: var(--primary-color);
-            text-align: center;
-            font-size: 1.25rem;
-        }
-        .arabic-text {
-            font-size: 1.4rem;
-            color: var(--primary-color);
-            margin: 15px 0;
-            text-align: center;
-            direction: rtl;
-            line-height: 1.8;
-        }
-        .translation-box {
-            background: rgba(184, 134, 11, 0.05);
-            padding: 15px;
-            border-radius: 10px;
-            font-size: 0.95rem;
-            margin-top: 10px;
-        }
-        .reference {
-            font-size: 0.8rem;
-            color: var(--text-light);
-            margin-top: 10px;
-            text-align: right;
-            font-style: italic;
-        }
-        .dhikr-set {
-            list-style: none;
-            padding: 0;
-        }
-        .dhikr-item {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-            border-bottom: 1px dashed var(--border-color);
-        }
-        .dhikr-item:last-child {
-            border-bottom: none;
-        }
-        .time-tag {
-            background: var(--accent-gold);
-            color: white;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
-        }
-    </style>
+    
 </head>
-<body>
+<body class="module-10-page">
 
     <div id="progress-container"><div id="progress-bar"></div></div>
 
@@ -158,7 +86,7 @@
                     <div class="toolkit-card">
                         <div class="toolkit-icon">🌅</div>
                         <h3 aria-level="2">১. দিনের শুরুতে বরকতের দোয়া</h3>
-                        <p class="arabic-text">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا</p>
+                        <p class="arabic-text"><span lang="ar" dir="rtl">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا</span></p>
                         <div class="translation-box">
                             <strong>উচ্চারণ:</strong> আল্লাহুম্মা ইন্নি আস'আলুকা ইলমান নাফি'আ, ওয়া রিযকান তাইয়্যিবা, ওয়া আমালান মুতাকাব্বালা।<br>
                             <strong>অর্থ:</strong> হে আল্লাহ, আমি আপনার কাছে উপকারী জ্ঞান, পবিত্র রিজিক এবং কবুলযোগ্য আমল প্রার্থনা করছি।
@@ -170,7 +98,7 @@
                     <div class="toolkit-card">
                         <div class="toolkit-icon">🚪</div>
                         <h3>২. আল্লাহর নিরাপত্তায় সারাদিন</h3>
-                        <p class="arabic-text">بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</p>
+                        <p class="arabic-text"><span lang="ar" dir="rtl">بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</span></p>
                         <div class="translation-box">
                             <strong>উচ্চারণ:</strong> বিসমিল্লাহি, তাওয়াক্কালতু আলাল্লাহ, ওয়া লা হাওলা ওয়া লা কুউওয়াতা ইল্লা বিল্লাহ।<br>
                             <strong>অর্থ:</strong> আল্লাহর নামে (বের হচ্ছি), আমি আল্লাহর উপর ভরসা করলাম। আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই।
@@ -182,7 +110,7 @@
                     <div class="toolkit-card">
                         <div class="toolkit-icon">💧</div>
                         <h3>৩. জান্নাতের দরজা খোলার আমল</h3>
-                        <p class="arabic-text">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِিকَ لَهُ، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِিকَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</p>
+                        <p class="arabic-text"><span lang="ar" dir="rtl">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِ</span>িক<span lang="ar" dir="rtl">َ لَهُ، وَأَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِ</span>িক<span lang="ar" dir="rtl">َ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ</span></p>
                         <div class="translation-box">
                             <strong>উচ্চারণ:</strong> আশহাদু আন লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারিকা লাহ, ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসুলুহ।<br>
                             <strong>অর্থ:</strong> আমি সাক্ষ্য দিচ্ছি যে, আল্লাহ ছাড়া কোনো সত্য ইলাহ নেই, তিনি এক, তাঁর কোনো শরিক নেই। এবং মুহাম্মদ (সাঃ) তাঁর বান্দা ও রাসুল।
@@ -206,7 +134,7 @@
                         <div class="toolkit-icon">📿</div>
                         <h3>৫. ক্ষমা প্রার্থনার শ্রেষ্ঠ দোয়া</h3>
                         <p><strong>সায়্যিদুল ইস্তিগফার:</strong> ফজর ও মাগরিবের পর পাঠ করুন।</p>
-                        <p class="arabic-text" style="font-size: 1.1rem;">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ...</p>
+                        <p class="arabic-text" style="font-size: 1.1rem;"><span lang="ar" dir="rtl">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ</span>...</p>
                         <div class="translation-box">
                             <strong>ফজিলত:</strong> যে ব্যক্তি দৃঢ় বিশ্বাসের সাথে সকালে এটি পাঠ করবে এবং সন্ধ্যার আগে মারা যাবে, সে জান্নাতি হবে।
                         </div>
@@ -230,7 +158,7 @@
                     <div class="toolkit-card">
                         <div class="toolkit-icon">🍽️</div>
                         <h3>৭. ইফতারের বিশেষ মুহূর্ত</h3>
-                        <p class="arabic-text">ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</p>
+                        <p class="arabic-text"><span lang="ar" dir="rtl">ذَهَبَ الظَّمَأُ، وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ</span></p>
                         <div class="translation-box">
                             <strong>উচ্চারণ:</strong> যাহাবায যমা-উ, ওয়াবতাল্লাতিল উরুকু, ওয়া সাবাতাল আজরু ইনশাআল্লাহ।<br>
                             <strong>অর্থ:</strong> তৃষ্ণা দূর হলো, শিরা-উপশিরা সতেজ হলো এবং পুরস্কার নিশ্চিত হলো ইনশাআল্লাহ।

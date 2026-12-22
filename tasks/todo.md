@@ -1,6 +1,6 @@
 # UI/UX Improvement Tasks (tracked)
 
-Last updated: 2026-12-19 (pass 3)
+Last updated: 2026-12-20 (FTR Wave 1)
 
 ## Phase 0 — Plan / baseline
 - [x] Audit structure, PWA/SW, CSS/JS, mobile/contrast pitfalls
@@ -64,10 +64,48 @@ Last updated: 2026-12-19 (pass 3)
 - [x] Release bumped: version `1.0.22`, cache `jannah-toolkit-v27`; ASSETS re-verified (89 local, 0 missing, 0 dups); README changelog added
 
 ## Phase 7 — Remaining / not complete
-- [ ] Full template/nav/footer visual consistency pass across modules
-- [ ] Extend inline SVG icons/diagrams to remaining module pages where useful (not just hubs/indexes)
-- [ ] Human Bengali proofreading pass for wording/style nuances (beyond encoding/mojibake fixes)
-- [ ] Lighthouse run + manual keyboard/screen-reader walk-through (headless axe is clean)
-- [ ] Offline/update-toast behavior test in a real browser (SW precache list is verified statically)
-- [x] PWA update-flow verification on live GitHub Pages after deploy — live `version.json` = `1.0.22` / `jannah-toolkit-v27`; live `sw.js`/CSS/hub verified (2026-12-19)
-- [x] Commit/push (deploy) — `29d821d` on `main`, synced with `origin/main`
+- [x] Template/nav consistency items measured by the audits (FTR-10): 0 `nav-drift`, 0 inline `<style>` blocks, 0 inline event handlers
+- [ ] Extend inline SVG icons/diagrams to remaining module pages where useful (separate enhancement; closure decision D-06)
+- [ ] Human Bengali proofreading pass for wording/style nuances (beyond encoding/mojibake fixes; FTR-18, D-06) — machine pre-pass done (`tasks/content_review_scan.py`), sign-off pending
+- [ ] Lighthouse run + manual keyboard/screen-reader walk-through (FTR-18, D-06) — Lighthouse run done (a11y 100 after fixes) and keyboard/AX walkthrough automated (`tasks/keyboard_qa.mjs`, 6 pages 0 issues); a real screen-reader session is still pending. Evidence: `tasks/ftr/05-human-review-packet.md`
+- [x] Offline/update-toast behavior in a real browser: `tasks/pwa_qa.mjs` 46 checks EN+BN, 0 issues (2026-12-22)
+- [ ] Live GitHub Pages verification for `1.0.26` / `jannah-toolkit-v31` after deploy (D-06)
+- [x] Commit/push for the earlier release wave — `29d821d` on `main` (historical)
+- [ ] Commit/push the FTR Waves 1–3 working tree (not requested yet)
+
+## Phase 8 — FTR Wave 1 (executed 2026-12-20, release `1.0.24` / `jannah-toolkit-v29`)
+- [x] Formal Technical Review package (`tasks/ftr/`): 18 findings, decision register D-01–D-07; owner approved D-01
+- [x] QA harness repaired first and confirmed red on defects: `meta_check.py` flags absent `theme-color` (33 pages); `heading_audit.py` rewritten with stdlib `html.parser`; `CHROME_PATH` + platform resolver in both `.mjs`; browser QA interaction probes; axe includes root `index.html`
+- [x] FTR-01: `#progress-bar` null guard; hamburger/overlay only when `.sidebar` exists; `aria-expanded`/`aria-controls`; Escape and overlay close
+- [x] FTR-02: tracker today cell native `<button type="button">` with `aria-pressed`, localized date/state label, keyboard Enter/Space toggle, focus restore; CSS reset preserves 24×24 matrix
+- [x] FTR-03: local `YYYY-MM-DD` helper for grid, toggle and streak; stored keys/shapes unchanged
+- [x] FTR-11: BN hub stray `</main>` removed; progress canonicalizes `-quiz` IDs, deduplicates, clamps 0–100
+- [x] FTR-16: Sanctuary toggle `aria-pressed` state; back-to-top uses `auto` under reduced motion
+- [x] FTR-12 partial: both LinkedIn links `rel="noopener noreferrer"`; Three.js pinned URL has verified SHA-384 SRI
+- [x] FTR-07 partial: `theme-color` added to 33 pages (0 missing); manifest/apple-touch-icon remain Wave 2
+- [x] Root `index.html` given `<main>`/`<h1>` (same text/behavior) so axe can audit it at 0 violations
+- [x] Gates: static 74/74, meta 0, heading 74/0 (stdlib), contrast 25/25, smoke 19/19, question-mark guard 0, JS syntax pass, SW 89 local assets 0 missing/dups; browser QA 370 loads 0 overflow/tap/dark + 44 interaction checks 0 issues; axe 150 runs 0 violations (light+dark); FTR audit 14 flags left (all Wave 2–3)
+- [x] Release bumped with `update-version.ps1`: `1.0.24` / `jannah-toolkit-v29`; README changelog + plan/todo + `tasks/ftr/` status updated
+- [x] Wave 2 (FTR-04, 05, 07 remainder, 08, 09) — executed, see Phase 9
+- [x] Wave 3 (FTR-10, 12 CSP remainder, 14, 15 reconciliation, 17, 18) — executed, see Phase 10
+
+## Phase 9 — FTR Wave 2 (executed 2026-12-20, release `1.0.25` / `jannah-toolkit-v30`)
+- [x] FTR-04: Arabic-script runs wrapped `lang="ar" dir="rtl"` on 59 pages (291 spans); strengthened `i18n-arabic` audit tracks ancestors and reports 0 unwrapped runs
+- [x] FTR-05 (D-02 Option A): install no longer calls `skipWaiting`; the page posts `skipWaiting` on Refresh Now; toast for the waiting worker; `app_version` persisted before one reload; first-install claim does not reload
+- [x] FTR-07 remainder: manifest `id`/`scope`/`lang`/`dir`, icon `purpose: any`; manifest + apple-touch-icon on 34 pages
+- [x] FTR-08: canonical/hreflang/og/twitter on 36 pages; BN template page added to `sitemap.xml`
+- [x] FTR-09: activate-time old-cache cleanup, non-OK response guard, offline navigation fallback, 5 font CSS URLs precached, precache failures surfaced
+- [x] `bn/siyam/template-siyam.html` URL metadata resolved; remaining `{{…}}` placeholders documented as template residue (no invented content)
+- [x] New real-browser PWA QA harness `tasks/pwa_qa.mjs`: 46 checks EN+BN, 0 issues (v1 install no reload; v2 toast waits for user; Refresh Now single reload; `app_version` v2; old cache deleted; 404 does not overwrite a cached 200; offline cached pages + navigation fallback)
+- [x] Release bumped with `update-version.ps1`: `1.0.25` / `jannah-toolkit-v30`
+
+## Phase 10 — FTR Wave 3 (executed 2026-12-22, release `1.0.26` / `jannah-toolkit-v31`)
+- [x] FTR-10: EN Siyam sidebar canonicalized across 12 pages; 7 inline `<style>` blocks moved to shared CSS (module-10 rules scoped); 2 `onclick` handlers replaced with `addEventListener`
+- [x] FTR-12 CSP: evaluated and documented in `tasks/ftr/04-csp-evaluation.md`; not shipped (strict CSP blocked by inline styles/scripts; follow-up)
+- [x] FTR-14 (D-07): removed `jekyll-docker.yml`; added `.github/workflows/qa.yml` (static suite, strict FTR audit, browser QA, axe); `static.yml` untouched
+- [x] FTR-15: README changelog for 1.0.23/1.0.25/1.0.26; plan/todo release markers reconciled; stale "Immediate Activation" README text corrected
+- [x] FTR-17 (D-05): EN/BN parity probes in `browser_qa.mjs` (tracker keyboard Enter/Space, progress cap, sanctuary aria, back-to-top reduced motion, Asia/Dhaka date)
+- [x] FTR-18 (D-06): closure gates assigned to the owner; plan remains "Not complete" until human/live evidence exists
+- [x] Gates: static 74/74, meta 0, heading 0, typo 0, contrast 25/25, smoke 19/19, question-mark guard 0, browser QA 370 loads + 56 interaction probes 0 issues, axe 150 runs 0 violations, PWA QA 46 checks 0 issues, `ftr_audit.py --strict` 0 flags
+- [x] Release bumped with `update-version.ps1`: `1.0.26` / `jannah-toolkit-v31`
+- [ ] Commit/push/deploy (not requested yet)

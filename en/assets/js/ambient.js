@@ -21,6 +21,7 @@
     s.src = 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js';
     s.async = true;
     s.crossOrigin = 'anonymous';
+    s.integrity = 'sha384-qOkzR5Ke/XkQxuGVJ9hpFEpDlcoLtWwVYhnJf06cLIZa2vaIptSqaubivErzmD5O';
     s.onload = () => resolve(window.THREE);
     s.onerror = reject;
     document.head.appendChild(s);

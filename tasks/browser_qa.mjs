@@ -17,8 +17,36 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME = 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe';
 const DEBUG_PORT = 9333;
+
+function findChrome() {
+  const candidates = [];
+  if (process.env.CHROME_PATH) candidates.push(process.env.CHROME_PATH);
+  const pathDirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
+  if (process.platform === 'win32') {
+    for (const base of [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA]) {
+      if (base) candidates.push(path.join(base, 'Google', 'Chrome', 'Application', 'chrome.exe'));
+    }
+    for (const dir of pathDirs) {
+      candidates.push(path.join(dir, 'chrome.exe'));
+      candidates.push(path.join(dir, 'chrome'));
+    }
+  } else if (process.platform === 'darwin') {
+    candidates.push('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+    candidates.push('/Applications/Chromium.app/Contents/MacOS/Chromium');
+    for (const dir of pathDirs) candidates.push(path.join(dir, 'google-chrome'));
+  } else {
+    for (const dir of pathDirs) {
+      for (const name of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser']) {
+        candidates.push(path.join(dir, name));
+      }
+    }
+    candidates.push('/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser');
+  }
+  const found = candidates.find((p) => { try { return fs.existsSync(p); } catch { return false; } });
+  if (!found) throw new Error('Chrome executable not found. Set CHROME_PATH or install Google Chrome.');
+  return found;
+}
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -185,6 +213,7 @@ const TAP_JS = `(() => {
 })()`;
 
 async function main() {
+  const chromePath = findChrome();
   const allPages = listPages();
   const only = process.env.QA_ONLY;
   const onlySet = only ? new Set(only.split(',').map((p) => p.startsWith('/') ? p : '/' + p)) : null;
@@ -195,7 +224,7 @@ async function main() {
   const base = `http://127.0.0.1:${port}`;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'jannah-qa-'));
 
-  const chrome = spawn(CHROME, [
+  const chrome = spawn(chromePath, [
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--mute-audio', `--remote-debugging-port=${DEBUG_PORT}`,
     `--user-data-dir=${profile}`, 'about:blank',
@@ -215,9 +244,21 @@ async function main() {
     await cdp.send('Network.enable');
 
     const errors = [];
+    let ignoredExternalResourceErrors = 0;
     cdp.on('Runtime.exceptionThrown', (p) => errors.push({ type: 'exception', text: p.exceptionDetails?.exception?.description || p.exceptionDetails?.text || 'unknown' }));
     cdp.on('Runtime.consoleAPICalled', (p) => { if (p.type === 'error') errors.push({ type: 'console', text: String(p.args?.[0]?.value ?? p.args?.[0]?.description ?? '').slice(0, 200) }); });
-    cdp.on('Log.entryAdded', (p) => { if (p.entry.level === 'error') errors.push({ type: 'log', text: p.entry.text.slice(0, 200), url: (p.entry.url || '').slice(0, 120) }); });
+    cdp.on('Log.entryAdded', (p) => {
+      if (p.entry.level !== 'error') return;
+      const text = p.entry.text.slice(0, 200);
+      const url = p.entry.url || '';
+      const localUrl = /^https?:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?\//.test(url);
+      // External font/CDN fetches can be blocked in offline sandboxes; keep them out of runtime failures.
+      if (/Failed to load resource/i.test(text) && url && !localUrl) {
+        ignoredExternalResourceErrors++;
+        return;
+      }
+      errors.push({ type: 'log', text, url: url.slice(0, 120) });
+    });
     cdp.on('Network.loadingFailed', (p) => {
       if (p.type === 'Document' || !p.errorText || p.canceled) return;
       const req = p.requestId;
@@ -241,6 +282,12 @@ async function main() {
       // root index does a JS language redirect; give it a moment to settle
       if (url.endsWith('/') || url.endsWith('/index.html') && !url.includes('/en/') && !url.includes('/bn/')) await sleep(350);
     }
+
+    const pressKey = async (key, code, vk, text) => {
+      const base = { key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk };
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyDown', ...base, ...(text ? { text } : {}) });
+      await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', ...base });
+    };
 
     const widths = [320, 375, 768, 1024, 1440];
     const overflowIssues = [];
@@ -308,9 +355,245 @@ async function main() {
     console.log(`Dark-mode overflow at 375px: ${darkIssues.length} page(s)`);
     for (const d of darkIssues.slice(0, 10)) console.log('  DARK', JSON.stringify(d));
 
-    const report = { pages: pages.length, widths, overflowIssues, consoleIssues, tapIssues, denseControls, darkIssues };
+    // Interaction probes: scroll, click, keyboard, and local-date behavior.
+    // These exercise paths the initial-load overflow scan cannot reach.
+    const interactionIssues = [];
+    const interactionChecks = [];
+    const addIssue = (page, check, detail) => {
+      interactionIssues.push({ page, check, detail });
+      console.log(`INTERACTION ${page} [${check}]: ${detail}`);
+    };
+    const addCheck = (page, check, ok, detail = '') => {
+      interactionChecks.push({ page, check, ok, detail });
+      if (!ok) addIssue(page, check, detail);
+    };
+    const currentRuntimeErrors = () => errors.filter((e) => e.type !== 'network');
+
+    for (const pageUrl of ['/en/index.html', '/bn/index.html']) {
+      await goto(base + pageUrl, 375, 812, true);
+      await sleep(120);
+      const before = await evalJs(cdp, `(() => {
+        const h = document.querySelector('.hamburger');
+        const r = h && h.getBoundingClientRect();
+        return {
+          hasSidebar: !!document.querySelector('.sidebar'),
+          hamburgerVisible: !!(h && getComputedStyle(h).display !== 'none' && r.width > 0 && r.height > 0),
+        };
+      })()`);
+      if (before.hamburgerVisible) {
+        await evalJs(cdp, `(() => { const h = document.querySelector('.hamburger'); if (h) h.click(); return true; })()`);
+        await sleep(120);
+      }
+      addCheck(pageUrl, 'hub-no-dead-menu', !before.hamburgerVisible, before.hamburgerVisible ? 'visible hamburger rendered without .sidebar' : 'no dead hamburger');
+      await evalJs(cdp, `document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, document.documentElement.scrollHeight); true`);
+      await sleep(150);
+      const after = await evalJs(cdp, `(() => {
+        const b = document.querySelector('.back-to-top');
+        const r = b && b.getBoundingClientRect();
+        return {
+          scrollY: Math.round(window.scrollY),
+          scrollable: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+          bttVisible: !!(b && getComputedStyle(b).display !== 'none' && r.width > 0 && r.height > 0),
+        };
+      })()`);
+      if (after.scrollY > 300) {
+        addCheck(pageUrl, 'hub-back-to-top', after.bttVisible, `scrollY=${after.scrollY}, visible=${after.bttVisible}`);
+      } else {
+        addCheck(pageUrl, 'hub-back-to-top', true, `skipped: max scroll ${after.scrollable}px`);
+      }
+      const errs = currentRuntimeErrors();
+      addCheck(pageUrl, 'hub-runtime-errors', errs.length === 0, errs.map((e) => e.text).join(' | '));
+    }
+
+    for (const pageUrl of ['/en/parenting/chapter-01.html', '/bn/parenting/chapter-01.html']) {
+      await goto(base + pageUrl, 375, 812, true);
+      await sleep(120);
+      const initial = await evalJs(cdp, `(() => {
+        const h = document.querySelector('.hamburger');
+        const s = document.querySelector('.sidebar');
+        const controls = h && h.getAttribute('aria-controls');
+        const r = h && h.getBoundingClientRect();
+        return {
+          visible: !!(h && getComputedStyle(h).display !== 'none' && r.width > 0),
+          expanded: h ? h.getAttribute('aria-expanded') : null,
+          controls,
+          controlsResolves: !!(controls && document.getElementById(controls) === s),
+        };
+      })()`);
+      addCheck(pageUrl, 'menu-button-visible', initial.visible, String(initial.visible));
+      addCheck(pageUrl, 'menu-aria-expanded-initial', initial.expanded === 'false', `aria-expanded=${initial.expanded}`);
+      addCheck(pageUrl, 'menu-aria-controls', initial.controlsResolves, `aria-controls=${initial.controls}`);
+      if (initial.visible) {
+        await evalJs(cdp, `document.querySelector('.hamburger').click(); true`);
+        await sleep(60);
+        const open = await evalJs(cdp, `(() => { const h = document.querySelector('.hamburger'); const s = document.querySelector('.sidebar'); const o = document.querySelector('.sidebar-overlay'); return { active: s.classList.contains('active'), overlay: !!(o && o.classList.contains('active')), expanded: h.getAttribute('aria-expanded') }; })()`);
+        addCheck(pageUrl, 'menu-open', open.active && open.overlay && open.expanded === 'true', JSON.stringify(open));
+        await pressKey('Escape', 'Escape', 27);
+        await sleep(80);
+        const closed = await evalJs(cdp, `(() => { const h = document.querySelector('.hamburger'); const s = document.querySelector('.sidebar'); const o = document.querySelector('.sidebar-overlay'); return { active: s.classList.contains('active'), overlay: !!(o && o.classList.contains('active')), expanded: h.getAttribute('aria-expanded') }; })()`);
+        addCheck(pageUrl, 'menu-escape-close', !closed.active && !closed.overlay && closed.expanded === 'false', JSON.stringify(closed));
+        await evalJs(cdp, `document.querySelector('.hamburger').click(); true`);
+        await sleep(40);
+        await evalJs(cdp, `document.querySelector('.sidebar-overlay').click(); true`);
+        await sleep(40);
+        const closed2 = await evalJs(cdp, `(() => { const h = document.querySelector('.hamburger'); const s = document.querySelector('.sidebar'); const o = document.querySelector('.sidebar-overlay'); return { active: s.classList.contains('active'), overlay: !!(o && o.classList.contains('active')), expanded: h.getAttribute('aria-expanded') }; })()`);
+        addCheck(pageUrl, 'menu-overlay-close', !closed2.active && !closed2.overlay && closed2.expanded === 'false', JSON.stringify(closed2));
+      }
+      const errs = currentRuntimeErrors();
+      addCheck(pageUrl, 'menu-runtime-errors', errs.length === 0, errs.map((e) => e.text).join(' | '));
+    }
+
+    for (const pageUrl of ['/en/parenting/chapter-01.html', '/bn/parenting/chapter-01.html']) {
+      await goto(base + pageUrl, 375, 812, true);
+      await evalJs(cdp, `localStorage.removeItem('habit_streaks'); true`);
+      await goto(base + pageUrl, 375, 812, true);
+      await sleep(120);
+      const cell = await evalJs(cdp, `(() => {
+        const el = document.querySelector('.habit-day.today');
+        if (!el) return { found: false };
+        return {
+          found: true,
+          tag: el.tagName,
+          tabIndex: el.tabIndex,
+          pressed: el.getAttribute('aria-pressed'),
+          label: el.getAttribute('aria-label') || '',
+          title: el.title || '',
+        };
+      })()`);
+      addCheck(pageUrl, 'tracker-today-present', cell.found, JSON.stringify(cell));
+      if (!cell.found) continue;
+      addCheck(pageUrl, 'tracker-today-button', cell.tag === 'BUTTON', `tag=${cell.tag}`);
+      addCheck(pageUrl, 'tracker-today-tabindex', cell.tabIndex >= 0, `tabIndex=${cell.tabIndex}`);
+      addCheck(pageUrl, 'tracker-today-state', cell.pressed === 'true' || cell.pressed === 'false', `aria-pressed=${cell.pressed}`);
+      addCheck(pageUrl, 'tracker-today-name', cell.label.trim().length > 0, `aria-label=${cell.label}`);
+      if (cell.tag === 'BUTTON') {
+        // Parity: both EN and BN toggle with Enter and Space.
+        for (const keyName of ['Enter', 'Space']) {
+          await evalJs(cdp, `document.querySelector('.habit-day.today').focus(); true`);
+          const before = await evalJs(cdp, `document.querySelector('.habit-day.today').getAttribute('aria-pressed')`);
+          if (keyName === 'Enter') await pressKey('Enter', 'Enter', 13, '\r');
+          else await pressKey(' ', 'Space', 32, ' ');
+          await sleep(120);
+          const after = await evalJs(cdp, `(() => {
+            const el = document.querySelector('.habit-day.today');
+            const d = new Date(); const p = (n) => String(n).padStart(2, '0');
+            const key = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+            const habits = JSON.parse(localStorage.getItem('habit_streaks') || '{}');
+            return {
+              pressed: el && el.getAttribute('aria-pressed'),
+              focused: document.activeElement === el,
+              stored: habits[key],
+              hasKey: Object.prototype.hasOwnProperty.call(habits, key),
+            };
+          })()`);
+          const expectedPressed = before === 'true' ? 'false' : 'true';
+          const expectedStored = before !== 'true';
+          addCheck(pageUrl, `tracker-keyboard-toggle-${keyName}`, after.pressed === expectedPressed && after.hasKey && after.stored === expectedStored, `before=${before} after=${JSON.stringify(after)}`);
+          addCheck(pageUrl, `tracker-focus-restored-${keyName}`, after.focused, `activeElementIsToday=${after.focused}`);
+        }
+      }
+      await evalJs(cdp, `localStorage.removeItem('habit_streaks'); true`);
+      const errs = currentRuntimeErrors();
+      addCheck(pageUrl, 'tracker-runtime-errors', errs.length === 0, errs.map((e) => e.text).join(' | '));
+    }
+
+    for (const pageUrl of ['/en/parenting/chapter-01.html', '/bn/parenting/chapter-01.html']) {
+      await goto(base + pageUrl, 375, 812, true);
+      const baseIds = [
+        ...Array.from({ length: 8 }, (_, i) => `parenting-${String(i + 1).padStart(2, '0')}`),
+        ...Array.from({ length: 10 }, (_, i) => `salat-${String(i + 1).padStart(2, '0')}`),
+        ...Array.from({ length: 10 }, (_, i) => `siyam-${String(i + 1).padStart(2, '0')}`),
+      ];
+      const seeded = JSON.stringify({ completed: [...baseIds, 'parenting-01-quiz'], milestones: [] });
+      await evalJs(cdp, `localStorage.setItem('user_progress', ${JSON.stringify(seeded)}); true`);
+      await goto(base + pageUrl, 375, 812, true);
+      await sleep(120);
+      const progress = await evalJs(cdp, `(() => {
+        const text = document.querySelector('.progress-text');
+        const circle = document.querySelector('.progress-ring__circle');
+        return { text: text ? text.textContent.trim() : null, offset: circle ? parseFloat(circle.style.strokeDashoffset) : NaN };
+      })()`);
+      addCheck(pageUrl, 'progress-capped-100', progress.text === '100%' && Number.isFinite(progress.offset) && progress.offset >= -0.01, JSON.stringify(progress));
+      await evalJs(cdp, `localStorage.removeItem('user_progress'); true`);
+    }
+
+    for (const pageUrl of ['/en/parenting/chapter-01.html', '/bn/parenting/chapter-01.html']) {
+      await goto(base + pageUrl, 375, 812, true);
+      await evalJs(cdp, `localStorage.removeItem('sanctuary_mode'); true`);
+      await goto(base + pageUrl, 375, 812, true);
+      const initial = await evalJs(cdp, `(() => { const b = document.querySelector('.sanctuary-toggle'); return { found: !!b, pressed: b && b.getAttribute('aria-pressed') }; })()`);
+      addCheck(pageUrl, 'sanctuary-aria-pressed-initial', initial.found && initial.pressed === 'false', JSON.stringify(initial));
+      if (initial.found) {
+        await evalJs(cdp, `document.querySelector('.sanctuary-toggle').click(); true`);
+        await sleep(50);
+        const on = await evalJs(cdp, `(() => { const b = document.querySelector('.sanctuary-toggle'); return { pressed: b.getAttribute('aria-pressed'), mode: document.body.classList.contains('sanctuary-mode'), stored: localStorage.getItem('sanctuary_mode') }; })()`);
+        addCheck(pageUrl, 'sanctuary-aria-pressed-on', on.pressed === 'true' && on.mode && on.stored === 'active', JSON.stringify(on));
+        await evalJs(cdp, `document.querySelector('.sanctuary-toggle').click(); true`);
+        await sleep(50);
+        const off = await evalJs(cdp, `(() => { const b = document.querySelector('.sanctuary-toggle'); return { pressed: b.getAttribute('aria-pressed'), mode: document.body.classList.contains('sanctuary-mode'), stored: localStorage.getItem('sanctuary_mode') }; })()`);
+        addCheck(pageUrl, 'sanctuary-aria-pressed-off', off.pressed === 'false' && !off.mode && off.stored === 'inactive', JSON.stringify(off));
+      }
+      await evalJs(cdp, `localStorage.removeItem('sanctuary_mode'); true`);
+    }
+
+    for (const pageUrl of ['/en/parenting/chapter-01.html', '/bn/parenting/chapter-01.html']) {
+      await goto(base + pageUrl, 375, 812, true);
+      await evalJs(cdp, `window.__scrollCalls = []; window.scrollTo = (...args) => window.__scrollCalls.push(args); true`);
+      await evalJs(cdp, `document.querySelector('.back-to-top').click(); true`);
+      const normal = await evalJs(cdp, `window.__scrollCalls[window.__scrollCalls.length - 1] || null`);
+      await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+      await evalJs(cdp, `window.__scrollCalls = []; document.querySelector('.back-to-top').click(); true`);
+      const reduced = await evalJs(cdp, `window.__scrollCalls[window.__scrollCalls.length - 1] || null`);
+      await cdp.send('Emulation.setEmulatedMedia', { media: '', features: [] }).catch(() => {});
+      const normalBehavior = normal && normal[0] && normal[0].behavior;
+      const reducedBehavior = reduced && reduced[0] && reduced[0].behavior;
+      addCheck(pageUrl, 'back-to-top-normal-motion', normalBehavior === 'smooth', `behavior=${normalBehavior}`);
+      addCheck(pageUrl, 'back-to-top-reduced-motion', reducedBehavior === 'auto', `behavior=${reducedBehavior}`);
+    }
+
+    // Local-date regression: 2026-12-19T19:30Z is 2026-12-20 01:30 in Asia/Dhaka.
+    for (const pageUrl of ['/en/parenting/chapter-01.html', '/bn/parenting/chapter-01.html']) {
+      await goto(base + pageUrl, 375, 812, true);
+      await evalJs(cdp, `localStorage.removeItem('habit_streaks'); localStorage.removeItem('user_progress'); true`);
+      await cdp.send('Emulation.setTimezoneOverride', { timezoneId: 'Asia/Dhaka' });
+      const { identifier } = await cdp.send('Page.addScriptToEvaluateOnNewDocument', {
+        source: `(() => {
+          const RealDate = Date;
+          const fixed = RealDate.parse('2026-12-19T19:30:00Z');
+          window.Date = class extends RealDate {
+            constructor(...args) { if (args.length === 0) super(fixed); else super(...args); }
+            static now() { return fixed; }
+          };
+        })();`,
+      });
+      try {
+        await goto(base + pageUrl, 375, 812, true);
+        await sleep(120);
+        const dateCheck = await evalJs(cdp, `(() => {
+          const el = document.querySelector('.habit-day.today');
+          return { found: !!el, title: el ? el.title : '', label: el ? (el.getAttribute('aria-label') || '') : '' };
+        })()`);
+        addCheck(pageUrl, 'tracker-local-date-label', dateCheck.found && dateCheck.title === '2026-12-20', `expected 2026-12-20, got title=${dateCheck.title}`);
+        if (dateCheck.found && dateCheck.title === '2026-12-20') {
+          await evalJs(cdp, `document.querySelector('.habit-day.today').click(); true`);
+          await sleep(100);
+          const stored = await evalJs(cdp, `(() => { const h = JSON.parse(localStorage.getItem('habit_streaks') || '{}'); return { keys: Object.keys(h), value: h['2026-12-20'], old: h['2026-12-19'] }; })()`);
+          addCheck(pageUrl, 'tracker-local-date-key', stored.value === true && stored.old === undefined, JSON.stringify(stored));
+        }
+      } finally {
+        await cdp.send('Page.removeScriptToEvaluateOnNewDocument', { identifier }).catch(() => {});
+        await cdp.send('Emulation.setTimezoneOverride', { timezoneId: '' }).catch(() => {});
+        await evalJs(cdp, `localStorage.removeItem('habit_streaks'); true`).catch(() => {});
+      }
+    }
+
+    console.log(`\nInteraction probes: ${interactionChecks.length} checks, ${interactionIssues.length} issue(s)`);
+    for (const i of interactionIssues.slice(0, 20)) console.log('  INTERACTION', JSON.stringify(i));
+    if (ignoredExternalResourceErrors) console.log(`External resource failures ignored (sandbox network): ${ignoredExternalResourceErrors}`);
+
+    const report = { pages: pages.length, widths, overflowIssues, consoleIssues, tapIssues, denseControls, darkIssues, interactionIssues, interactionChecks, ignoredExternalResourceErrors };
     fs.writeFileSync(path.join(ROOT, 'tasks', 'browser_qa_report.json'), JSON.stringify(report, null, 2));
-    if (overflowIssues.length || consoleIssues.length || tapIssues.length || darkIssues.length) exitCode = 1;
+    if (overflowIssues.length || consoleIssues.length || tapIssues.length || darkIssues.length || interactionIssues.length) exitCode = 1;
     ws.close();
   } finally {
     chrome.kill();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jannah-toolkit-v28';
+const CACHE_NAME = 'jannah-toolkit-v31';
 
 const ASSETS = [
     './',
@@ -26,7 +26,10 @@ const ASSETS = [
     './bn/assets/icons/favicon-32.png',
     './favicon.ico',
     'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap',
-    'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap'
+    'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Playfair+Display:wght@700&display=swap',
+    'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap',
+    'https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap',
+    'https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Hind+Siliguri:wght@400;600;700&display=swap'
 ];
 
 // Pre-cache all parenting chapters
@@ -73,19 +76,64 @@ siyamModules.forEach(mod => {
 // BN-only siyam extras
 ASSETS.push('./bn/siyam/template-siyam.html');
 
+// Install: precache all assets and surface failures instead of swallowing them.
+// No install-time skipWaiting: an updated worker waits until the page asks it to activate.
 self.addEventListener('install', event => {
-    self.skipWaiting(); // Force the waiting service worker to become the active service worker
     event.waitUntil(
-        caches.open(CACHE_NAME)
-            .then(cache => {
-                return Promise.all(
-                    ASSETS.map(url => {
-                        return cache.add(url).catch(err => console.warn('Failed to cache:', url));
-                    })
-                );
-            })
+        caches.open(CACHE_NAME).then(async cache => {
+            const results = await Promise.allSettled(
+                ASSETS.map(async url => {
+                    const response = await fetch(url, { cache: 'reload' });
+                    if (!response || !(response.ok || response.type === 'opaque')) {
+                        throw new Error(`HTTP ${response ? response.status : 'no response'}`);
+                    }
+                    await cache.put(url, response);
+                })
+            );
+            const failures = [];
+            results.forEach((result, index) => {
+                if (result.status === 'rejected') {
+                    const reason = result.reason && result.reason.message ? result.reason.message : String(result.reason);
+                    failures.push(`${ASSETS[index]} (${reason})`);
+                }
+            });
+            if (failures.length) {
+                console.error('[SW] Precache failed for', failures.length, 'asset(s):', failures.join(' | '));
+                const localFailures = failures.filter(item => !item.startsWith('http'));
+                if (localFailures.length) {
+                    throw new Error(`Precache failed for ${localFailures.length} local asset(s): ${localFailures.join(' | ')}`);
+                }
+            }
+        })
     );
 });
+
+// Explicit update strategy: the page sends 'skipWaiting' only when the user clicks Refresh Now.
+self.addEventListener('message', event => {
+    if (event.data === 'skipWaiting' || (event.data && event.data.type === 'SKIP_WAITING')) {
+        self.skipWaiting();
+    }
+});
+
+// Clean up old caches and claim clients on activation.
+self.addEventListener('activate', event => {
+    event.waitUntil(
+        caches.keys()
+            .then(keys => Promise.all(
+                keys
+                    .filter(key => key.startsWith('jannah-toolkit-') && key !== CACHE_NAME)
+                    .map(key => caches.delete(key))
+            ))
+            .then(() => self.clients.claim())
+    );
+});
+
+function getOfflineFallback(requestUrl) {
+    const { pathname } = new URL(requestUrl);
+    if (pathname.includes('/bn/')) return './bn/index.html';
+    if (pathname.includes('/en/')) return './en/index.html';
+    return './index.html';
+}
 
 self.addEventListener('fetch', event => {
     if (event.request.method !== 'GET') return;
@@ -98,21 +146,34 @@ self.addEventListener('fetch', event => {
     // EXCLUDE version.json from cache - always Network First
     if (event.request.url.includes('version.json')) {
         event.respondWith(
-            fetch(event.request).catch(() => caches.match(event.request))
+            fetch(event.request).catch(async () => {
+                const cached = await caches.match(event.request);
+                return cached || new Response('', { status: 503, statusText: 'Offline' });
+            })
         );
         return;
     }
+
+    const isNavigation = event.request.mode === 'navigate';
 
     // Stale-While-Revalidate Strategy for other assets
     event.respondWith(
         caches.open(CACHE_NAME).then(cache => {
             return cache.match(event.request).then(cachedResponse => {
                 const fetchedResponse = fetch(event.request).then(networkResponse => {
-                    cache.put(event.request, networkResponse.clone());
+                    // Never let an error or opaque-invalid response overwrite a good cached entry.
+                    if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
+                        cache.put(event.request, networkResponse.clone());
+                    }
                     return networkResponse;
-                }).catch(() => {
+                }).catch(async () => {
                     // Fallback to cache if network fails
-                    return cachedResponse;
+                    if (cachedResponse) return cachedResponse;
+                    if (isNavigation) {
+                        const fallback = await cache.match(getOfflineFallback(event.request.url));
+                        if (fallback) return fallback;
+                    }
+                    return new Response('Offline', { status: 503, statusText: 'Offline' });
                 });
 
                 return cachedResponse || fetchedResponse;

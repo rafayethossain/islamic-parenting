@@ -5,5 +5,8 @@ __pycache__/
 # Generated QA artifacts (regenerate with scripts in tasks/)
 tasks/axe_report.json
 tasks/browser_qa_report.json
+tasks/pwa_qa_report.json
+tasks/keyboard_qa_report.json
+tasks/content_review_report.json
 tasks/_*_out.txt
 tasks/qa-shots/

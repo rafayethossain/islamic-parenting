@@ -1189,7 +1189,7 @@ body.dark-mode.hub-page {
 .hub-header .tagline { color: #7A5A1A; }
 body.dark-mode .hub-header .tagline { color: #E3C67A; }
 .hub-header p.intro-text { color: var(--text-muted); max-width: 40rem; }
-.module-card .card-meta { opacity: 0.82; font-size: 0.9rem; }
+.module-card .card-meta { font-size: 0.9rem; }
 .module-card .card-icon {
     width: 52px; height: 52px; border-radius: 14px;
     display: inline-flex; align-items: center; justify-content: center;
@@ -1482,3 +1482,169 @@ body.dark-mode .module-card.salat .card-icon { color: #E3C67A; background: rgba(
     .diagram-steps strong { display: block; color: var(--accent-green); font-family: var(--font-heading); font-size: 1.02rem; }
     .diagram-steps span { display: block; margin-top: 0.15rem; color: var(--text-muted); font-size: 0.92rem; }
 }
+
+/* EN Siyam Tracker & Quick Toolkit styles (moved from inline <style>) */
+.tracker-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 20px;
+}
+.tracker-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+}
+.tracker-table th, .tracker-table td {
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    text-align: center;
+}
+.tracker-table th {
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    white-space: nowrap;
+}
+.phase-rahmah { background-color: rgba(46, 90, 71, 0.1); }
+.phase-maghfirah { background-color: rgba(52, 152, 219, 0.1); }
+.phase-najah { background-color: rgba(241, 196, 15, 0.1); }
+.check-group {
+    display: flex;
+    justify-content: center;
+    gap: 2px;
+}
+input[type="checkbox"] {
+    cursor: pointer;
+}
+.reward-row {
+    font-weight: bold;
+    background-color: var(--card-bg);
+}
+.save-btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background-color: var(--accent-green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.save-btn:hover {
+    background-color: var(--accent-green-soft);
+}
+.toolkit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 2rem 0;
+}
+.toolkit-card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    padding: 20px;
+    border-bottom: 4px solid var(--accent-gold);
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+.toolkit-card:hover {
+    transform: translateY(-5px);
+}
+.toolkit-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+.toolkit-card h3 {
+    margin: 10px 0;
+    color: var(--primary-color);
+}
+.toolkit-card p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+.arabic-text {
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    margin: 10px 0;
+    font-family: "Traditional Arabic", serif;
+}
+.manners-list {
+    list-style: none;
+    padding: 0;
+}
+.manners-item {
+    background: var(--card-bg);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 5px solid var(--accent-gold);
+    display: flex;
+    align-items: center;
+}
+.manners-num {
+    background: var(--accent-gold);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    flex-shrink: 0;
+    font-weight: bold;
+}
+
+/* Moved from en/parenting/toolkit.html */
+.phrase-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            font-size: 0.95rem;
+        }
+        .phrase-table th, .phrase-table td {
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            text-align: left;
+        }
+        .phrase-table th {
+            background-color: var(--sidebar-bg);
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+        .phrase-table tr:nth-child(even) {
+            background-color: rgba(0,0,0,0.02);
+        }
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .mission-card {
+            background: var(--sidebar-bg);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-gold);
+        }
+        .mission-card h3 {
+            margin-top: 0;
+            color: var(--accent-green);
+        }
+        .mission-card ul {
+            padding-left: 1.2rem;
+            margin-bottom: 0;
+        }
+        .mission-card li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }

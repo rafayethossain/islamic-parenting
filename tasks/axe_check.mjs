@@ -13,11 +13,39 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME = 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe';
 const DEBUG_PORT = 9335;
 const AXE_URL = 'https://cdn.jsdelivr.net/npm/axe-core@4.10.3/axe.min.js';
 const AXE_CACHE = path.join(os.tmpdir(), 'axe-4.10.3.min.js');
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'application/javascript; charset=utf-8', '.png': 'image/png', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.json': 'application/json' };
+
+function findChrome() {
+  const candidates = [];
+  if (process.env.CHROME_PATH) candidates.push(process.env.CHROME_PATH);
+  const pathDirs = (process.env.PATH || '').split(path.delimiter).filter(Boolean);
+  if (process.platform === 'win32') {
+    for (const base of [process.env.PROGRAMFILES, process.env['PROGRAMFILES(X86)'], process.env.LOCALAPPDATA]) {
+      if (base) candidates.push(path.join(base, 'Google', 'Chrome', 'Application', 'chrome.exe'));
+    }
+    for (const dir of pathDirs) {
+      candidates.push(path.join(dir, 'chrome.exe'));
+      candidates.push(path.join(dir, 'chrome'));
+    }
+  } else if (process.platform === 'darwin') {
+    candidates.push('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
+    candidates.push('/Applications/Chromium.app/Contents/MacOS/Chromium');
+    for (const dir of pathDirs) candidates.push(path.join(dir, 'google-chrome'));
+  } else {
+    for (const dir of pathDirs) {
+      for (const name of ['google-chrome', 'google-chrome-stable', 'chromium', 'chromium-browser']) {
+        candidates.push(path.join(dir, name));
+      }
+    }
+    candidates.push('/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser');
+  }
+  const found = candidates.find((p) => { try { return fs.existsSync(p); } catch { return false; } });
+  if (!found) throw new Error('Chrome executable not found. Set CHROME_PATH or install Google Chrome.');
+  return found;
+}
 
 function walk(dir) {
   const out = [];
@@ -30,7 +58,7 @@ function walk(dir) {
   return out;
 }
 
-const TARGETS = walk(ROOT).filter((p) => p !== '/index.html').sort().map((page) => ({ page, width: 375 }));
+const TARGETS = walk(ROOT).sort().map((page) => ({ page, width: 375 }));
 TARGETS.push({ page: '/en/index.html', width: 1440 });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -64,12 +92,13 @@ async function getAxe() {
 }
 
 async function main() {
+  const chromePath = findChrome();
   const axeSrc = await getAxe();
   console.log('axe-core source bytes:', axeSrc.length);
   const server = await startServer();
   const base = `http://127.0.0.1:${server.address().port}`;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'jannah-axe-'));
-  const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--remote-debugging-port=${DEBUG_PORT}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn(chromePath, ['--headless=new', '--disable-gpu', '--no-first-run', '--hide-scrollbars', `--remote-debugging-port=${DEBUG_PORT}`, `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
   let exitCode = 0;
   try {
     let targets;
@@ -90,10 +119,14 @@ async function main() {
     for (const dark of [false, true]) {
       for (const t of TARGETS) {
         const height = t.width <= 375 ? 812 : 900;
+        const isRootRedirect = t.page === '/index.html';
         await cdp.send('Emulation.setDeviceMetricsOverride', { width: t.width, height, deviceScaleFactor: 1, mobile: t.width <= 768 });
+        // Keep the root redirect page in place so axe audits its own markup, not the target hub.
+        if (isRootRedirect) await cdp.send('Emulation.setScriptExecutionDisabled', { value: true });
         const loaded = new Promise((res) => { loadResolve = res; });
         await cdp.send('Page.navigate', { url: base + t.page });
         await Promise.race([loaded, sleep(8000)]);
+        if (isRootRedirect) await cdp.send('Emulation.setScriptExecutionDisabled', { value: false });
         // Allow entrance animations (hub fadeIn 0.8s) to settle before auditing contrast
         await sleep(1100);
         if (dark) {

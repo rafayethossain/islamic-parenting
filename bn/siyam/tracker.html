@@ -35,63 +35,7 @@
     
     <!-- Styles -->
     <link rel="stylesheet" href="../assets/css/style.css">
-    <style>
-        .tracker-scroll {
-            width: 100%;
-            max-width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin-top: 20px;
-        }
-        .tracker-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 0;
-            font-family: 'Hind Siliguri', sans-serif;
-            font-size: 0.9rem;
-        }
-        .tracker-table th, .tracker-table td {
-            border: 1px solid var(--border-color);
-            padding: 8px;
-            text-align: center;
-        }
-        .tracker-table th {
-            background-color: var(--card-bg);
-            color: var(--primary-color);
-            white-space: nowrap;
-        }
-        .phase-rahmah { background-color: rgba(46, 90, 71, 0.1); }
-        .phase-maghfirah { background-color: rgba(52, 152, 219, 0.1); }
-        .phase-najah { background-color: rgba(241, 196, 15, 0.1); }
-        
-        .check-group {
-            display: flex;
-            justify-content: center;
-            gap: 2px;
-        }
-        input[type="checkbox"] {
-            cursor: pointer;
-        }
-        .reward-row {
-            font-weight: bold;
-            background-color: var(--card-bg);
-        }
-        .save-btn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            margin-top: 20px;
-            cursor: pointer;
-        }
-        .save-btn:hover {
-            background-color: var(--primary-dark);
-        }
-    </style>
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
 </head>
 <body>
 
@@ -160,7 +104,7 @@
                         </tbody>
                     </table>
                     </div>
-                    <button class="save-btn" onclick="saveTracker()">প্রগতি সংরক্ষণ করুন</button>
+                    <button class="save-btn" id="save-tracker-btn">প্রগতি সংরক্ষণ করুন</button>
                     <p id="save-status" role="status" aria-live="polite" style="text-align: center; margin-top: 10px; color: var(--primary-color); font-weight: 600;"></p>
                 </div>
 
@@ -246,6 +190,7 @@
         }
 
         generateTracker();
+        document.getElementById('save-tracker-btn').addEventListener('click', saveTracker);
     </script>
     <script src="../assets/js/main.js"></script>
 </body>

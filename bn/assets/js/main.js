@@ -32,8 +32,15 @@ document.addEventListener('DOMContentLoaded', () => {
             const sidebar = document.querySelector('.sidebar');
             if (!sidebar) return;
 
-            let progress = JSON.parse(localStorage.getItem('user_progress'));
-            const percent = Math.round((progress.completed.length / this.totalSteps) * 100);
+            let progress = JSON.parse(localStorage.getItem('user_progress')) || { completed: [], milestones: [] };
+            const completed = Array.isArray(progress.completed) ? progress.completed : [];
+            const knownStep = /^(?:parenting-(?:0[1-8])|salat-(?:0[1-9]|10)|siyam-(?:0[1-9]|10))$/;
+            const uniqueSteps = new Set(
+                completed
+                    .map((id) => String(id).replace(/-quiz$/, ''))
+                    .filter((id) => knownStep.test(id))
+            );
+            const percent = Math.min(100, Math.max(0, Math.round((uniqueSteps.size / this.totalSteps) * 100)));
             
             let ringContainer = document.querySelector('.milestone-container');
             if (!ringContainer) {
@@ -164,6 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
             toggle.className = 'sanctuary-toggle';
             toggle.innerHTML = '✨ সানকচুয়ারি মোড';
             toggle.title = 'গভীর পাঠের জন্য ইন্টারফেস লুকান';
+            toggle.setAttribute('aria-pressed', 'false');
             document.body.appendChild(toggle);
 
             if (localStorage.getItem('sanctuary_mode') === 'active') {
@@ -182,14 +190,22 @@ document.addEventListener('DOMContentLoaded', () => {
         enable() {
             document.body.classList.add('sanctuary-mode');
             localStorage.setItem('sanctuary_mode', 'active');
-            document.querySelector('.sanctuary-toggle').innerHTML = '👁️ ইন্টারফেস দেখান';
+            const toggle = document.querySelector('.sanctuary-toggle');
+            if (toggle) {
+                toggle.innerHTML = '👁️ ইন্টারফেস দেখান';
+                toggle.setAttribute('aria-pressed', 'true');
+            }
             if (window.navigator.vibrate && !prefersReducedMotion()) window.navigator.vibrate(10);
         },
 
         disable() {
             document.body.classList.remove('sanctuary-mode');
             localStorage.setItem('sanctuary_mode', 'inactive');
-            document.querySelector('.sanctuary-toggle').innerHTML = '✨ সানকচুয়ারি মোড';
+            const toggle = document.querySelector('.sanctuary-toggle');
+            if (toggle) {
+                toggle.innerHTML = '✨ সানকচুয়ারি মোড';
+                toggle.setAttribute('aria-pressed', 'false');
+            }
         }
     };
 
@@ -279,13 +295,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Phase 3: The Barakah Loop ---
 
+    const localDateKey = (date) => {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, '0');
+        const day = String(date.getDate()).padStart(2, '0');
+        return `${year}-${month}-${day}`;
+    };
+
     const HabitTracker = {
         init() {
             const sidebar = document.querySelector('.sidebar');
             if (!sidebar) return;
 
             let habits = JSON.parse(localStorage.getItem('habit_streaks')) || {};
-            const today = new Date().toISOString().split('T')[0];
 
             const container = document.createElement('div');
             container.className = 'habit-tracker-container';
@@ -306,16 +328,19 @@ document.addEventListener('DOMContentLoaded', () => {
             const today = new Date();
             
             for (let i = 6; i >= 0; i--) {
-                const date = new Date();
-                date.setDate(today.getDate() - i);
-                const dateStr = date.toISOString().split('T')[0];
+                const date = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i, 12);
+                const dateStr = localDateKey(date);
+                const isToday = i === 0;
                 
-                const dayEl = document.createElement('div');
-                dayEl.className = `habit-day ${habits[dateStr] ? 'active' : ''} ${i === 0 ? 'today' : ''}`;
+                const dayEl = document.createElement(isToday ? 'button' : 'div');
+                dayEl.className = `habit-day ${habits[dateStr] ? 'active' : ''} ${isToday ? 'today' : ''}`;
                 dayEl.innerHTML = date.getDate();
                 dayEl.title = dateStr;
                 
-                if (i === 0) {
+                if (isToday) {
+                    dayEl.type = 'button';
+                    dayEl.setAttribute('aria-pressed', habits[dateStr] ? 'true' : 'false');
+                    dayEl.setAttribute('aria-label', `আজ ${dateStr}, অভ্যাস ${habits[dateStr] ? 'সম্পন্ন' : 'অসম্পন্ন'}`);
                     dayEl.addEventListener('click', () => this.toggleToday(dateStr));
                 }
                 grid.appendChild(dayEl);
@@ -330,6 +355,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // Refresh UI
             document.getElementById('habit-grid').innerHTML = '';
             this.renderGrid(habits);
+            const todayCell = document.querySelector('.habit-day.today');
+            if (todayCell) todayCell.focus({ preventScroll: true });
             document.getElementById('streak-count').innerHTML = `🔥 ${this.getStreak(habits)}`;
             
             if (habits[dateStr]) {
@@ -342,7 +369,7 @@ document.addEventListener('DOMContentLoaded', () => {
             let streak = 0;
             let date = new Date();
             while (true) {
-                const dateStr = date.toISOString().split('T')[0];
+                const dateStr = localDateKey(date);
                 if (habits[dateStr]) {
                     streak++;
                     date.setDate(date.getDate() - 1);
@@ -407,10 +434,12 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     function updateProgressBar() {
+        var bar = document.getElementById("progress-bar");
+        if (!bar) return;
         var winScroll = document.body.scrollTop || document.documentElement.scrollTop;
         var height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-        var scrolled = (winScroll / height) * 100;
-        document.getElementById("progress-bar").style.width = scrolled + "%";
+        var scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+        bar.style.width = scrolled + "%";
     }
 
     function toggleBackToTop() {
@@ -424,7 +453,7 @@ document.addEventListener('DOMContentLoaded', () => {
     backToTopBtn.addEventListener('click', () => {
         window.scrollTo({
             top: 0,
-            behavior: 'smooth'
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth'
         });
     });
 
@@ -432,27 +461,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const themeBtn = document.getElementById('theme-btn');
     const currentTheme = localStorage.getItem('theme');
 
-    // 2.5 Hamburger Menu Toggle
+    // 2.5 Hamburger Menu Toggle (content pages with a sidebar only)
     const sidebar = document.querySelector('.sidebar');
-    const hamburger = document.createElement('button');
-    hamburger.className = 'hamburger';
-    hamburger.innerHTML = '<span>☰</span>'; // Simple hamburger icon
-    hamburger.setAttribute('aria-label', 'মেনু খুলুন/বন্ধ করুন');
-    document.body.appendChild(hamburger);
+    if (sidebar) {
+        const sidebarId = sidebar.id || 'primary-sidebar';
+        if (!sidebar.id) sidebar.id = sidebarId;
 
-    const overlay = document.createElement('div');
-    overlay.className = 'sidebar-overlay';
-    document.body.appendChild(overlay);
+        const hamburger = document.createElement('button');
+        hamburger.type = 'button';
+        hamburger.className = 'hamburger';
+        hamburger.innerHTML = '<span>☰</span>'; // Simple hamburger icon
+        hamburger.setAttribute('aria-label', 'মেনু খুলুন/বন্ধ করুন');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-controls', sidebarId);
+        document.body.appendChild(hamburger);
 
-    hamburger.addEventListener('click', () => {
-        sidebar.classList.toggle('active');
-        overlay.classList.toggle('active');
-    });
+        const overlay = document.createElement('div');
+        overlay.className = 'sidebar-overlay';
+        document.body.appendChild(overlay);
 
-    overlay.addEventListener('click', () => {
-        sidebar.classList.remove('active');
-        overlay.classList.remove('active');
-    });
+        const setMenuOpen = (open) => {
+            sidebar.classList.toggle('active', open);
+            overlay.classList.toggle('active', open);
+            hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        };
+
+        hamburger.addEventListener('click', () => {
+            setMenuOpen(!sidebar.classList.contains('active'));
+        });
+
+        overlay.addEventListener('click', () => setMenuOpen(false));
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && sidebar.classList.contains('active')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
+        });
+    }
 
     // 2.6 Active Link ARIA + skip link/main id
     const activeLink = document.querySelector('.sidebar-nav a.active');
@@ -543,6 +589,33 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if ('serviceWorker' in navigator) {
+        let pendingUpdateVersion = null;
+        let latestVersionPath = null;
+        let refreshing = false;
+        const hadController = Boolean(navigator.serviceWorker.controller);
+
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (refreshing) return;
+            if (!hadController) return; // first install/claim: no reload needed
+            refreshing = true;
+            const applyUpdate = (version) => {
+                if (version) localStorage.setItem('app_version', version);
+                window.location.reload();
+            };
+            if (pendingUpdateVersion) {
+                applyUpdate(pendingUpdateVersion);
+                return;
+            }
+            if (latestVersionPath) {
+                fetch(`${latestVersionPath}?v=${Date.now()}`, { cache: 'no-store' })
+                    .then(response => response.json())
+                    .then(data => applyUpdate(data.version))
+                    .catch(() => applyUpdate(null));
+            } else {
+                applyUpdate(null);
+            }
+        });
+
         window.addEventListener('load', () => {
             // Correct path resolution for sw.js and version.json
             const depth = window.location.pathname.split('/').filter(p => p).length;
@@ -554,14 +627,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 const stepsBack = parts.length - langIndex - 1;
                 prefix = '../'.repeat(stepsBack);
             }
-            
+
             const swPath = prefix + 'sw.js';
             const versionPath = prefix + 'version.json';
+            latestVersionPath = versionPath;
 
             navigator.serviceWorker.register(swPath)
                 .then(reg => {
                     console.log('SW Registered');
-                    
+
                     // Check for updates on load
                     checkForUpdates(reg, versionPath);
 
@@ -580,63 +654,87 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     reg.addEventListener('updatefound', () => {
                         const newWorker = reg.installing;
+                        if (!newWorker) return;
                         newWorker.addEventListener('statechange', () => {
                             if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                showUpdateNotification();
+                                showUpdateNotification(reg, versionPath);
                             }
                         });
                     });
+
+                    // An already-waiting worker may exist from a previous visit.
+                    if (reg.waiting && navigator.serviceWorker.controller) {
+                        checkForUpdates(reg, versionPath);
+                    }
                 })
                 .catch(err => console.log('SW Fail', err));
         });
 
-        let refreshing;
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-            if (refreshing) return;
-            window.location.reload();
-            refreshing = true;
-        });
-    }
-
-    async function checkForUpdates(reg, versionPath) {
-        try {
+        async function fetchLatestVersion(versionPath) {
             const response = await fetch(`${versionPath}?v=${new Date().getTime()}`, { cache: 'no-store' });
-            const remoteVersion = await response.json();
-            const localVersion = localStorage.getItem('app_version');
-
-            if (localVersion && remoteVersion.version !== localVersion) {
-                console.log('New version detected:', remoteVersion.version);
-                reg.update();
-            }
-            
-            // Store current version if not set
-            if (!localVersion) {
-                localStorage.setItem('app_version', remoteVersion.version);
-            }
-        } catch (err) {
-            console.warn('Version check failed', err);
+            if (!response.ok) throw new Error(`version.json HTTP ${response.status}`);
+            return response.json();
         }
-    }
 
-    function showUpdateNotification() {
-        const toast = document.createElement('div');
-        toast.className = 'update-toast';
-        const msg = 'নতুন ভার্সন পাওয়া গেছে!';
-        const btnTxt = 'রিফ্রেশ করুন';
-        
-        toast.innerHTML = `
-            <span>${msg}</span>
-            <button id="update-btn">${btnTxt}</button>
-        `;
-        document.body.appendChild(toast);
+        async function checkForUpdates(reg, versionPath) {
+            try {
+                const remoteVersion = await fetchLatestVersion(versionPath);
+                const localVersion = localStorage.getItem('app_version');
 
-        document.getElementById('update-btn').addEventListener('click', () => {
-            navigator.serviceWorker.getRegistration().then(reg => {
-                if (reg && reg.waiting) {
-                    reg.waiting.postMessage('skipWaiting');
+                if (localVersion && remoteVersion.version !== localVersion) {
+                    console.log('New version detected:', remoteVersion.version);
+                    pendingUpdateVersion = remoteVersion.version;
+                    await reg.update().catch((err) => console.warn('SW update failed', err && err.message));
+                    if (reg.waiting && navigator.serviceWorker.controller) {
+                        showUpdateNotification(reg, versionPath);
+                    } else if (!reg.installing && !reg.waiting) {
+                        // The active worker already matches the deployed app after a
+                        // previous update; advance the stored version.
+                        localStorage.setItem('app_version', remoteVersion.version);
+                        pendingUpdateVersion = null;
+                    }
+                }
+
+                // Store current version if not set (first install)
+                if (!localVersion) {
+                    localStorage.setItem('app_version', remoteVersion.version);
+                }
+            } catch (err) {
+                console.warn('Version check failed', err);
+            }
+        }
+
+        function showUpdateNotification(reg, versionPath) {
+            if (document.querySelector('.update-toast')) return;
+            const toast = document.createElement('div');
+            toast.className = 'update-toast';
+            const msg = 'নতুন ভার্সন পাওয়া গেছে!';
+            const btnTxt = 'রিফ্রেশ করুন';
+
+            toast.innerHTML = `
+                <span>${msg}</span>
+                <button id="update-btn">${btnTxt}</button>
+            `;
+            document.body.appendChild(toast);
+
+            document.getElementById('update-btn').addEventListener('click', async (event) => {
+                const btn = event.currentTarget;
+                btn.disabled = true;
+                try {
+                    const data = await fetchLatestVersion(versionPath);
+                    if (data.version) pendingUpdateVersion = data.version;
+                } catch (err) {
+                    console.warn('Could not refresh version before update', err);
+                }
+                const registration = await navigator.serviceWorker.getRegistration();
+                const waiting = (registration && registration.waiting) || reg.waiting;
+                if (waiting) {
+                    waiting.postMessage('skipWaiting');
+                } else {
+                    btn.disabled = false;
                 }
             });
-        });
+        }
     }
 });
 

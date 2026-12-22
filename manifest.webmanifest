@@ -2,7 +2,11 @@
   "name": "Raising Children of Jannah",
   "short_name": "Jannah Children",
   "description": "A Prophetic Blueprint for Character, Discipline, and Digital Resilience",
+  "id": "./",
+  "scope": "./",
   "start_url": "./index.html",
+  "lang": "en",
+  "dir": "ltr",
   "display": "standalone",
   "orientation": "portrait-primary",
   "categories": ["education", "lifestyle", "books"],
@@ -24,12 +28,14 @@
     {
       "src": "./bn/assets/icons/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./bn/assets/icons/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }

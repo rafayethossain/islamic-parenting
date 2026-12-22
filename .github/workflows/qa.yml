@@ -1,0 +1,42 @@
+# QA harness: static checks, FTR audit, headless-browser accessibility checks.
+# Deployment stays in static.yml; this workflow only verifies the site.
+name: QA
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "qa-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Static QA (accessibility / mobile)
+        run: python tasks/static_qa.py
+      - name: FTR audit (strict)
+        run: python tasks/ftr/ftr_audit.py --strict
+      - name: Browser QA (headless Chrome)
+        run: node tasks/browser_qa.mjs
+      - name: Keyboard walkthrough (headless Chrome)
+        run: node tasks/keyboard_qa.mjs
+      - name: axe-core accessibility check
+        run: node tasks/axe_check.mjs
