@@ -225,6 +225,7 @@ async function main() {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'jannah-qa-'));
 
   const chrome = spawn(chromePath, [
+    ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--mute-audio', `--remote-debugging-port=${DEBUG_PORT}`,
     `--user-data-dir=${profile}`, 'about:blank',

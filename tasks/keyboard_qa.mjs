@@ -247,7 +247,7 @@ async function main() {
   const server = await startServer();
   const base = `http://127.0.0.1:${server.address().port}`;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'jannah-kbd-'));
-  const chrome = spawn(chromePath, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
+  const chrome = spawn(chromePath, [...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []), '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--mute-audio', `--remote-debugging-port=${DEBUG_PORT}`,
     `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore' });
   try {

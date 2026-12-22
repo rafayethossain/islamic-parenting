@@ -196,6 +196,7 @@ async function runCase(chromePath, debugPort, entryPath, lang) {
   const base = `http://127.0.0.1:${port}`;
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'jannah-pwa-'));
   const chrome = spawn(chromePath, [
+    ...(process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
     '--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
     '--disable-extensions', '--mute-audio', `--remote-debugging-port=${debugPort}`,
     `--user-data-dir=${profile}`, 'about:blank',
