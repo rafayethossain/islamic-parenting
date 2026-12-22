@@ -71,7 +71,7 @@ Last updated: 2026-12-20 (FTR Wave 1)
 - [x] Offline/update-toast behavior in a real browser: `tasks/pwa_qa.mjs` 46 checks EN+BN, 0 issues (2026-12-22)
 - [ ] Live GitHub Pages verification for `1.0.26` / `jannah-toolkit-v31` after deploy (D-06)
 - [x] Commit/push for the earlier release wave — `29d821d` on `main` (historical)
-- [ ] Commit/push the FTR Waves 1–3 working tree (not requested yet)
+- [x] Commit/push the FTR Waves 1–3 working tree — `fbc86a6` on `main` (2026-12-22); Pages deploy runs from `static.yml`
 
 ## Phase 8 — FTR Wave 1 (executed 2026-12-20, release `1.0.24` / `jannah-toolkit-v29`)
 - [x] Formal Technical Review package (`tasks/ftr/`): 18 findings, decision register D-01–D-07; owner approved D-01
