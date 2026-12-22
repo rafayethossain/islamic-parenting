@@ -35,7 +35,15 @@ jobs:
       - name: FTR audit (strict)
         run: python tasks/ftr/ftr_audit.py --strict
       - name: Browser QA (headless Chrome)
-        run: node tasks/browser_qa.mjs
+        run: |
+          set +e
+          node tasks/browser_qa.mjs > bqa.log 2>&1
+          code=$?
+          tail -n 12 bqa.log
+          if [ $code -ne 0 ]; then
+            tail -n 10 bqa.log | sed 's/%/%25/g; s/\r//g' | while IFS= read -r line; do echo "::error title=BrowserQA::$line"; done
+          fi
+          exit $code
       - name: Keyboard walkthrough (headless Chrome)
         run: node tasks/keyboard_qa.mjs
       - name: axe-core accessibility check
