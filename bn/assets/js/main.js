@@ -708,6 +708,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (document.querySelector('.update-toast')) return;
             const toast = document.createElement('div');
             toast.className = 'update-toast';
+            toast.setAttribute('role', 'region');
+            toast.setAttribute('aria-label', 'Update available');
             const msg = 'নতুন ভার্সন পাওয়া গেছে!';
             const btnTxt = 'রিফ্রেশ করুন';
 

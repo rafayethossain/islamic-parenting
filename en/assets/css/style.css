@@ -555,8 +555,8 @@ body.dark-mode .lang-switch a:hover {
     bottom: 2rem;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--accent-green);
-    color: white;
+    background: #245240;
+    color: #FFFFFF;
     padding: 1rem 2rem;
     border-radius: 50px;
     display: flex;
@@ -774,10 +774,11 @@ body.sanctuary-mode .sanctuary-toggle:hover {
 }
 
 #update-btn {
-    background: var(--accent-gold);
-    color: white;
+    background: #8A6420;
+    color: #FFFFFF;
     border: none;
-    padding: 0.5rem 1rem;
+    min-height: 44px;
+    padding: 0.7rem 1.25rem;
     border-radius: 25px;
     cursor: pointer;
     font-weight: 700;

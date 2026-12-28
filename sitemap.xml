@@ -88,4 +88,8 @@
   <url><loc>https://rafayethossain.github.io/islamic-parenting/bn/siyam/quick-toolkit.html</loc><priority>0.7</priority></url>
   <url><loc>https://rafayethossain.github.io/islamic-parenting/bn/siyam/tracker.html</loc><priority>0.7</priority></url>
   <url><loc>https://rafayethossain.github.io/islamic-parenting/bn/siyam/template-siyam.html</loc><priority>0.5</priority></url>
+
+  <!-- Dua & Dhikr -->
+  <url><loc>https://rafayethossain.github.io/islamic-parenting/en/duas/index.html</loc><priority>0.8</priority></url>
+  <url><loc>https://rafayethossain.github.io/islamic-parenting/bn/duas/index.html</loc><priority>0.8</priority></url>
 </urlset>

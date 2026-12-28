@@ -110,4 +110,5 @@ Last updated: 2026-12-20 (FTR Wave 1)
 - [x] Release bumped with `update-version.ps1`: `1.0.26` / `jannah-toolkit-v31`
 - [x] CI fix + ambient WebGL guard after the first QA runs failed on the runner: release `1.0.27` / `jannah-toolkit-v32`
 - [x] Content improvement pass 1 (Siyam + Salat, EN+BN) and second-pass long-sentence splits: release `1.0.28` / `jannah-toolkit-v33`
+- [x] Update-toast accessibility fix (44px button, fixed contrast colors, landmark role): release `1.0.29` / `jannah-toolkit-v34`
 - [ ] Commit/push/deploy (not requested yet)

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jannah-toolkit-v33';
+const CACHE_NAME = 'jannah-toolkit-v34';
 
 const ASSETS = [
     './',
@@ -6,6 +6,8 @@ const ASSETS = [
     './manifest.webmanifest',
     './en/index.html',
     './bn/index.html',
+    './en/duas/index.html',
+    './bn/duas/index.html',
     './en/parenting/index.html',
     './bn/parenting/index.html',
     './en/salat/index.html',
