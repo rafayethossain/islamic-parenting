@@ -9,8 +9,8 @@ Done as of this commit: FTR Waves 1–3 (`1.0.26 / jannah-toolkit-v31`), the par
 
 Remaining, in order:
 
-1. **Siyam module pages** (readability pass 1, EN first then BN): `en/siyam/module-01..09`, `bn/siyam/module-01..10`, `quick-toolkit`, `tracker`.
-2. **Salat module pages: blocked on owner decision.** EN and BN are different pages in several modules (for example EN Parent Guide vs BN Essential Duas in module-08; module-09 has 8 headings in EN and 4 in BN). Name the canonical side before any rewrite.
+1. **Siyam module pages:** readability pass 1 is done for modules 01–10, quick toolkit and tracker (EN+BN as applicable). Remaining Siyam work is structural: add missing EN module-10 only if the owner approves creating it, and the template-page decision below.
+2. **Salat module pages:** readability pass 1 is done for all EN/BN Salat pages. Structural rewrites remain blocked on the owner decision. EN and BN are different pages in several modules (for example EN Parent Guide vs BN Essential Duas in module-08; module-09 has 8 headings in EN and 4 in BN). Name the canonical side before any rewrite.
 3. **`bn/siyam/template-siyam.html`: owner decision.** It is an orphan with 21 `{{...}}` placeholders and is precached and in the sitemap: complete it, exclude it from the sitemap/precache, or delete it.
 4. **Personalization (B5):** needs the owner's own words (author note, why this project, local examples). No invented anecdotes.
 5. **Human gates:** Islamic content review, Bengali proofreading, real screen-reader session, real-device PWA test, live Pages verification after deploy. Sign-off table: `tasks/ftr/05-human-review-packet.md`.
@@ -21,8 +21,8 @@ Remaining, in order:
 | Batch | Scope | Status | Evidence | Gate |
 |---|---|---|---|---|
 | B1 | Islamic reference classification (`tasks/islamic_ref_check.py`) | done (report) / owner gate | `01-reference-audit.md`, `islamic_ref_report.json` | human review of applied refs |
-| B2 | BN readability: Parenting BN chapters | in progress (1/12 pages) | `bn/parenting/index.html` | BN proofreading sign-off |
-| B3 | EN humanize: worst parenting pages | in progress (4 pages) | chapter-02, index, chapter-06, chapter-04 | automated suite |
+| B2 | BN readability: Parenting BN chapters, then Siyam BN | in progress | parenting BN all chapters; Siyam BN modules 01, 02, 07 | BN proofreading sign-off |
+| B3 | EN humanize: parenting, then Siyam and Salat | in progress | parenting EN all chapters; Siyam EN modules 01, 02, 07; Salat EN module-07 | automated suite |
 | B4 | Completeness/connection (template page, BN-only pages, cross-links) | in progress: parenting chapters filled; Salat mismatches await owner | `06-bilingual-parity.md` | owner decision on Salat + template page |
 | B5 | Personalization slots | todo | | owner input |
 | B6 | Final QA + release notes | todo | | full gate |
@@ -77,6 +77,51 @@ Remaining, in order:
 | 2026-12-22 | `bn/parenting/conclusion.html` | BN readability (B2) | 5 verified edits: not-X-but-Y rewritten, citation formats, opener trimmed, `প্রফেটিক`→`নববী` | dashes reduced | awaiting BN proofreading gate |
 | 2026-12-22 | `en/siyam/index.html` | EN readability (B3) | 1 verified edit: not-X-but-Y rewritten | tells reduced | pass 1 done |
 | 2026-12-22 | `bn/siyam/index.html` | BN readability (B2) | 6 verified edits: not-X-but-Y rewritten, `প্রোকৌশল`→`বিশেষ পরামর্শ`, spelling fixes (`রূপালি`, `সোনালি`, `দিই`, `দেন`) | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/siyam/module-01.html` | EN readability (B3) | 2 verified edits + `(pbuh)`→ﷺ span (x1 explicit + x2 global): lowercase typo fixed, source format | pass 1 done | Islamic queue |
+| 2026-12-28 | `bn/siyam/module-01.html` | BN readability (B2) | 2 verified edits: dash→comma, `উদ্দাম`→`দয়ালু` | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/siyam/module-02.html` | EN readability (B3) | 2 verified edits: not-X-but-Y rewritten, dash→colon | tells reduced | pass 1 done |
+| 2026-12-28 | `bn/siyam/module-02.html` | BN readability (B2) | 1 verified edit: `জান্নাত একটি`→`জান্নাতে একটি` | grammar fixed | awaiting BN proofreading gate |
+| 2026-12-28 | `en/siyam/module-07.html` | EN readability + parity fill (B3/B4) | Added BN Aisha (RA) context; source format fixed; `(pbuh)`→ﷺ span | pass 1 done | Islamic review queued |
+| 2026-12-28 | `bn/siyam/module-07.html` | BN readability (B2) | 1 verified edit: source dash→comma | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/salat/module-07.html` | EN readability (B3) | 2 verified edits: dashes→colons in quoted speech | punctuation fixed | Islamic queue (benefit claims) |
+| 2026-12-28 | `en/siyam/module-03.html` | EN readability (B3) | 2 verified edits: not-X-but-Y rewritten (x2 in concept lines) | tells reduced | pass 1 done |
+| 2026-12-28 | `bn/siyam/module-03.html` | BN readability (B2) | 2 verified edits: not-X-but-Y rewritten (x2, parallel to EN) | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/salat/index.html` | EN readability (B3) | 4 verified edits: not-X-but-Y rewritten, punctuation, filler removed | tells reduced | pass 1 done |
+| 2026-12-28 | `en/salat/module-03.html` | EN readability (B3) | 4 verified edits: not-X-but-Y rewritten, dashes removed, `(PBUH)`→ﷺ span (x3 total incl. meaning line) | tells reduced | Arabic-split defect queued |
+| 2026-12-28 | `en/siyam/module-04.html` | EN readability (B3) | 4 verified edits: not-X-but-Y rewritten, `(pbuh)`→ﷺ span, 2 source formats | tells reduced | pass 1 done |
+| 2026-12-28 | `bn/siyam/module-04.html` | BN readability (B2) | 3 verified edits: not-X-but-Y rewritten, 2 source formats | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/siyam/module-06.html` | EN readability (B3) | 1 verified edit + `(pbuh)`→ﷺ span x2: not-X-but-Y rewritten | tells reduced | Arabic-split defect queued |
+| 2026-12-28 | `en/siyam/module-05.html` | EN readability (B3) | 1 verified edit + `(pbuh)`→ﷺ span x2 | tells reduced | pass 1 done |
+| 2026-12-28 | `bn/siyam/module-05.html` | BN readability (B2) | 1 verified edit | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/siyam/module-08.html` | EN readability (B3) | 1 verified edit: not-X-but-Y rewritten | tells reduced | pass 1 done |
+| 2026-12-28 | `bn/siyam/module-08.html` | BN readability (B2) | 2 verified edits: not-X-but-Y rewritten, plainer phrase | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/siyam/module-09.html` | EN readability (B3) | 2 verified edits: not-X-but-Y rewritten, `Absolutely!`→`Yes.` | tells reduced | pass 1 done |
+| 2026-12-28 | `bn/siyam/module-09.html` | BN readability (B2) | 2 verified edits: not-X-but-Y rewritten, `অবশ্যই!`→`হ্যাঁ।` | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `bn/salat/index.html` | BN readability (B2) | 3 verified edits: `প্রোকৌশল`→`বিশেষ পরামর্শ`, typo `জান জানো` fixed, `আসুন` filler removed | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/salat/module-01.html` | EN readability (B3) | 1 verified edit + `(PBUH)`→ﷺ span x3 | punctuation fixed | pass 1 done |
+| 2026-12-28 | `bn/salat/module-01.html` | BN readability (B2) | 1 verified edit + `প্রোকৌশল`→`বিশেষ পরামর্শ` x2 | tells reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/salat/module-02.html` | EN readability (B3) | 2 verified edits + `(PBUH)`→ﷺ span x2 | punctuation fixed | Arabic-split defect queued |
+| 2026-12-28 | `bn/salat/module-02.html` | BN readability (B2) | 3 verified edits: `অবশ্যই না!` removed, `প্রোকৌশল`→`বিশেষ পরামর্শ`, dash→colon | tells reduced | awaiting BN proofreading gate; BN-only response table + after-adhan dua noted for parity |
+| 2026-12-28 | `en/salat/module-04.html` | EN readability (B3) | 3 verified edits: dashes→colons in quoted speech | punctuation fixed | pass 1 done |
+| 2026-12-28 | `bn/salat/module-04.html` | BN readability (B2) | 2 verified edits: `প্রোকৌশল`→`বিশেষ পরামর্শ`, dash→colon | tells reduced | Arabic-split defect queued (Fatiha line) |
+| 2026-12-28 | `en/salat/module-05.html` | EN readability (B3) | 1 verified edit + `(PBUH)`→ﷺ span x3 | punctuation fixed | Islamic queue (benefit claims) |
+| 2026-12-28 | `bn/salat/module-05.html` | BN readability (B2) | Read; prose already clear; Arabic Durood split defect queued | no prose edit | awaiting BN proofreading gate |
+| 2026-12-28 | `en/salat/module-06.html` | EN readability (B3) | `(PBUH)`→ﷺ span x1 | consistency | pass 1 done; surah set differs from BN |
+| 2026-12-28 | `bn/salat/module-06.html` | BN readability (B2) | Read; Arabic Fatiha split defect queued; surah set (Fil/Quraysh/Ma'un/Kawthar) differs from EN | no prose edit | awaiting BN proofreading + Islamic review |
+| 2026-12-28 | `en/salat/module-08.html` | EN readability (B3) | `(PBUH)`→ﷺ span x2 | consistency | pass 1 done; page differs from BN twin |
+| 2026-12-28 | `bn/salat/module-08.html` | BN readability (B2) | Read; Arabic Shahada split defect queued | no prose edit | awaiting BN proofreading + Islamic review |
+| 2026-12-28 | `en/salat/module-09.html` | EN readability (B3) | 5 verified edits: dashes→colons, capitalization | punctuation fixed | pass 1 done |
+| 2026-12-28 | `bn/salat/module-09.html` | BN readability (B2) | 4 verified edits: lesson numbers ৮.x→৯.x corrected, not-X-but-Y rewritten | numbering fixed | awaiting BN proofreading gate |
+| 2026-12-28 | `bn/salat/module-07.html` | BN readability (B2) | Read; Arabic split defects queued (As-Samad, Al-Falaq x3, Al-Khannas) | no prose edit | awaiting BN proofreading + Islamic review |
+| 2026-12-28 | `bn/salat/module-10.html` | BN readability (B2) | 6 verified edits: dashes→colons in quoted speech (x4), pronoun typo `ও`→`সে`, `ক্বিয়াস`→`কিয়াম` | punctuation/typos fixed | awaiting BN proofreading gate |
+| 2026-12-28 | `en/parenting/chapter-02.html` | EN readability pass 2 (B3) | 5 verified long-sentence splits (GPS, policeman lesson, self-governance, surveillance paradox, Tarbiyah goal) | avg sentence and >25w count reduced | pass 2 done |
+| 2026-12-28 | `bn/parenting/chapter-02.html` | BN readability pass 2 (B2) | 3 verified long-sentence splits (GPS, digital age, Hijrah deposit) | long sentences reduced | awaiting BN proofreading gate |
+| 2026-12-28 | `en/parenting/index.html` | EN readability pass 2 (B3) | 1 verified long-sentence split (manager/gardener) | readability improved | pass 2 done |
+| 2026-12-28 | `bn/siyam/module-10.html` | BN readability (B2) | 1 verified edit: redundant `ব্যস্ত ও কর্মব্যস্ত`→`ব্যস্ত` | repetition removed | Arabic-split defect queued |
+| 2026-12-28 | `en/siyam/quick-toolkit.html` | EN readability (B3) | 1 verified edit: awkward opener made plainer | clarity improved | pass 1 done |
+| 2026-12-28 | `bn/siyam/quick-toolkit.html` | BN readability (B2) | 1 verified edit: `চাক্ষুষভাবে`→`এক নজরে` | clarity improved | awaiting BN proofreading gate |
+| 2026-12-28 | `en/siyam/tracker.html`, `bn/siyam/tracker.html` | review (B2/B3) | Read; already clear and parallel; no prose edit needed | — | no change |
+
 
 ## Islamic review queue (from B1 and page edits)
 
@@ -98,6 +143,19 @@ Remaining, in order:
 | `en/parenting/chapter-03.html` | Translated BN sections (Sabr/co-regulation) | New English renderings from BN | To verify |
 | `en/parenting/chapter-05.html` | "A moment of reflection is worth more than sixty years of worship" | Unsourced claim carried from BN | To verify |
 | `en/parenting/chapter-05.html` | Zaid ibn Thabit learned languages "in fifteen days" | Narration needs a source | To verify |
+| `en/siyam/module-07.html` | Aisha (RA) asked what to say on Laylatul Qadr | Added from BN; hadith reference not stated on page | To verify |
+| `en/salat/module-07.html` | Benefit claims: fingers testify; Ayatul Kursi angel guard; leaving-home angels guard; eight gates after wudu; Sayyidul Istighfar and Paradise if one dies that day | No references on page | To verify |
+| `en/salat/module-03.html` | Wudu dua Arabic split by an intruding Bengali letter (মুহাম্ম + দ + ًا) | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `en/salat/module-03.html` | "Purity is half of faith"; mistakes washed away; Prophet recognizing believers by wudu glow | Hadith/benefit claims without references on page | To verify |
+| `en/siyam/module-06.html`, `bn/siyam/module-06.html` | Generosity hadith Arabic split by Bengali `(সা.)` between fragments | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `bn/siyam/module-10.html` | Shahada Arabic split twice by Bengali `িক` between fragments | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `en/salat/module-02.html` | Hawqala Arabic split by Bengali `া` between fragments | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `bn/salat/module-04.html` | Fatiha line 3 starts with Bengali `ম` before the Arabic span | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `bn/salat/module-05.html` | Durood Ibrahim Arabic split by Bengali `দ` (আলি মুহাম্ম + দ + ং) | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `bn/salat/module-06.html` | Fatiha verse 4 Arabic split twice by Bengali `ন` | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `bn/salat/module-08.html` | Shahada Arabic split by Bengali `দ` (মুহাম্ম + দ + ًا) | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `bn/salat/module-07.html` | Arabic split by Bengali letters: `ম` in As-Samad, `ম` x3 in Al-Falaq, `খ` in Al-Khannas | Arabic text corruption; needs Islamic review before any repair | To verify |
+| `en/salat/module-05.html` | Tashahhud/Durood/Salam benefit claims (angels writing deeds, etc.) | Several benefit statements without references | To verify |
 | `en/parenting/chapter-07.html` | Shepherd hadith | EN says "(Sahih Bukhari)", BN says "(সহীহ বুখারী ও মুসলিম)" | To verify |
 | `en/parenting/chapter-07.html` | Thorn-removal hadith | EN paraphrases without a reference; BN cites Sahih Bukhari | To verify |
 | `bn/siyam/template-siyam.html` | 21 `{{...}}` placeholders | Template residue; orphan page | Owner decision |
