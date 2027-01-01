@@ -539,15 +539,24 @@
         localStorage.setItem('theme', 'light');
     }
 
-    // 3. Simple Bookmark (Save Scroll Position)
+    // 3. Reading bookmark: resume only when returning to this page via
+    // Back/Forward or reload, and only if the saved spot is not near the end
+    // (a finished chapter should reopen at the top, not the bottom).
     window.addEventListener('beforeunload', () => {
         localStorage.setItem('scrollPos_' + window.location.pathname, window.scrollY);
     });
 
-    const savedPos = localStorage.getItem('scrollPos_' + window.location.pathname);
-    if (savedPos) {
-        window.scrollTo(0, parseInt(savedPos));
-    }
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // we restore (or reset) ourselves below
+    window.addEventListener('pageshow', () => {
+        const navEntry = performance.getEntriesByType('navigation')[0];
+        const navType = navEntry ? navEntry.type : 'navigate';
+        if (navType !== 'reload' && navType !== 'back_forward') return;
+        const savedPos = parseInt(localStorage.getItem('scrollPos_' + window.location.pathname) || '', 10);
+        if (!savedPos || savedPos <= 0) return;
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll > 0 && savedPos >= maxScroll * 0.85) { window.scrollTo({ top: 0, behavior: 'instant' }); return; } // finished reading: start at top
+        window.scrollTo({ top: savedPos, behavior: 'instant' });
+    });
 
     // 4. PWA Service Worker Registration & Installation
     let deferredPrompt;

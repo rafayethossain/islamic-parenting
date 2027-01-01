@@ -703,7 +703,7 @@ body.sanctuary-mode .sanctuary-toggle:hover {
     background: var(--white);
     border: 1px solid var(--border-color);
     border-radius: 12px;
-    padding: 1.5rem;
+    padding: 1rem;
     margin-top: 2rem;
 }
 
@@ -724,8 +724,8 @@ body.sanctuary-mode .sanctuary-toggle:hover {
 
 .habit-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
 }
 
 .habit-day {
@@ -735,6 +735,7 @@ body.sanctuary-mode .sanctuary-toggle:hover {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 0;
     font-size: 0.7rem;
     font-family: var(--font-ui);
     color: var(--text-color);
@@ -1118,7 +1119,7 @@ a:hover { color: var(--accent-gold); }
 .quiz-feedback { color: var(--text-color); }
 
 /* Habit tracker */
-.habit-day { min-width: 36px; min-height: 36px; font-size: 0.8rem; }
+.habit-day { min-width: 0; min-height: 24px; font-size: 0.8rem; }
 .habit-day.today { border: 2px solid var(--accent-gold-decor); }
 
 /* Floating controls */
