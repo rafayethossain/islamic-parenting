@@ -955,7 +955,7 @@ body.dark-mode {
     --accent-gold-decor: #E0BE6A;
     --surface: #221B36;
     --surface-alt: #2A2342;
-    --sidebar-bg: #171C1A;
+    --sidebar-bg: #1D1830;
     --border-color: #3A3352;
     --border-strong: #8B84A8; /* 3.68:1 on page bg - interactive control boundaries (SC 1.4.11) */
     --focus-ring: #E8C87A;
@@ -1129,10 +1129,9 @@ body.dark-mode .particle { background: #E8C87A; }
 body.dark-mode h1, body.dark-mode h3, body.dark-mode .sidebar h2,
 body.dark-mode .sidebar-nav a:hover, body.dark-mode .wisdom-box strong,
 body.dark-mode .dev-link { color: var(--accent-green); }
-body.dark-mode .phrase-table th { color: #221B36; } /* on light-lavender header bg */
 body.dark-mode .habit-day.active { color: #221B36; } /* on light-lavender fill */
 body.dark-mode .lang-switch a:hover { color: #FFFFFF !important; } /* on mid-lavender bg */
-body.dark-mode .module-10-page .time-tag { color: #17102B; } /* on gold tag bg */
+body.dark-mode.module-10-page .time-tag { color: #17102B; } /* on gold tag bg */
 
 /* Mobile refinements */
 @media (max-width: 900px) {
@@ -1685,3 +1684,5 @@ input[type="checkbox"] {
 
 /* Qur'anic duas index (TOC) links: chip-size tap targets */
 .toc-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.15rem 0.4rem; margin: 0.1rem 0; }
+body.dark-mode .phrase-table th { background-color: #5B4396; color: #FFFFFF; }
+body.dark-mode #save-tracker-btn { color: #221B36; }
