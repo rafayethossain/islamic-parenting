@@ -3,7 +3,7 @@
 Checks:
 - <title> present and non-empty
 - meta description present and non-empty
-- meta theme-color matches the current brand token (#245240)
+- meta theme-color matches the current brand token (#412F6B royal lavender)
 - no duplicate <title> across pages
 
 Run: python tasks/meta_check.py
@@ -15,7 +15,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIP = {'.git', 'node_modules', 'tasks'}
-THEME = '#245240'
+THEME = '#412F6B'
 
 issues = []
 titles = defaultdict(list)

@@ -22,8 +22,8 @@
       "description": "English Version"
     }
   ],
-  "background_color": "#FCFBF7",
-  "theme_color": "#245240",
+  "background_color": "#FBF8F1",
+  "theme_color": "#412F6B",
   "icons": [
     {
       "src": "./bn/assets/icons/icon-192.png",

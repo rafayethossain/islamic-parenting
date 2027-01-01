@@ -7,6 +7,9 @@ Covers:
 Decorative borders/dividers are exempt from SC 1.4.11, so they are reported
 separately as informational and do not fail the run.
 
+Palette: Royal Lavender & Modern Gold (portfolio Deep Lavender & Sand).
+See tasks/color-theme-plan.md (local).
+
 Run: python tasks/contrast_check.py
 Exit code 1 if any required pair fails.
 """
@@ -32,42 +35,42 @@ def ratio(fg, bg):
 # label, foreground, background, minimum ratio
 REQUIRED = [
     # --- Light theme, text (SC 1.4.3) ---
-    ('light: body text on page bg',        '#1F2A26', '#FBF8F3', 4.5),
-    ('light: muted text on page bg',       '#4D5A56', '#FBF8F3', 4.5),
-    ('light: green accent on page bg',     '#245240', '#FBF8F3', 4.5),
-    ('light: gold accent on page bg',      '#8A6420', '#FBF8F3', 4.5),
-    ('light: body text on card surface',   '#1F2A26', '#FFFFFF', 4.5),
-    ('light: muted text on surface-alt',   '#4D5A56', '#F3EFE8', 4.5),
-    ('light: green accent on card',        '#245240', '#FFFFFF', 4.5),
+    ('light: body text on page bg',        '#1E1934', '#FBF8F1', 4.5),
+    ('light: muted text on page bg',       '#4A4468', '#FBF8F1', 4.5),
+    ('light: royal accent on page bg',     '#412F6B', '#FBF8F1', 4.5),
+    ('light: gold accent on page bg',      '#8A6420', '#FBF8F1', 4.5),
+    ('light: body text on card surface',   '#1E1934', '#FFFFFF', 4.5),
+    ('light: muted text on surface-alt',   '#4A4468', '#F3EFE8', 4.5),
+    ('light: royal accent on card',        '#412F6B', '#FFFFFF', 4.5),
     ('light: gold accent on card',         '#8A6420', '#FFFFFF', 4.5),
     # --- Light theme, controls (SC 1.4.11) ---
-    ('light: control border on page bg',   '#8F8776', '#FBF8F3', 3.0),
-    ('light: control border on card',      '#8F8776', '#FFFFFF', 3.0),
-    ('light: habit cell border on sidebar', '#8F8776', '#F6F2EA', 3.0),
+    ('light: control border on page bg',   '#8B84A8', '#FBF8F1', 3.0),
+    ('light: control border on card',      '#8B84A8', '#FFFFFF', 3.0),
+    ('light: habit cell border on sidebar', '#8B84A8', '#F4EFFA', 3.0),
     # --- Dark theme, text (SC 1.4.3) ---
-    ('dark: body text on page bg',         '#EDF2EF', '#121614', 4.5),
-    ('dark: muted text on page bg',        '#C7D2CD', '#121614', 4.5),
-    ('dark: green accent on page bg',      '#7FC7A5', '#121614', 4.5),
-    ('dark: gold accent on page bg',       '#E3C67A', '#121614', 4.5),
-    ('dark: body text on card surface',    '#EDF2EF', '#1A201D', 4.5),
-    ('dark: muted text on surface-alt',    '#C7D2CD', '#202825', 4.5),
-    ('dark: green accent on card',         '#7FC7A5', '#1A201D', 4.5),
-    ('dark: gold accent on card',          '#E3C67A', '#1A201D', 4.5),
+    ('dark: body text on page bg',         '#EDEAF6', '#171222', 4.5),
+    ('dark: muted text on page bg',        '#B9B2CC', '#171222', 4.5),
+    ('dark: royal-light accent on page bg', '#C4B5FD', '#171222', 4.5),
+    ('dark: gold accent on page bg',       '#E8C87A', '#171222', 4.5),
+    ('dark: body text on card surface',    '#EDEAF6', '#221B36', 4.5),
+    ('dark: muted text on surface-alt',    '#B9B2CC', '#2A2342', 4.5),
+    ('dark: royal-light accent on card',   '#C4B5FD', '#221B36', 4.5),
+    ('dark: gold accent on card',          '#E8C87A', '#221B36', 4.5),
     # --- Dark theme, controls (SC 1.4.11) ---
-    ('dark: control border on page bg',    '#62746C', '#121614', 3.0),
-    ('dark: control border on quiz bg',    '#62746C', '#202825', 3.0),
+    ('dark: control border on page bg',    '#8B84A8', '#171222', 3.0),
+    ('dark: control border on quiz bg',    '#8B84A8', '#2A2342', 3.0),
     # --- Diagram strokes (meaningful graphics) ---
-    ('light: diagram green stroke',        '#245240', '#F6F2EA', 3.0),
-    ('light: diagram gold stroke',         '#8A6420', '#F6F2EA', 3.0),
-    ('dark: diagram green stroke',         '#7FC7A5', '#202825', 3.0),
-    ('dark: diagram gold stroke',          '#D4AF63', '#202825', 3.0),
+    ('light: diagram royal stroke',        '#412F6B', '#F4EFFA', 3.0),
+    ('light: diagram gold stroke',         '#8A6420', '#F4EFFA', 3.0),
+    ('dark: diagram royal stroke',         '#C4B5FD', '#2A2342', 3.0),
+    ('dark: diagram gold stroke',          '#E0BE6A', '#2A2342', 3.0),
 ]
 
 # Reported for awareness only; decorative, exempt from SC 1.4.11.
 INFORMATIONAL = [
-    ('light: decorative divider',          '#D8D2C7', '#FBF8F3'),
-    ('light: decorative gold ornament',    '#C7A45A', '#FBF8F3'),
-    ('dark: decorative divider',           '#34403B', '#121614'),
+    ('light: decorative divider',          '#DCD5E6', '#FBF8F1'),
+    ('light: decorative gold ornament',    '#C9A227', '#FBF8F1'),
+    ('dark: decorative divider',           '#3A3352', '#171222'),
 ]
 
 
