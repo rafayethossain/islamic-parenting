@@ -331,7 +331,7 @@ p {
     transition: background 0.2s;
 }
 
-.btn:hover { background-color: #244738; }
+.btn:hover { background-color: #342557; }
 
 /* Progress Bar */
 #progress-container {
@@ -504,7 +504,7 @@ body.dark-mode .btn {
 }
 
 body.dark-mode .btn:hover {
-    background-color: #5ab38e;
+    background-color: #CDBBF5;
 }
 
 body.dark-mode .wisdom-box {
@@ -1040,7 +1040,7 @@ a:hover { color: var(--accent-gold); }
 .btn:hover, .lang-switch a:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 .btn:active { transform: translateY(0); }
 .btn { background-color: var(--accent-green); color: #fff !important; }
-.btn:hover { background-color: #1b3f32; color: #fff !important; }
+.btn:hover { background-color: #342557; color: #fff !important; }
 .lang-switch a { background-color: #8A6420; color: #fff !important; }
 .lang-switch a:hover { background-color: var(--accent-green); }
 
@@ -1114,18 +1114,25 @@ a:hover { color: var(--accent-gold); }
 .footer-note { color: var(--text-muted); opacity: 1; }
 
 /* Dark mode fixes */
-body.dark-mode .btn { background-color: #5B4396; color: #17102B !important; }
-body.dark-mode .btn:hover { background-color: #CDBBF5; }
+body.dark-mode .btn { background-color: #5B4396; color: #FFFFFF !important; }
+body.dark-mode .btn:hover { background-color: #CDBBF5; color: #17102B !important; }
 body.dark-mode .lang-switch a { background-color: #E0BE6A; color: #1A1A14 !important; }
 body.dark-mode .sidebar-nav a:hover { background: rgba(196, 181, 253,0.12); }
 body.dark-mode .sidebar-nav a.active { background: rgba(196, 181, 253,0.16); color: #E8C87A; }
-body.dark-mode .wisdom-box { background-color: #1C2320; }
+body.dark-mode .wisdom-box { background-color: #2A2342; }
 body.dark-mode .module-card .card-footer { color: #E8C87A; }
 body.dark-mode .module-card.salat .start-btn { color: #E8C87A; }
 body.dark-mode .sanctuary-toggle:hover { color: #17102B; }
 body.dark-mode .quiz-option { background: #2A2342; color: var(--text-color); }
-body.dark-mode .quiz-option:hover { background: #26302C; }
+body.dark-mode .quiz-option:hover { background: #342A52; }
 body.dark-mode .particle { background: #E8C87A; }
+body.dark-mode h1, body.dark-mode h3, body.dark-mode .sidebar h2,
+body.dark-mode .sidebar-nav a:hover, body.dark-mode .wisdom-box strong,
+body.dark-mode .dev-link { color: var(--accent-green); }
+body.dark-mode .phrase-table th { color: #221B36; } /* on light-lavender header bg */
+body.dark-mode .habit-day.active { color: #221B36; } /* on light-lavender fill */
+body.dark-mode .lang-switch a:hover { color: #FFFFFF !important; } /* on mid-lavender bg */
+body.dark-mode .module-10-page .time-tag { color: #17102B; } /* on gold tag bg */
 
 /* Mobile refinements */
 @media (max-width: 900px) {
@@ -1167,8 +1174,8 @@ body.dark-mode .hub-header .tagline { color: #E8C87A; }
     background: rgba(65, 47, 107,0.08); color: var(--accent-green);
 }
 .module-card.salat .card-icon { background: rgba(138,100,32,0.12); color: #7A5A1A; }
-.module-card.siyam .card-icon { background: rgba(52, 96, 148, 0.10); color: #3E5EA6; }
-body.dark-mode .module-card.siyam .card-icon { color: #A8C0F0; background: rgba(155,194,255,0.12); }
+.module-card.siyam .card-icon { background: rgba(80, 59, 130, 0.10); color: #503B82; }
+body.dark-mode .module-card.siyam .card-icon { color: #C4B5FD; background: rgba(196,181,253,0.12); }
 
 /* Ambient canvas */
 #ambient-canvas {
@@ -1228,7 +1235,7 @@ body.dark-mode input[type="radio"] {
 :root {
         --card-parenting: #ECE7F8;
         --card-salat: #FBF3DE;
-        --card-siyam: #E9EDFA;
+        --card-siyam: #E7E0F5;
         --card-locked: #f5f5f5;
     }
 
@@ -1335,8 +1342,8 @@ body.dark-mode input[type="radio"] {
     .module-card.salat::after { background: var(--accent-gold); }
     .module-card.salat:hover { border-color: var(--accent-gold); }
 
-    .module-card.siyam::after { background: #4a90e2; }
-    .module-card.siyam:hover { border-color: #4a90e2; }
+    .module-card.siyam::after { background: #6D5BB5; }
+    .module-card.siyam:hover { border-color: #6D5BB5; }
 
     .module-card h3 {
         margin-top: 0;
