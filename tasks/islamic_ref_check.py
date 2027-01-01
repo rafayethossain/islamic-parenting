@@ -33,7 +33,9 @@ HONORIFIC = '\ufdfa\ufdfb'
 
 
 def bn_digits_to_int(s: str) -> int:
-    return int(''.join(str(int(c) - 0x09E6) if '\u09e6' <= c <= '\u09ef' else c for c in s))
+    digits = ''.join(str(ord(c) - 0x09E6) if '\u09e6' <= c <= '\u09ef' else c
+                     for c in s if c.isdigit() or '\u09e6' <= c <= '\u09ef')
+    return int(digits) if digits else 0
 
 
 def normalize(text: str) -> str:
