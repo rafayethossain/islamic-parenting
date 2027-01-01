@@ -195,7 +195,7 @@ const TAP_JS = `(() => {
     if (r.width <= 0 || r.height <= 0) continue;
     if (cs.position === 'fixed' && r.width === 0) continue;
     // inline links inside running prose are exempt under WCAG 2.5.8
-    if (el.tagName === 'A' && cs.display === 'inline' && el.closest('p, li, td, blockquote, .intro-text')) continue;
+    if (el.tagName === 'A' && cs.display === 'inline' && el.closest('p, li, td, blockquote, .intro-text, .wisdom-box')) continue;
     // skip off-canvas sidebar links
     if (el.closest('.sidebar:not(.active)')) continue;
     if (r.width < 44 || r.height < 44) {

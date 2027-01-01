@@ -1675,3 +1675,6 @@ input[type="checkbox"] {
             font-size: 0.8rem;
             font-weight: bold;
         }
+
+/* Qur'anic duas index (TOC) links: chip-size tap targets */
+.toc-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0.15rem 0.4rem; margin: 0.1rem 0; }
