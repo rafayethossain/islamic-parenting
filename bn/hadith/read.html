@@ -65,6 +65,10 @@
                 <div class="hadith-pager">
                     <a class="quran-btn secondary" id="prev-link" href="#" style="text-decoration:none;">← Prev</a>
                     <button class="quran-btn fav-btn" id="fav-btn" type="button">☆ Bookmark</button>
+                    <button class="quran-btn secondary" id="copy-btn" type="button">Copy</button>
+                    <button class="quran-btn secondary" id="share-btn" type="button">Share</button>
+                    <button class="quran-btn secondary" id="font-minus" type="button" aria-label="Decrease font size">A−</button>
+                    <button class="quran-btn secondary" id="font-plus" type="button" aria-label="Increase font size">A+</button>
                     <a class="quran-btn secondary" id="next-link" href="#" style="text-decoration:none;">Next →</a>
                 </div>
 
@@ -72,6 +76,7 @@
                     <a class="btn" id="back-book" href="index.html">← All Books</a>
                     <span></span>
                 </div>
+                <p class="quran-status" id="read-action-status" role="status"></p>
 
             </article>
         </main>
@@ -113,6 +118,31 @@
             const fav = isFav();
             btn.classList.toggle('active', fav);
             btn.textContent = fav ? (BN ? '★ বুকমার্ক করা' : '★ Bookmarked') : (BN ? '☆ Bookmark' : '☆ Bookmark');
+        }
+
+        let currentPlain = '';
+        let fontScale = parseInt(localStorage.getItem('hadith_font') || '100', 10) || 100;
+        function applyFont() {
+            const body = document.getElementById('read-body');
+            if (body) body.style.fontSize = fontScale + '%';
+        }
+        function setActionStatus(msg) {
+            const el = document.getElementById('read-action-status');
+            if (el) el.textContent = msg;
+        }
+        async function copyHadith() {
+            if (!currentPlain) return;
+            try {
+                await navigator.clipboard.writeText(currentPlain);
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = currentPlain;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+                ta.remove();
+            }
+            setActionStatus(BN ? 'কপি হয়েছে ✓' : 'Copied ✓');
         }
 
         async function load() {
@@ -157,7 +187,9 @@
                 else nextLink.style.display = 'none';
                 document.getElementById('back-book').href = 'book.html?book=' + book;
                 document.getElementById('back-book').textContent = BN ? '← বইয়ের পেজে ফিরুন' : '← Back to book';
+                currentPlain = [araH ? araH.text : '', bnH.text, engH ? engH.text : '', `${bookName} — ${BN ? 'হাদিস' : 'Hadith'} ${targetN}`].filter(Boolean).join('\n\n');
                 status.textContent = '';
+                applyFont();
                 refreshFavBtn();
             } catch (e) {
                 status.textContent = BN ? 'হাদিসটি লোড হয়নি — সংযোগ দেখে আবার চেষ্টা করুন।' : 'Could not load this hadith — check your connection and retry.';
@@ -171,6 +203,30 @@
             try { localStorage.setItem('hadith_favs', JSON.stringify(favs)); } catch (e) { /* ignore */ }
             refreshFavBtn();
         });
+        document.getElementById('copy-btn').addEventListener('click', copyHadith);
+        document.getElementById('share-btn').addEventListener('click', async () => {
+            if (navigator.share && currentPlain) {
+                try { await navigator.share({ title: document.title, text: currentPlain }); return; } catch (e) { /* fall through to copy */ }
+            }
+            copyHadith();
+        });
+        document.getElementById('font-minus').addEventListener('click', () => {
+            fontScale = Math.max(85, fontScale - 10);
+            try { localStorage.setItem('hadith_font', String(fontScale)); } catch (e) { /* ignore */ }
+            applyFont();
+        });
+        document.getElementById('font-plus').addEventListener('click', () => {
+            fontScale = Math.min(150, fontScale + 10);
+            try { localStorage.setItem('hadith_font', String(fontScale)); } catch (e) { /* ignore */ }
+            applyFont();
+        });
+        if (BN) {
+            document.getElementById('copy-btn').textContent = 'কপি করুন';
+            document.getElementById('share-btn').textContent = 'শেয়ার';
+            document.getElementById('prev-link').textContent = '← আগের হাদিস';
+            document.getElementById('next-link').textContent = 'পরের হাদিস →';
+        }
+        applyFont();
         load();
 
     </script>

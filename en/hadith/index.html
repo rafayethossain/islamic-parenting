@@ -65,6 +65,22 @@
                     <h2>Hadith of the Day</h2>
                     <p class="quran-status" id="daily-status" role="status">Loading…</p>
                     <div id="daily-card"></div>
+                    <button class="quran-btn secondary" id="daily-shuffle" type="button">↻ Another hadith</button>
+                </section>
+
+                <section id="search">
+                    <h2>Search in a Book</h2>
+                    <div class="hadith-toolbar">
+                        <div>
+                            <label for="hadith-search-book">Book</label>
+                            <select id="hadith-search-book"><option value="bukhari">Sahih al-Bukhari</option><option value="muslim">Sahih Muslim</option><option value="abudawud">Sunan Abi Dawud</option><option value="tirmidhi">Jami` at-Tirmidhi</option><option value="nasai">Sunan an-Nasa'i</option><option value="ibnmajah">Sunan Ibn Majah</option><option value="malik">Muwatta Malik</option><option value="nawawi">Riyad as-Salihin</option></select>
+                        </div>
+                        <div>
+                            <label for="hadith-search-q">Search word</label>
+                            <input id="hadith-search-q" type="search" placeholder="e.g. patience, ধৈর্য, صبر">
+                        </div>
+                        <button class="quran-btn" id="hadith-search-btn" type="button">Search</button>
+                    </div>
                 </section>
 
                 <section id="books">
@@ -108,26 +124,32 @@
             d.textContent = s || '';
             return d.innerHTML;
         }
-        async function loadDaily() {
+        let dailyUsable = [];
+        let dailyAraMap = new Map();
+        let dailyCurrent = null;
+        function renderDaily(pick) {
+            const araText = dailyAraMap.get(String(pick.hadithnumber))?.text || '';
             const status = document.getElementById('daily-status');
-            try {
-                const [bn, ara] = await Promise.all([fetchJson(API + 'ben-bukhari.json'), fetchJson(API + 'ara-bukhari.json')]);
-                const bnMap = new Map((bn.hadiths || []).map(h => [String(h.hadithnumber), h]));
-                const usable = (bn.hadiths || []).filter(h => h.text && h.text.trim().length > 40);
-                if (!usable.length) throw new Error('empty');
-                const now = new Date();
-                const start = new Date(now.getFullYear(), 0, 0);
-                const dayOfYear = Math.floor((now - start) / 86400000);
-                const pick = usable[(dayOfYear * 37) % usable.length];
-                const araMap = new Map((ara.hadiths || []).map(h => [String(h.hadithnumber), h]));
-                const araText = araMap.get(String(pick.hadithnumber))?.text || '';
-                status.textContent = BN ? 'সহিহ বুখারী থেকে আজকের হাদিস' : 'From Sahih al-Bukhari';
-                document.getElementById('daily-card').innerHTML = `
+            status.textContent = BN ? 'সহিহ বুখারী থেকে আজকের হাদিস' : 'From Sahih al-Bukhari';
+            document.getElementById('daily-card').innerHTML = `
                     <article class="ayah-card">
                         <p class="hadith-arabic" lang="ar" dir="rtl">${esc(araText)}</p>
                         <p class="hadith-translation">${esc(pick.text)}</p>
                         <p><a href="read.html?book=bukhari&n=${pick.hadithnumber}">${BN ? 'পুরো হাদিস পড়ুন' : 'Read full hadith'} →</a></p>
                     </article>`;
+            dailyCurrent = pick;
+        }
+        async function loadDaily() {
+            const status = document.getElementById('daily-status');
+            try {
+                const [bn, ara] = await Promise.all([fetchJson(API + 'ben-bukhari.json'), fetchJson(API + 'ara-bukhari.json')]);
+                dailyUsable = (bn.hadiths || []).filter(h => h.text && h.text.trim().length > 40);
+                if (!dailyUsable.length) throw new Error('empty');
+                dailyAraMap = new Map((ara.hadiths || []).map(h => [String(h.hadithnumber), h]));
+                const now = new Date();
+                const start = new Date(now.getFullYear(), 0, 0);
+                const dayOfYear = Math.floor((now - start) / 86400000);
+                renderDaily(dailyUsable[(dayOfYear * 37) % dailyUsable.length]);
             } catch (e) {
                 status.textContent = BN ? 'আজকের হাদিস লোড হয়নি — সংযোগ দেখুন।' : 'Could not load today’s hadith — check your connection.';
             }
@@ -140,6 +162,24 @@
             if (!favs.length) return;
             status.textContent = favs.length + (BN ? 'টি বুকমার্ক' : ' bookmark(s)');
             list.innerHTML = favs.map(f => `<a class="hadith-item" href="read.html?book=${f.book}&n=${f.n}"><span class="hn">${esc(f.book)} · ${BN ? 'হাদিস' : 'Hadith'} ${f.n}</span></a>`).join('');
+        }
+        document.getElementById('daily-shuffle')?.addEventListener('click', () => {
+            if (!dailyUsable.length) return;
+            let pick = dailyCurrent;
+            while (dailyUsable.length > 1 && pick === dailyCurrent) {
+                pick = dailyUsable[Math.floor(Math.random() * dailyUsable.length)];
+            }
+            renderDaily(pick);
+        });
+        const searchBtn = document.getElementById('hadith-search-btn');
+        if (searchBtn) {
+            const goSearch = () => {
+                const q = document.getElementById('hadith-search-q').value.trim();
+                const b = document.getElementById('hadith-search-book').value;
+                location.href = 'book.html?book=' + b + (q ? '&q=' + encodeURIComponent(q) : '');
+            };
+            searchBtn.addEventListener('click', goSearch);
+            document.getElementById('hadith-search-q').addEventListener('keydown', (e) => { if (e.key === 'Enter') goSearch(); });
         }
         loadDaily();
         loadFavs();

@@ -65,6 +65,10 @@
                         <select id="chapter-select"><option value="">All chapters</option></select>
                     </div>
                     <div>
+                        <label for="book-search-input" id="book-search-label">Search in this book</label>
+                        <input id="book-search-input" type="search" placeholder="Bengali / Arabic word…">
+                    </div>
+                    <div>
                         <label for="goto-input" id="goto-label">Go to hadith no.</label>
                         <input id="goto-input" type="number" min="1" inputmode="numeric" style="width:9rem;">
                     </div>
@@ -124,6 +128,12 @@
 
                 document.getElementById('book-title').textContent = bn.metadata?.name || book;
                 document.getElementById('book-subtitle').textContent = BN ? 'অধ্যায় বেছে নিন বা সরাসরি নম্বরে যান' : 'Pick a chapter or jump to a number';
+                if (BN) {
+                    document.getElementById('chapter-label').textContent = 'অধ্যায়';
+                    document.getElementById('goto-label').textContent = 'হাদিস নম্বরে যান';
+                    document.getElementById('book-search-label').textContent = 'এই বইয়ে খুঁজুন';
+                    document.getElementById('book-search-input').placeholder = 'বাংলা / আরবি শব্দ…';
+                }
                 document.title = (bn.metadata?.name || book) + ' | ' + (BN ? 'হাদিস | জান্নাতের সন্তান' : 'Hadith | Raising Children of Jannah');
 
                 const sections = bn.metadata?.sections || {};
@@ -143,6 +153,9 @@
                 });
                 document.getElementById('prev-btn').addEventListener('click', () => { if (page > 0) { page--; renderPage(); } });
                 document.getElementById('next-btn').addEventListener('click', () => { if ((page + 1) * PAGE_SIZE < filtered.length) { page++; renderPage(); } });
+                const q0 = params.get('q');
+                if (q0) document.getElementById('book-search-input').value = q0;
+                document.getElementById('book-search-input').addEventListener('input', () => applyFilter());
                 applyFilter();
             } catch (e) {
                 toast(BN ? 'বই লোড হয়নি — সংযোগ দেখে আবার চেষ্টা করুন।' : 'Could not load this book — check your connection and retry.');
@@ -150,12 +163,15 @@
         }
         function applyFilter() {
             const cid = document.getElementById('chapter-select').value;
-            if (!cid) {
-                filtered = entries;
-            } else {
+            let base = entries;
+            if (cid) {
                 const ch = chapters.find(c => String(c.id) === String(cid));
-                filtered = ch ? entries.filter(e => e.n >= ch.first && e.n <= ch.last) : entries;
+                if (ch) base = entries.filter(e => e.n >= ch.first && e.n <= ch.last);
             }
+            const q = (document.getElementById('book-search-input')?.value || '').trim().toLowerCase();
+            filtered = q
+                ? base.filter(e => (e.text || '').toLowerCase().includes(q) || (e.arabic || '').toLowerCase().includes(q))
+                : base;
             page = 0;
             renderPage();
         }

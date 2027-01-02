@@ -1794,6 +1794,11 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
 .hadith-toolbar select, .hadith-toolbar input { min-height: 48px; padding: 0.55rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text-color); font-family: var(--font-ui); font-size: 1rem; }
 .hadith-pager { display: flex; gap: 0.6rem; align-items: center; margin: 1rem 0; flex-wrap: wrap; }
 .fav-btn.active { background: var(--accent-gold); color: #17102B; border-color: var(--accent-gold); }
+.hadith-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+@media (max-width: 600px) {
+    .hadith-book-link { min-height: 60px; padding: 0.7rem 0.85rem; }
+    .hadith-item { padding: 0.75rem 0.85rem; }
+}
 
 /* Azkar & Tasbeeh */
 .dhikr-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
