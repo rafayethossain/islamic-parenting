@@ -66,11 +66,11 @@
                 <p class="quran-status" id="alert-status" role="status"></p>
 
                 <div class="prayer-hero">
+                    <div class="prayer-next-label" id="next-label"></div>
                     <div class="prayer-ring-wrap">
                         <svg class="prayer-ring" viewBox="0 0 140 140" aria-hidden="true"><circle class="ring-track" cx="70" cy="70" r="62"/><circle class="ring-prog" id="ring-prog" cx="70" cy="70" r="62"/></svg>
                         <div class="prayer-hero-center">
-                            <div class="prayer-next-label" id="next-label"></div>
-                            <div class="prayer-countdown" id="countdown">--:--:--</div>
+                        <div class="prayer-countdown" id="countdown">--:--:--</div>
                         </div>
                     </div>
                     <div class="prayer-current" id="current-label"></div>
@@ -147,6 +147,7 @@
 
         const savedCity = localStorage.getItem('prayer_city');
         if (savedCity && [...citySel.options].some(o => o.value === savedCity)) citySel.value = savedCity;
+        if (!savedCity) citySel.value = 'Dhaka';
         const now0 = new Date();
         for (let m = 1; m <= 12; m++) {
             const opt = document.createElement('option');
