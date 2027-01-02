@@ -57,7 +57,7 @@
 
                 <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
 
-                <p>আপনার অবস্থান ব্যবহার করুন, অথবা শহর বেছে নিন। সোনালি কাঁটাটি মক্কার কাবার দিকে নির্দেশ করে। ফোনে কম্পাস heading থাকলে কাঁটা লাইভ চলবে — না থাকলে সত্য উত্তর থেকে দিক দেখাবে।</p>
+                <p>আপনার অবস্থান ব্যবহার করুন, অথবা শহর বেছে নিন। উপরের সোনালি তীরের দিকে কাবা marker আনুন — ডায়ালের cube-টি যেদিকে, সেদিকেই কাবা। লাইভ কম্পাস চালু করলে ফোন ঘোরালে ডায়ালও ঘুরবে।</p>
 
                 <div class="prayer-controls">
                     <div>
@@ -65,24 +65,22 @@
                         <select id="qibla-city"></select>
                     </div>
                     <button class="quran-btn" id="gps-btn" type="button">📍 আমার অবস্থান ব্যবহার করুন</button>
+                    <button class="quran-btn secondary" id="compass-btn" type="button">🧭 লাইভ কম্পাস চালু করুন</button>
                 </div>
                 <p class="quran-status" id="qibla-status" role="status">শহর বেছে নিন অথবা অবস্থান ব্যবহার করুন।</p>
 
                 <div style="text-align:center;">
                     <svg class="qibla-compass" id="qibla-compass" viewBox="0 0 200 200" role="img" aria-label="কিবলার দিক দেখানো কম্পাস">
-                        <circle cx="100" cy="100" r="92" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"/>
-                        <text x="100" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent-gold)" font-family="Inter,sans-serif">N</text>
-                        <text x="178" y="105" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)" font-family="Inter,sans-serif">E</text>
-                        <text x="100" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)" font-family="Inter,sans-serif">S</text>
-                        <text x="22" y="105" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)" font-family="Inter,sans-serif">W</text>
-                        <g class="qibla-needle" id="qibla-needle">
-                            <polygon points="100,28 112,100 88,100" fill="var(--accent-gold)"/>
-                            <polygon points="100,172 112,100 88,100" fill="var(--border-color)"/>
+                        <circle cx="100" cy="100" r="96" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"/>
+                        <g id="qibla-dial">
+                            <g id="qibla-marker"><rect x="91" y="7" width="18" height="18" rx="4" fill="#412F6B"/><rect x="91" y="13" width="18" height="5" fill="#E8C87A"/></g>
                         </g>
+                        <polygon points="100,0 90,14 110,14" fill="var(--accent-gold)"/>
                         <circle cx="100" cy="100" r="7" fill="var(--accent-green)"/>
                     </svg>
                     <p class="prayer-countdown" id="qibla-bearing" style="font-size:2rem;">—</p>
                     <p class="quran-status" id="qibla-distance"></p>
+                    <p class="quran-status" id="qibla-turn" role="status"></p>
                 </div>
 
                 <div class="wisdom-box">
@@ -112,7 +110,6 @@
         const statusEl = document.getElementById('qibla-status');
         const bearingEl = document.getElementById('qibla-bearing');
         const distEl = document.getElementById('qibla-distance');
-        const needle = document.getElementById('qibla-needle');
         let bearing = null;
         let heading = null;
 
@@ -136,10 +133,47 @@
             const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
             return 2 * R * Math.asin(Math.sqrt(a));
         }
-        function renderNeedle() {
+        function buildDial() {
+            const dial = document.getElementById('qibla-dial');
+            if (!dial || dial.dataset.built) return;
+            dial.dataset.built = '1';
+            let html = '';
+            for (let a = 0; a < 360; a += 15) {
+                const rad = a * Math.PI / 180;
+                const big = a % 90 === 0;
+                const r1 = big ? 80 : 86, r2 = 94;
+                html += `<line x1="${(100 + r1 * Math.sin(rad)).toFixed(1)}" y1="${(100 - r1 * Math.cos(rad)).toFixed(1)}" x2="${(100 + r2 * Math.sin(rad)).toFixed(1)}" y2="${(100 - r2 * Math.cos(rad)).toFixed(1)}" stroke="var(--border-strong)" stroke-width="${big ? 2.5 : 1.2}"/>`;
+            }
+            [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(([L, deg]) => {
+                const rad = deg * Math.PI / 180;
+                html += `<text x="${(100 + 66 * Math.sin(rad)).toFixed(1)}" y="${(100 - 66 * Math.cos(rad) + 5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent-gold)" font-family="Inter,sans-serif">${L}</text>`;
+            });
+            dial.insertAdjacentHTML('afterbegin', html);
+        }
+        function renderCompass() {
             if (bearing === null) return;
-            const rot = heading === null ? bearing : (bearing - heading + 360) % 360;
-            needle.style.transform = `rotate(${rot}deg)`;
+            const dial = document.getElementById('qibla-dial');
+            const marker = document.getElementById('qibla-marker');
+            if (marker) marker.setAttribute('transform', `rotate(${bearing} 100 100)`);
+            if (dial) dial.style.transform = heading === null ? 'rotate(0deg)' : `rotate(${-heading}deg)`;
+            const turnEl = document.getElementById('qibla-turn');
+            if (!turnEl) return;
+            if (heading === null) {
+                turnEl.textContent = BN ? 'সঠিক উত্তর থেকে দিক দেখানো হচ্ছে। লাইভ কম্পাস চালু করুন।' : 'Showing direction from true north. Enable the live compass.';
+                turnEl.classList.remove('qibla-aligned');
+                return;
+            }
+            const rel = (bearing - heading + 360) % 360;
+            if (rel <= 5 || rel >= 355) {
+                turnEl.textContent = BN ? 'সোজা কাবার দিকে মুখ করা আছে — আলহামদুলিল্লাহ' : 'Aligned — facing the Ka’bah, Alhamdulillah';
+                turnEl.classList.add('qibla-aligned');
+            } else if (rel <= 180) {
+                turnEl.textContent = (BN ? 'ডানে ঘুরুন ' : 'Turn right ') + Math.round(rel) + '°';
+                turnEl.classList.remove('qibla-aligned');
+            } else {
+                turnEl.textContent = (BN ? 'বামে ঘুরুন ' : 'Turn left ') + Math.round(360 - rel) + '°';
+                turnEl.classList.remove('qibla-aligned');
+            }
         }
         function setResult(lat, lng, label) {
             bearing = computeBearing(lat, lng);
@@ -148,7 +182,7 @@
             const distText = BN ? dist.toLocaleString('bn-BD') : dist.toLocaleString('en-US');
             distEl.textContent = (BN ? 'কাবা থেকে দূরত্ব: ' : 'Distance to the Ka’bah: ') + distText + (BN ? ' কিমি' : ' km') + (label ? ' · ' + label : '');
             statusEl.textContent = BN ? 'সোনালি কাঁটাটি কাবার দিকে নির্দেশ করে।' : 'The golden needle points to the Ka’bah.';
-            renderNeedle();
+            renderCompass();
         }
         function useCity() {
             const c = CITIES[parseInt(citySel.value, 10)] || CITIES[0];
@@ -176,8 +210,16 @@
             let h = null;
             if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
             else if (typeof e.alpha === 'number' && e.absolute) h = 360 - e.alpha;
-            if (h !== null && !isNaN(h)) { heading = h; renderNeedle(); }
+            if (h !== null && !isNaN(h)) { heading = h; renderCompass(); }
         }
+        document.getElementById('compass-btn').addEventListener('click', async () => {
+            if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                try { await DeviceOrientationEvent.requestPermission(); } catch (e) { /* ignore */ }
+            }
+            statusEl.textContent = BN ? 'লাইভ কম্পাস চালু — ফোনটি ঘোরান।' : 'Live compass on — move your phone.';
+            renderCompass();
+        });
+        buildDial();
         useCity();
 
     </script>

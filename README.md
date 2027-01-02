@@ -76,11 +76,11 @@ To ensure users receive the latest content updates, follow these steps after mak
 
 ## 📝 Changelog
 
-- **1.0.71 / jannah-toolkit-v76 (2027-01-02)** — Toolkit expansion: Azkar & Tasbeeh counter (daily counts, targets, streak-safe storage), Qibla Finder (GPS + city presets, live compass needle, bearing/distance), and My Journey dashboard aggregating parenting progress, habit streak, hadith bookmarks and adhkar.
+- **1.0.72 / jannah-toolkit-v77 (2027-01-02)** — Toolkit expansion: Azkar & Tasbeeh counter (daily counts, targets, streak-safe storage), Qibla Finder (GPS + city presets, live compass needle, bearing/distance), and My Journey dashboard aggregating parenting progress, habit streak, hadith bookmarks and adhkar.
 
-- **1.0.71 / jannah-toolkit-v76 (2027-01-02)** — Hadith Library module: Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami` at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah, Muwatta Malik and Riyad as-Salihin with Arabic text, Bengali and English translation, chapter browsing, daily hadith and bookmarks.
+- **1.0.72 / jannah-toolkit-v77 (2027-01-02)** — Hadith Library module: Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami` at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah, Muwatta Malik and Riyad as-Salihin with Arabic text, Bengali and English translation, chapter browsing, daily hadith and bookmarks.
 
-- **1.0.71 / jannah-toolkit-v76 (2027-01-02)** — Prayer Times polish: current-waqt window in hero and rows, royal countdown ring with correct spacing, explicit Sunset row, rolling calendar years (current −2 … +15 generated at runtime, never expires).
+- **1.0.72 / jannah-toolkit-v77 (2027-01-02)** — Prayer Times polish: current-waqt window in hero and rows, royal countdown ring with correct spacing, explicit Sunset row, rolling calendar years (current −2 … +15 generated at runtime, never expires).
 
 - **1.0.54 / jannah-toolkit-v59 (2027-01-02)** — Qur'an module: all 114 surahs with Arabic (Uthmani), Bengali/English translation and per-ayah recitation audio streamed from Quran.com + Islamic Network APIs; opened surahs cached by the service worker for offline revisits.
 

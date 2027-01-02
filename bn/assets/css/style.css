@@ -1874,3 +1874,8 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
     .prayer-hero.sky-night .prayer-stars circle { animation: prayerTwinkle 3s ease-in-out infinite alternate; }
     @keyframes prayerTwinkle { from { opacity: 0.45; } to { opacity: 1; } }
 }
+
+/* Qibla live dial */
+.qibla-compass { width: min(340px, 88vw); }
+#qibla-dial { transform-box: view-box; transform-origin: center; transition: transform 0.15s linear; }
+.qibla-aligned { color: var(--accent-gold) !important; font-weight: 700; }

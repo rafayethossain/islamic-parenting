@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jannah-toolkit-v76';
+const CACHE_NAME = 'jannah-toolkit-v77';
 
 const ASSETS = [
     './',
