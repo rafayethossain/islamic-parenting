@@ -97,11 +97,11 @@
         function toBnUccharon(roman) {
             const DIGRAPH = {kh:'খ', gh:'গ', sh:'শ', dh:'য', th:'স'};
             const CONS = {b:'ব', t:'ত', j:'জ', h:'হ', d:'দ', r:'র', z:'য', s:'স', f:'ফ', q:'ক্ব', k:'ক', l:'ল', m:'ম', n:'ন', v:'ভ', p:'প', g:'গ', w:'ওয়', y:'ইয়', c:'স'};
-            const V_START = {a:'আ', i:'ই', u:'উ', e:'এ'};
-            const V_MID = {a:'া', i:'ি', u:'ু', e:'ে'};
+            const V_START = {a:'আ', i:'ই', u:'উ', e:'এ', o:'ও'};
+            const V_MID = {a:'া', i:'ি', u:'ু', e:'ে', o:'ো'};
             const LONG_START = {'aa':'আ', 'ee':'ঈ', 'oo':'ঊ', 'ai':'আই', 'au':'আউ', 'ay':'আয়', 'ey':'এই'};
             const LONG_MID = {'aa':'া', 'ee':'ী', 'oo':'ু', 'ai':'াই', 'au':'াউ', 'ay':'ায়', 'ey':'েই'};
-            return (roman || '').split(/\s+/).filter(Boolean).map(word => {
+            return (roman || '').replace(/-/g, ' ').split(/\s+/).filter(Boolean).map(word => {
                 const w = word.toLowerCase().replace(/[^a-z'-]/g, '');
                 let out = '', i = 0, start = true;
                 while (i < w.length) {
@@ -111,7 +111,7 @@
                     if (DIGRAPH[two]) { out += DIGRAPH[two]; i += 2; start = false; continue; }
                     const c = w[i];
                     if (c === "'" || c === '-') { i++; continue; }
-                    if ('aeiou'.includes(c)) { out += start ? V_START[c] : V_MID[c]; i++; start = false; continue; }
+                    if ('aeiou'.includes(c)) { const v = start ? V_START[c] : V_MID[c]; if (v) out += v; i++; start = false; continue; }
                     if (CONS[c]) { out += CONS[c]; i++; start = false; continue; }
                     i++;
                 }
