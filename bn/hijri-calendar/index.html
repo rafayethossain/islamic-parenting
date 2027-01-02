@@ -58,7 +58,7 @@
                 <div class="date-cards">
                     <div class="date-card"><div class="dc-label">ইংরেজি</div><div class="dc-value" id="date-gregorian">—</div></div>
                     <div class="date-card"><div class="dc-label">বাংলা</div><div class="dc-value" id="date-bengali">—</div></div>
-                    <div class="date-card"><div class="dc-label">হিজরি</div><div class="dc-value" id="date-hijri">—</div></div>
+                    <div class="date-card"><div class="dc-label">হিজরি</div><div class="dc-value" id="date-hijri">—</div><div class="dc-arabic" id="date-hijri-arabic" lang="ar" dir="rtl"></div><div class="hijri-progress"><div class="hijri-progress-fill" id="hijri-year-fill"></div></div><div class="quran-status" id="hijri-year-progress"></div></div>
                 </div>
 
                 <div class="prayer-hero" style="text-align:center;">
@@ -80,7 +80,10 @@
                             <select id="year-select"></select>
                         </div>
                         <button class="quran-btn" id="today-btn" type="button">আজ</button>
+                        <button class="quran-btn secondary" id="cal-prev" type="button">← আগের মাস</button>
+                        <button class="quran-btn secondary" id="cal-next" type="button">পরের মাস →</button>
                     </div>
+                    <h3 id="cal-month-title" style="text-align:center;margin:0.8rem 0 0.2rem;"></h3>
                     <div class="cal-grid" id="cal-grid" role="grid" aria-label="ক্যালেন্ডার"></div>
                     <div class="wisdom-box" id="day-detail" role="status">
                         <strong>তারিখ বেছে নিন</strong><br>উপরের যেকোনো তারিখে ট্যাপ করলে ইংরেজি, বাংলা ও হিজরি তারিখ দেখবে।
@@ -124,6 +127,23 @@
         const bnNum = (n) => BN ? String(n).replace(/\d/g, d => BN_DIGITS[Number(d)]) : String(n);
         const HIJRI_MONTHS_EN = ['Muharram', 'Safar', 'Rabiʿ al-Awwal', 'Rabiʿ al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaʿban', 'Ramadan', 'Shawwal', 'Dhul-Qa‘dah', 'Dhul-Hijjah'];
         const HIJRI_MONTHS_BN = ['মুহররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ্জ'];
+                const HIJRI_MONTHS_AR = ['محرم', 'صفر', 'ربيع الأول', 'ربيع الثاني', 'جمادى الأولى', 'جمادى الآخرة', 'رجب', 'شعبان', 'رمضان', 'شوال', 'ذو القعدة', 'ذو الحجة'];
+        function arabicHijri(date) {
+            const h = hijriParts(date);
+            return `${String(h.day).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)])} ${HIJRI_MONTHS_AR[h.month - 1]} ${String(h.year).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[Number(d)])} هـ`;
+        }
+        function hijriYearProgress(date) {
+            const h = hijriParts(date);
+            let d = new Date(date);
+            let elapsed = 0;
+            while (elapsed < 360) {
+                const p = hijriParts(d);
+                if (p.month === 1 && p.day === 1) break;
+                d.setDate(d.getDate() - 1);
+                elapsed++;
+            }
+            return { year: h.year, elapsed, pct: Math.min(100, Math.round((elapsed / 354) * 100)) };
+        }
         const BN_MONTHS_EN = ['Boishakh', 'Joishtho', 'Asharh', 'Srabon', 'Bhadro', 'Ashwin', 'Kartik', 'Ogrohayon', 'Poush', 'Magh', 'Falgun', 'Choitro'];
         const BN_MONTHS_BN = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
         const EVENTS = [
@@ -188,6 +208,12 @@
         document.getElementById('date-gregorian').textContent = fmtGreg(today);
         document.getElementById('date-bengali').textContent = fmtBangla(today);
         document.getElementById('date-hijri').textContent = fmtHijri(today);
+        document.getElementById('date-hijri-arabic').textContent = arabicHijri(today);
+        const yp = hijriYearProgress(today);
+        document.getElementById('hijri-year-fill').style.width = yp.pct + '%';
+        document.getElementById('hijri-year-progress').textContent = BN
+            ? `হিজরি সাল ${bnNum(yp.year)} — বছর ${bnNum(yp.pct)}% পার হয়েছে`
+            : `Hijri year ${yp.year} — ${yp.pct}% through`;
 
         // Next event countdown (scan forward up to 400 days)
         let nextEvent = null;
@@ -261,7 +287,7 @@
             document.getElementById('day-detail').innerHTML =
                 `<strong>${fmtGreg(date)}</strong><br>` +
                 (BN ? 'বাংলা: ' : 'Bengali: ') + fmtBangla(date) + '<br>' +
-                (BN ? 'হিজরি: ' : 'Hijri: ') + fmtHijri(date) +
+                (BN ? 'হিজরি: ' : 'Hijri: ') + fmtHijri(date) + '<br><span lang="ar" dir="rtl" style="color:var(--accent-gold);font-size:1.2rem;">' + arabicHijri(date) + '</span>' +
                 (tags.length ? `<br><span style="color:var(--accent-gold);font-weight:700;">${tags.join(' · ')}</span>` : '');
         }
         function renderMonth() {
@@ -269,6 +295,11 @@
             const month = parseInt(monthSel.value, 10);
             const first = new Date(year, month - 1, 1);
             const daysInMonth = new Date(year, month, 0).getDate();
+            const fh = hijriParts(first);
+            const lh = hijriParts(new Date(year, month - 1, daysInMonth));
+            document.getElementById('cal-month-title').textContent = BN
+                ? `${MONTHS_BN[month - 1]} ${bnNum(year)} · ${HIJRI_MONTHS_BN[fh.month - 1]}–${HIJRI_MONTHS_BN[lh.month - 1]} ${bnNum(fh.year)}`
+                : `${MONTHS_EN[month - 1]} ${year} · ${HIJRI_MONTHS_EN[fh.month - 1]} – ${HIJRI_MONTHS_EN[lh.month - 1]} ${fh.year}`;
             const startDow = first.getDay();
             const headLabels = BN ? ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'] : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
             let html = headLabels.map(l => `<div class="cal-head">${l}</div>`).join('');
@@ -279,7 +310,7 @@
                 const isToday = daysUntil(today, d) === 0;
                 const isSel = daysUntil(selectedDate, d) === 0;
                 const ev = eventOn(d);
-                html += `<button type="button" role="gridcell" class="cal-cell${isToday ? ' today' : ''}${isSel ? ' selected' : ''}${ev ? ' eventday' : ''}" data-y="${year}" data-m="${month}" data-d="${day}" aria-label="${fmtGreg(d)} — ${fmtHijri(d)}">
+                html += `<button type="button" role="gridcell" class="cal-cell${isToday ? ' today' : ''}${isSel ? ' selected' : ''}${ev ? ' eventday' : ''}${h.day === 1 ? ' month-start' : ''}" data-y="${year}" data-m="${month}" data-d="${day}" style="animation-delay:${(day - 1) * 12}ms" aria-label="${fmtGreg(d)} — ${fmtHijri(d)}">
                     <span class="cal-g">${BN ? bnNum(day) : day}</span><span class="cal-h">${BN ? bnNum(h.day) : h.day}</span></button>`;
             }
             document.getElementById('cal-grid').innerHTML = html;
@@ -302,6 +333,23 @@
             renderMonth();
             showDetail(t);
         });
+                function shiftMonth(delta) {
+            let y = parseInt(yearSel.value, 10);
+            let m = parseInt(monthSel.value, 10) + delta;
+            if (m > 12) { m = 1; y++; }
+            if (m < 1) { m = 12; y--; }
+            if (![...yearSel.options].some(o => Number(o.value) === y)) {
+                const opt = document.createElement('option');
+                opt.value = y;
+                opt.textContent = BN ? bnNum(y) : y;
+                yearSel.appendChild(opt);
+            }
+            monthSel.value = String(m);
+            yearSel.value = String(y);
+            renderMonth();
+        }
+        document.getElementById('cal-prev').addEventListener('click', () => shiftMonth(-1));
+        document.getElementById('cal-next').addEventListener('click', () => shiftMonth(1));
         renderMonth();
         showDetail(selectedDate);
 
