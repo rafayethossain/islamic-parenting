@@ -64,6 +64,7 @@
                 <div class="tasbeeh-wrap">
                     <p class="tasbeeh-arabic" id="dhikr-arabic" lang="ar" dir="rtl"></p>
                     <p id="dhikr-meaning"></p>
+                    <p style="font-style:italic;color:var(--text-muted);" id="dhikr-pron"></p>
                     <p style="font-size:0.85rem;color:var(--text-muted);" id="dhikr-source"></p>
                     <button class="tasbeeh-btn" id="tasbeeh-btn" type="button" aria-label="গণনা">0</button>
                     <div class="tasbeeh-progress" aria-hidden="true"><div class="tasbeeh-bar" id="tasbeeh-bar"></div></div>
@@ -77,6 +78,11 @@
                     <p>
                         <button class="quran-btn secondary" id="reset-count" type="button">আজকের গণনা রিসেট</button>
                     </p>
+                </div>
+
+                <div class="wisdom-box">
+                    <strong>আজ পর্যন্ত</strong>
+                    <ul id="azkar-summary-list" style="margin:0.5rem 0 0;padding-left:1.2rem;"></ul>
                 </div>
 
                 <div class="wisdom-box">
@@ -101,12 +107,12 @@
         const lang = document.documentElement.lang || 'en';
         const BN = lang === 'bn';
         const DHIKR = [
-            { key: 'subhanallah', ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', en: 'Glory be to Allah and praise Him', bn: 'আল্লাহ পবিত্র, তাঁর প্রশংসা', srcEn: 'Sahih Muslim 2691', srcBn: 'সহিহ মুসলিম ২৬৯১', def: 100 },
-            { key: 'tahlil', ar: 'لَا إِلَهَ إِلَّا اللَّهُ', en: 'There is no god but Allah', bn: 'আল্লাহ ছাড়া কোনো উপাস্য নেই', srcEn: 'Sahih Muslim 2691 (full wording on the Dua page)', srcBn: 'সহিহ মুসলিম ২৬৯১ (পূর্ণ বর্ণনা দোয়া পেজে)', def: 100 },
-            { key: 'istighfar', ar: 'أَسْتَغْفِرُ اللَّهَ', en: 'I seek Allah’s forgiveness', bn: 'আল্লাহর কাছে ক্ষমা চাই', srcEn: 'Qur’an 7:23; 110:3', srcBn: 'কুরআন ৭:২৩; ১১০:৩', def: 100 },
-            { key: 'salawat', ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ', en: 'O Allah, bless Muhammad', bn: 'হে আল্লাহ, মুহাম্মদের ওপর রহমত বর্ষণ করুন', srcEn: 'Qur’an 33:56', srcBn: 'কুরআন ৩৩:৫৬', def: 100 },
-            { key: 'hasbunallah', ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', en: 'Allah is sufficient for us; He is the best Disposer of affairs', bn: 'আল্লাহই আমাদের জন্য যথেষ্ট, তিনি উত্তম কার্যনির্বাহী', srcEn: 'Qur’an 3:173', srcBn: 'কুরআন ৩:১৭৩', def: 100 },
-            { key: 'hawla', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', en: 'There is no power and no strength except with Allah', bn: 'আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই', srcEn: 'Sunan Abi Dawud 5095', srcBn: 'সুনান আবু দাউদ ৫০৯৫', def: 100 }
+            { key: 'subhanallah', ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', pronEn: 'Subhanallahi wa bihamdihi', pronBn: 'সুবহানাল্লাহি ওয়া বিহামদিহি', en: 'Glory be to Allah and praise Him', bn: 'আল্লাহ পবিত্র, তাঁর প্রশংসা', srcEn: 'Sahih Muslim 2691', srcBn: 'সহিহ মুসলিম ২৬৯১', def: 100 },
+            { key: 'tahlil', ar: 'لَا إِلَهَ إِلَّا اللَّهُ', pronEn: 'Laa ilaaha illallaah', pronBn: 'লা ইলাহা ইল্লাল্লাহ', en: 'There is no god but Allah', bn: 'আল্লাহ ছাড়া কোনো উপাস্য নেই', srcEn: 'Sahih Muslim 2691 (full wording on the Dua page)', srcBn: 'সহিহ মুসলিম ২৬৯১ (পূর্ণ বর্ণনা দোয়া পেজে)', def: 100 },
+            { key: 'istighfar', ar: 'أَسْتَغْفِرُ اللَّهَ', pronEn: 'Astaghfirullaah', pronBn: 'আস্তাগফিরুল্লাহ', en: 'I seek Allah’s forgiveness', bn: 'আল্লাহর কাছে ক্ষমা চাই', srcEn: 'Qur’an 7:23; 110:3', srcBn: 'কুরআন ৭:২৩; ১১০:৩', def: 100 },
+            { key: 'salawat', ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ', pronEn: 'Allaahumma salli ‘alaa Muhammad', pronBn: 'আল্লাহুম্মা সাল্লি আলা মুহাম্মাদ', en: 'O Allah, bless Muhammad', bn: 'হে আল্লাহ, মুহাম্মদের ওপর রহমত বর্ষণ করুন', srcEn: 'Qur’an 33:56', srcBn: 'কুরআন ৩৩:৫৬', def: 100 },
+            { key: 'hasbunallah', ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', pronEn: 'Hasbunaallaahu wa ni‘mal wakeel', pronBn: 'হাসবুনাল্লাহু ওয়া নি‘মাল ওয়াকিল', en: 'Allah is sufficient for us; He is the best Disposer of affairs', bn: 'আল্লাহই আমাদের জন্য যথেষ্ট, তিনি উত্তম কার্যনির্বাহী', srcEn: 'Qur’an 3:173', srcBn: 'কুরআন ৩:১৭৩', def: 100 },
+            { key: 'hawla', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', pronEn: 'Laa hawla walaa quwwata illaa billaah', pronBn: 'লা হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ', en: 'There is no power and no strength except with Allah', bn: 'আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই', srcEn: 'Sunan Abi Dawud 5095', srcBn: 'সুনান আবু দাউদ ৫০৯৫', def: 100 }
         ];
         const todayKey = () => {
             const d = new Date();
@@ -134,7 +140,15 @@
             const e = entryFor(currentKey);
             document.getElementById('dhikr-arabic').textContent = item.ar;
             document.getElementById('dhikr-meaning').textContent = BN ? item.bn : item.en;
+            document.getElementById('dhikr-pron').textContent = (BN ? 'উচ্চারণ: ' : 'Pronunciation: ') + (BN ? item.pronBn : item.pronEn);
             document.getElementById('dhikr-source').textContent = BN ? item.srcBn : item.srcEn;
+            const summaryEl = document.getElementById('azkar-summary-list');
+            if (summaryEl) {
+                summaryEl.innerHTML = DHIKR.map(d => {
+                    const c = entryFor(d.key);
+                    return `<li>${BN ? d.bn : d.en} — ${BN ? 'আজ' : 'Today'} ${c.today} · ${BN ? 'মোট' : 'Total'} ${c.total}</li>`;
+                }).join('');
+            }
             document.getElementById('tasbeeh-btn').textContent = e.today;
             document.getElementById('tasbeeh-bar').style.width = Math.min(100, (e.today / target) * 100) + '%';
             document.getElementById('tasbeeh-status').textContent =
