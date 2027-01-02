@@ -154,7 +154,7 @@
             if (m === now0.getMonth() + 1) opt.selected = true;
             monthSel.appendChild(opt);
         }
-        for (let y = now0.getFullYear() - 1; y <= now0.getFullYear() + 2; y++) {
+        for (let y = now0.getFullYear() - 2; y <= now0.getFullYear() + 15; y++) {
             const opt = document.createElement('option');
             opt.value = y;
             opt.textContent = y;
