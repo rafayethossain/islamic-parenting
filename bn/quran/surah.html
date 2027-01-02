@@ -41,6 +41,8 @@
                     <li><a href="index.html">কুরআন হোম (সুরার তালিকা)</a></li>
                 </ul>
             </nav>
+            <p class="quran-side-title">সব সুরা</p>
+            <ul class="quran-nav-list" id="quran-nav-list"></ul>
         </aside>
 
         <main class="main-content">
@@ -144,6 +146,17 @@
         document.getElementById('play-all-btn').addEventListener('click', () => { playingAll = true; playAyah(0); });
         document.getElementById('stop-btn').addEventListener('click', () => { playingAll = false; audio.pause(); audio.currentTime = 0; document.querySelectorAll('.ayah-card.playing').forEach(c => c.classList.remove('playing')); setStatus(lang === 'bn' ? 'থামানো হয়েছে।' : 'Stopped.'); });
 
+        async function loadQuranNav() {
+            try {
+                const res = await fetch('https://api.quran.com/api/v4/chapters?language=' + lang + '&per_page=114');
+                if (!res.ok) return;
+                const data = await res.json();
+                const navList = document.getElementById('quran-nav-list');
+                if (!navList) return;
+                navList.innerHTML = (data.chapters || []).map(c => `<li><a href="surah.html?s=${c.id}"${c.id === surahNo ? ' class="active" aria-current="page"' : ''}><span>${c.id}. ${c.name_simple}</span><span lang="ar" dir="rtl">${c.name_arabic}</span></a></li>`).join('');
+            } catch (e) { /* sidebar list is progressive enhancement */ }
+        }
+
         async function load() {
             try {
                 const [vRes, aRes, cRes] = await Promise.all([
@@ -199,6 +212,7 @@
                 setStatus(lang === 'bn' ? 'লোড হয়নি। ইন্টারনেট সংযোগ দেখে পেজটি আবার খুলুন।' : 'Could not load this surah. Check your connection and reopen the page.');
             }
         }
+        loadQuranNav();
         load();
 
     </script>

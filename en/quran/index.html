@@ -41,6 +41,8 @@
                     <li><a href="index.html" class="active">Qur’an Home (Surah List)</a></li>
                 </ul>
             </nav>
+            <p class="quran-side-title">All Surahs</p>
+            <ul class="quran-nav-list" id="quran-nav-list"></ul>
         </aside>
 
         <main class="main-content">
@@ -97,6 +99,8 @@
                 const data = await res.json();
                 all = data.chapters || [];
                 render('');
+                const navList = document.getElementById('quran-nav-list');
+                if (navList) navList.innerHTML = all.map(c => `<li><a href="surah.html?s=${c.id}"><span>${c.id}. ${c.name_simple}</span><span lang="ar" dir="rtl">${c.name_arabic}</span></a></li>`).join('');
             } catch (e) {
                 statusEl.textContent = lang === 'bn' ? 'তালিকা লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।' : 'Could not load the surah list. Check your connection and try again.';
             }
