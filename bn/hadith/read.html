@@ -136,7 +136,7 @@
                     const h = k === 'bn' ? bnH : engH;
                     if (!h || !h.text) return '';
                     const label = k === 'bn' ? (BN ? 'বাংলা অনুবাদ' : 'Bengali translation') : (BN ? 'English translation' : 'English translation');
-                    return `<h3>${label}</h3><p class="hadith-translation">${esc(h.text)}</p>`;
+                    return `<h2>${label}</h2><p class="hadith-translation">${esc(h.text)}</p>`;
                 }).join('');
                 const grade = gradeText(bnH.grades) || gradeText(araH && araH.grades);
                 document.getElementById('read-body').innerHTML = `
