@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>Azkar & Tasbeeh | Raising Children of Jannah</title>
+    <meta name="description" content="Count daily adhkar: big tap button, targets and progress, alongside morning and evening remembrance.">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/en/azkar/index.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/azkar/index.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/azkar/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/azkar/index.html">
+    <meta property="og:title" content="Azkar & Tasbeeh | Raising Children of Jannah">
+    <meta property="og:description" content="Count daily adhkar: big tap button, targets and progress, alongside morning and evening remembrance.">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/en/azkar/index.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Azkar & Tasbeeh | Raising Children of Jannah">
+    <meta name="twitter:description" content="Count daily adhkar: big tap button, targets and progress, alongside morning and evening remembrance.">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Azkar & Tasbeeh</h2>
+            <div class="lang-switch"><a href="../../bn/azkar/index.html">বাংলা</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../en/index.html">🏠 Back to Main Hub</a></li>
+                    <li><a href="../quran/index.html">Qur’an</a></li>
+                    <li><a href="../prayer-times/index.html">Prayer Times</a></li>
+                    <li><a href="../azkar/index.html" class="active">Azkar & Tasbeeh</a></li>
+                    <li><a href="../qibla/index.html">Qibla Finder</a></li>
+                    <li><a href="../journey/index.html">My Journey</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;">Daily Remembrance</p>
+                    <h1>Azkar &amp; Tasbeeh Counter</h1>
+                    <p class="subtitle" style="font-size: 1.4rem; margin-top: -1rem; color: var(--text-color); font-style: italic;">Tap the circle. Count slowly. Remember Allah.</p>
+                </header>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <p>Choose a dhikr, set a target, then tap the big circle for every repetition. Counts are saved on this device — today's count resets each morning.</p>
+
+                <div class="dhikr-chips" id="dhikr-chips" role="group" aria-label="Choose dhikr"></div>
+
+                <div class="tasbeeh-wrap">
+                    <p class="tasbeeh-arabic" id="dhikr-arabic" lang="ar" dir="rtl"></p>
+                    <p id="dhikr-meaning"></p>
+                    <p style="font-size:0.85rem;color:var(--text-muted);" id="dhikr-source"></p>
+                    <button class="tasbeeh-btn" id="tasbeeh-btn" type="button" aria-label="Count">0</button>
+                    <div class="tasbeeh-progress" aria-hidden="true"><div class="tasbeeh-bar" id="tasbeeh-bar"></div></div>
+                    <p class="quran-status" id="tasbeeh-status" role="status"></p>
+                    <div class="dhikr-chips" style="justify-content:center;" role="group" aria-label="Set target">
+                        <button class="dhikr-chip target-chip" type="button" data-target="33">33</button>
+                        <button class="dhikr-chip target-chip" type="button" data-target="100">100</button>
+                        <button class="dhikr-chip target-chip" type="button" data-target="500">500</button>
+                        <button class="dhikr-chip target-chip" type="button" data-target="1000">1000</button>
+                    </div>
+                    <p>
+                        <button class="quran-btn secondary" id="reset-count" type="button">Reset today</button>
+                    </p>
+                </div>
+
+                <div class="wisdom-box">
+                    <strong>Morning &amp; evening adhkar</strong><br>
+                    For guided morning and evening remembrance, open the <a href="../duas/morning-evening.html">Morning &amp; Evening Adhkar</a> and the <a href="../duas/small-deeds.html">Small Deeds, Great Reward</a> pages.
+                </div>
+
+                <div class="nav-footer">
+                    <span></span>
+                    <a href="../../en/index.html" class="btn">Main Hub →</a>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const BN = lang === 'bn';
+        const DHIKR = [
+            { key: 'subhanallah', ar: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', en: 'Glory be to Allah and praise Him', bn: 'আল্লাহ পবিত্র, তাঁর প্রশংসা', srcEn: 'Sahih Muslim 2691', srcBn: 'সহিহ মুসলিম ২৬৯১', def: 100 },
+            { key: 'tahlil', ar: 'لَا إِلَهَ إِلَّا اللَّهُ', en: 'There is no god but Allah', bn: 'আল্লাহ ছাড়া কোনো উপাস্য নেই', srcEn: 'Sahih Muslim 2691 (full wording on the Dua page)', srcBn: 'সহিহ মুসলিম ২৬৯১ (পূর্ণ বর্ণনা দোয়া পেজে)', def: 100 },
+            { key: 'istighfar', ar: 'أَسْتَغْفِرُ اللَّهَ', en: 'I seek Allah’s forgiveness', bn: 'আল্লাহর কাছে ক্ষমা চাই', srcEn: 'Qur’an 7:23; 110:3', srcBn: 'কুরআন ৭:২৩; ১১০:৩', def: 100 },
+            { key: 'salawat', ar: 'اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ', en: 'O Allah, bless Muhammad', bn: 'হে আল্লাহ, মুহাম্মদের ওপর রহমত বর্ষণ করুন', srcEn: 'Qur’an 33:56', srcBn: 'কুরআন ৩৩:৫৬', def: 100 },
+            { key: 'hasbunallah', ar: 'حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ', en: 'Allah is sufficient for us; He is the best Disposer of affairs', bn: 'আল্লাহই আমাদের জন্য যথেষ্ট, তিনি উত্তম কার্যনির্বাহী', srcEn: 'Qur’an 3:173', srcBn: 'কুরআন ৩:১৭৩', def: 100 },
+            { key: 'hawla', ar: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', en: 'There is no power and no strength except with Allah', bn: 'আল্লাহর সাহায্য ছাড়া কোনো শক্তি নেই', srcEn: 'Sunan Abi Dawud 5095', srcBn: 'সুনান আবু দাউদ ৫০৯৫', def: 100 }
+        ];
+        const todayKey = () => {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        };
+        function loadCounts() {
+            try { return JSON.parse(localStorage.getItem('azkar_counts') || '{}'); } catch (e) { return {}; }
+        }
+        function saveCounts(c) {
+            try { localStorage.setItem('azkar_counts', JSON.stringify(c)); } catch (e) { /* ignore */ }
+        }
+        let counts = loadCounts();
+        let currentKey = DHIKR[0].key;
+        let target = parseInt(localStorage.getItem('azkar_target') || '100', 10) || 100;
+
+        function entryFor(key) {
+            const today = todayKey();
+            let e = counts[key] || { total: 0, today: 0, date: today };
+            if (e.date !== today) { e.today = 0; e.date = today; }
+            counts[key] = e;
+            return e;
+        }
+        function render() {
+            const item = DHIKR.find(d => d.key === currentKey);
+            const e = entryFor(currentKey);
+            document.getElementById('dhikr-arabic').textContent = item.ar;
+            document.getElementById('dhikr-meaning').textContent = BN ? item.bn : item.en;
+            document.getElementById('dhikr-source').textContent = BN ? item.srcBn : item.srcEn;
+            document.getElementById('tasbeeh-btn').textContent = e.today;
+            document.getElementById('tasbeeh-bar').style.width = Math.min(100, (e.today / target) * 100) + '%';
+            document.getElementById('tasbeeh-status').textContent =
+                (BN ? 'আজ ' : 'Today ') + e.today + ' / ' + target + (BN ? ' · মোট ' : ' · all-time ') + e.total +
+                (e.today >= target ? (BN ? ' — লক্ষ্য পূরণ, আলহামদুলিল্লাহ!' : ' — target reached, Alhamdulillah!') : '');
+            document.querySelectorAll('#dhikr-chips .dhikr-chip').forEach(ch => {
+                ch.classList.toggle('active', ch.dataset.key === currentKey);
+            });
+            document.querySelectorAll('.target-chip').forEach(ch => {
+                ch.classList.toggle('active', parseInt(ch.dataset.target, 10) === target);
+            });
+        }
+        const chipsEl = document.getElementById('dhikr-chips');
+        chipsEl.innerHTML = DHIKR.map(d => `<button class="dhikr-chip" type="button" data-key="${d.key}">${BN ? d.bn : d.en}</button>`).join('');
+        chipsEl.querySelectorAll('.dhikr-chip').forEach(ch => {
+            ch.addEventListener('click', () => { currentKey = ch.dataset.key; saveCounts(counts); render(); });
+        });
+        document.querySelectorAll('.target-chip').forEach(ch => {
+            ch.addEventListener('click', () => {
+                target = parseInt(ch.dataset.target, 10) || 100;
+                try { localStorage.setItem('azkar_target', String(target)); } catch (e) { /* ignore */ }
+                render();
+            });
+        });
+        document.getElementById('tasbeeh-btn').addEventListener('click', () => {
+            const e = entryFor(currentKey);
+            e.today += 1;
+            e.total += 1;
+            saveCounts(counts);
+            render();
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (navigator.vibrate && !reduced) {
+                try { navigator.vibrate(e.today >= target ? [50, 30, 50] : 8); } catch (err) { /* ignore */ }
+            }
+        });
+        document.getElementById('reset-count').addEventListener('click', () => {
+            const e = entryFor(currentKey);
+            e.today = 0;
+            saveCounts(counts);
+            render();
+        });
+        render();
+
+    </script>
+</body>
+</html>

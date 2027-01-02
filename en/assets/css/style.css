@@ -1768,3 +1768,22 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
 .hadith-toolbar select, .hadith-toolbar input { min-height: 48px; padding: 0.55rem 0.8rem; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--surface); color: var(--text-color); font-family: var(--font-ui); font-size: 1rem; }
 .hadith-pager { display: flex; gap: 0.6rem; align-items: center; margin: 1rem 0; flex-wrap: wrap; }
 .fav-btn.active { background: var(--accent-gold); color: #17102B; border-color: var(--accent-gold); }
+
+/* Azkar & Tasbeeh */
+.dhikr-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+.dhikr-chip { min-height: 48px; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border-strong); background: transparent; color: var(--text-color); font-family: var(--font-ui); font-weight: 600; cursor: pointer; }
+.dhikr-chip.active { background: var(--accent-green); color: var(--bg-color); }
+.tasbeeh-wrap { text-align: center; margin: 1.2rem 0; }
+.tasbeeh-arabic { font-size: 1.7rem; line-height: 1.9; color: var(--text-color); margin: 0.6rem 0 0.2rem; }
+.tasbeeh-btn { width: 190px; height: 190px; max-width: 72vw; max-height: 72vw; border-radius: 50%; border: 3px solid var(--accent-gold); background: var(--surface); color: var(--accent-green); font-family: var(--font-heading); font-size: 2.6rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow-md); touch-action: manipulation; margin: 0.8rem auto; display: block; }
+.tasbeeh-btn:active { transform: scale(0.97); }
+.tasbeeh-progress { height: 12px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border-color); overflow: hidden; margin: 0.8rem auto; max-width: 420px; }
+.tasbeeh-bar { height: 100%; background: var(--accent-gold); width: 0%; transition: width 0.2s ease; }
+.qibla-compass { width: min(280px, 82vw); margin: 1rem auto; display: block; }
+.qibla-needle { transition: transform 0.15s linear; transform-origin: 50% 50%; }
+.journey-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 0.9rem; margin: 1.1rem 0; }
+.journey-card { display: block; border: 1px solid var(--border-color); border-radius: 14px; background: var(--surface); padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); text-decoration: none; color: var(--text-color); min-height: 44px; }
+.journey-card:active { transform: scale(0.98); }
+.journey-num { font-family: var(--font-heading); font-size: 1.9rem; font-weight: 700; color: var(--accent-green); line-height: 1.2; }
+.journey-label { font-family: var(--font-ui); font-weight: 700; }
+.journey-sub { font-size: 0.9rem; color: var(--text-muted); }

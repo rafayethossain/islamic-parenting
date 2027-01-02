@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>কিবলা নির্দেশক | জান্নাতের সন্তান</title>
+    <meta name="description" content="GPS বা শহর বেছে কাবার দিকে সঠিক দিক ও দূরত্ব দেখুন, লাইভ কম্পাসসহ।">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/bn/qibla/index.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/qibla/index.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/qibla/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/qibla/index.html">
+    <meta property="og:title" content="কিবলা নির্দেশক | জান্নাতের সন্তান">
+    <meta property="og:description" content="GPS বা শহর বেছে কাবার দিকে সঠিক দিক ও দূরত্ব দেখুন, লাইভ কম্পাসসহ।">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/bn/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/bn/qibla/index.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="কিবলা নির্দেশক | জান্নাতের সন্তান">
+    <meta name="twitter:description" content="GPS বা শহর বেছে কাবার দিকে সঠিক দিক ও দূরত্ব দেখুন, লাইভ কম্পাসসহ।">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/bn/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>কিবলা নির্দেশক</h2>
+            <div class="lang-switch"><a href="../../en/qibla/index.html">English</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../bn/index.html">🏠 মেইন হাবে ফিরুন</a></li>
+                    <li><a href="../quran/index.html">কুরআন</a></li>
+                    <li><a href="../prayer-times/index.html">নামাজের সময়</a></li>
+                    <li><a href="../azkar/index.html">আযকার ও তাসবিহ</a></li>
+                    <li><a href="../qibla/index.html" class="active">কিবলা নির্দেশক</a></li>
+                    <li><a href="../journey/index.html">আমার যাত্রা</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;">সালাত</p>
+                    <h1>কিবলা নির্দেশক</h1>
+                    <p class="subtitle" style="font-size: 1.4rem; margin-top: -1rem; color: var(--text-color); font-style: italic;">এখান থেকে কাবা কোন দিকে?</p>
+                </header>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <p>আপনার অবস্থান ব্যবহার করুন, অথবা শহর বেছে নিন। সোনালি কাঁটাটি মক্কার কাবার দিকে নির্দেশ করে। ফোনে কম্পাস heading থাকলে কাঁটা লাইভ চলবে — না থাকলে সত্য উত্তর থেকে দিক দেখাবে।</p>
+
+                <div class="prayer-controls">
+                    <div>
+                        <label for="qibla-city">শহর</label>
+                        <select id="qibla-city"></select>
+                    </div>
+                    <button class="quran-btn" id="gps-btn" type="button">📍 আমার অবস্থান ব্যবহার করুন</button>
+                </div>
+                <p class="quran-status" id="qibla-status" role="status">শহর বেছে নিন অথবা অবস্থান ব্যবহার করুন।</p>
+
+                <div style="text-align:center;">
+                    <svg class="qibla-compass" id="qibla-compass" viewBox="0 0 200 200" role="img" aria-label="কিবলার দিক দেখানো কম্পাস">
+                        <circle cx="100" cy="100" r="92" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="2"/>
+                        <text x="100" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent-gold)" font-family="Inter,sans-serif">N</text>
+                        <text x="178" y="105" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)" font-family="Inter,sans-serif">E</text>
+                        <text x="100" y="190" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)" font-family="Inter,sans-serif">S</text>
+                        <text x="22" y="105" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text-muted)" font-family="Inter,sans-serif">W</text>
+                        <g class="qibla-needle" id="qibla-needle">
+                            <polygon points="100,28 112,100 88,100" fill="var(--accent-gold)"/>
+                            <polygon points="100,172 112,100 88,100" fill="var(--border-color)"/>
+                        </g>
+                        <circle cx="100" cy="100" r="7" fill="var(--accent-green)"/>
+                    </svg>
+                    <p class="prayer-countdown" id="qibla-bearing" style="font-size:2rem;">—</p>
+                    <p class="quran-status" id="qibla-distance"></p>
+                </div>
+
+                <div class="wisdom-box">
+                    <strong>কম্পাস ক্যালিব্রেশন</strong><br>
+                    কাঁটা ভুল দেখালে ফোনটি কয়েকবার 8-আকৃতিতে নাড়ান, চুম্বক ও ধাতু থেকে দূরে রাখুন।
+                </div>
+
+                <div class="nav-footer">
+                    <span></span>
+                    <a href="../../bn/index.html" class="btn">মেইন হাব →</a>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="ডার্ক মোড পরিবর্তন করুন">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const BN = lang === 'bn';
+        const KAABA = { lat: 21.4225, lng: 39.8262 };
+        const CITIES = [{bn:"ঢাকা",en:"Dhaka",lat:23.8103,lng:90.4125},{bn:"চট্টগ্রাম",en:"Chattogram",lat:22.3569,lng:91.7832},{bn:"খুলনা",en:"Khulna",lat:22.8456,lng:89.5403},{bn:"রাজশাহী",en:"Rajshahi",lat:24.3745,lng:88.6042},{bn:"সিলেট",en:"Sylhet",lat:24.8949,lng:91.8687},{bn:"বরিশাল",en:"Barishal",lat:22.701,lng:90.3532},{bn:"রংপুর",en:"Rangpur",lat:25.7439,lng:89.2752},{bn:"ময়মনসিংহ",en:"Mymensingh",lat:24.7471,lng:90.4203},{bn:"কুমিল্লা",en:"Cumilla",lat:23.4607,lng:91.1809},{bn:"নারায়ণগঞ্জ",en:"Narayanganj",lat:23.6337,lng:90.496},{bn:"গাজীপুর",en:"Gazipur",lat:23.9999,lng:90.4203},{bn:"কক্সবাজার",en:"Cox's Bazar",lat:21.4272,lng:92.0058},{bn:"বগুড়া",en:"Bogura",lat:24.8465,lng:89.377},{bn:"যশোর",en:"Jashore",lat:23.1667,lng:89.2081}];
+        const citySel = document.getElementById('qibla-city');
+        const statusEl = document.getElementById('qibla-status');
+        const bearingEl = document.getElementById('qibla-bearing');
+        const distEl = document.getElementById('qibla-distance');
+        const needle = document.getElementById('qibla-needle');
+        let bearing = null;
+        let heading = null;
+
+        citySel.innerHTML = CITIES.map((c, i) => `<option value="${i}">${BN ? c.bn : c.en}</option>`).join('');
+        const savedCity = localStorage.getItem('prayer_city');
+        const savedIdx = CITIES.findIndex(c => c.en === savedCity);
+        if (savedIdx >= 0) citySel.value = String(savedIdx);
+
+        function computeBearing(lat, lng) {
+            const p1 = lat * Math.PI / 180, p2 = KAABA.lat * Math.PI / 180;
+            const dl = (KAABA.lng - lng) * Math.PI / 180;
+            const y = Math.sin(dl) * Math.cos(p2);
+            const x = Math.cos(p1) * Math.sin(p2) - Math.sin(p1) * Math.cos(p2) * Math.cos(dl);
+            return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+        }
+        function computeDistance(lat, lng) {
+            const R = 6371;
+            const p1 = lat * Math.PI / 180, p2 = KAABA.lat * Math.PI / 180;
+            const dp = (KAABA.lat - lat) * Math.PI / 180;
+            const dl = (KAABA.lng - lng) * Math.PI / 180;
+            const a = Math.sin(dp / 2) ** 2 + Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) ** 2;
+            return 2 * R * Math.asin(Math.sqrt(a));
+        }
+        function renderNeedle() {
+            if (bearing === null) return;
+            const rot = heading === null ? bearing : (bearing - heading + 360) % 360;
+            needle.style.transform = `rotate(${rot}deg)`;
+        }
+        function setResult(lat, lng, label) {
+            bearing = computeBearing(lat, lng);
+            const dist = Math.round(computeDistance(lat, lng));
+            bearingEl.textContent = bearing.toFixed(1) + '°';
+            const distText = BN ? dist.toLocaleString('bn-BD') : dist.toLocaleString('en-US');
+            distEl.textContent = (BN ? 'কাবা থেকে দূরত্ব: ' : 'Distance to the Ka’bah: ') + distText + (BN ? ' কিমি' : ' km') + (label ? ' · ' + label : '');
+            statusEl.textContent = BN ? 'সোনালি কাঁটাটি কাবার দিকে নির্দেশ করে।' : 'The golden needle points to the Ka’bah.';
+            renderNeedle();
+        }
+        function useCity() {
+            const c = CITIES[parseInt(citySel.value, 10)] || CITIES[0];
+            setResult(c.lat, c.lng, BN ? c.bn : c.en);
+        }
+        citySel.addEventListener('change', useCity);
+        document.getElementById('gps-btn').addEventListener('click', async () => {
+            if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+                try { await DeviceOrientationEvent.requestPermission(); } catch (e) { /* ignore */ }
+            }
+            if (!navigator.geolocation) {
+                statusEl.textContent = BN ? 'এই ব্রাউজারে জিওলোকেশন নেই — শহর বেছে নিন।' : 'Geolocation is not available here — please pick a city.';
+                return;
+            }
+            statusEl.textContent = BN ? 'অবস্থান খোঁজা হচ্ছে…' : 'Finding your location…';
+            navigator.geolocation.getCurrentPosition(
+                pos => setResult(pos.coords.latitude, pos.coords.longitude, BN ? 'আপনার অবস্থান' : 'Your location'),
+                () => { statusEl.textContent = BN ? 'লোকেশন অনুমতি পাওয়া যায়নি — শহর বেছে নিন।' : 'Location permission was not granted — please pick a city.'; },
+                { timeout: 10000 }
+            );
+        });
+        window.addEventListener('deviceorientationabsolute', handleOrientation, true);
+        window.addEventListener('deviceorientation', handleOrientation, true);
+        function handleOrientation(e) {
+            let h = null;
+            if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
+            else if (typeof e.alpha === 'number' && e.absolute) h = 360 - e.alpha;
+            if (h !== null && !isNaN(h)) { heading = h; renderNeedle(); }
+        }
+        useCity();
+
+    </script>
+</body>
+</html>

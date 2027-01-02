@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>My Journey | Raising Children of Jannah</title>
+    <meta name="description" content="Your own progress in one place: parenting chapters, habit streak, hadith bookmarks and adhkar.">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/en/journey/index.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/journey/index.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/journey/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/journey/index.html">
+    <meta property="og:title" content="My Journey | Raising Children of Jannah">
+    <meta property="og:description" content="Your own progress in one place: parenting chapters, habit streak, hadith bookmarks and adhkar.">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/en/journey/index.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="My Journey | Raising Children of Jannah">
+    <meta name="twitter:description" content="Your own progress in one place: parenting chapters, habit streak, hadith bookmarks and adhkar.">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>My Journey</h2>
+            <div class="lang-switch"><a href="../../bn/journey/index.html">বাংলা</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../en/index.html">🏠 Back to Main Hub</a></li>
+                    <li><a href="../quran/index.html">Qur’an</a></li>
+                    <li><a href="../prayer-times/index.html">Prayer Times</a></li>
+                    <li><a href="../azkar/index.html">Azkar & Tasbeeh</a></li>
+                    <li><a href="../qibla/index.html">Qibla Finder</a></li>
+                    <li><a href="../journey/index.html" class="active">My Journey</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;">For Parents &amp; Everyone</p>
+                    <h1>My Journey</h1>
+                    <p class="subtitle" style="font-size: 1.4rem; margin-top: -1rem; color: var(--text-color); font-style: italic;">Your growth, while you teach your children</p>
+                </header>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <p>Teaching children is also our own learning. This page brings your progress from across the app into one place — chapters finished, habit streak, hadith bookmarks, adhkar counted, and your prayer city.</p>
+
+                <div class="journey-grid" id="journey-grid"></div>
+
+                <div class="wisdom-box">
+                    <strong>Keep going, one small deed at a time</strong><br>
+                    A little every day builds a strong habit. Pick one card above and continue for ten minutes today.
+                </div>
+
+                <div class="nav-footer">
+                    <span></span>
+                    <a href="../../en/index.html" class="btn">Main Hub →</a>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const BN = lang === 'bn';
+        function readJson(key, fallback) {
+            try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v === null ? fallback : v; } catch (e) { return fallback; }
+        }
+        function dateKey(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function habitStreak() {
+            const habits = readJson('habit_streaks', {}) || {};
+            let streak = 0;
+            const d = new Date();
+            d.setHours(12, 0, 0, 0);
+            if (!habits[dateKey(d)]) d.setDate(d.getDate() - 1);
+            while (habits[dateKey(d)]) { streak++; d.setDate(d.getDate() - 1); }
+            return streak;
+        }
+        const progress = readJson('user_progress', {}) || {};
+        const completed = Array.isArray(progress.completed) ? progress.completed.length : 0;
+        const favs = readJson('hadith_favs', []) || [];
+        const azkar = readJson('azkar_counts', {}) || {};
+        const todayStr = dateKey(new Date());
+        let azkarToday = 0, azkarTotal = 0;
+        Object.values(azkar).forEach(e => {
+            if (e && e.date === todayStr) azkarToday += (e.today || 0);
+            azkarTotal += (e && e.total) || 0;
+        });
+        const city = localStorage.getItem('prayer_city') || 'Dhaka';
+        const cards = [
+            { href: '../parenting/index.html', num: completed + ' / 28', label: BN ? 'প্যারেন্টিং ধাপ সম্পন্ন' : 'Parenting steps done', sub: BN ? 'Parenting Blueprint-এ যান' : 'Continue in Parenting Blueprint' },
+            { href: '../parenting/index.html', num: habitStreak(), label: BN ? 'দিনের বারাকাহ ধারাবাহিকতা' : 'Day Barakah streak', sub: BN ? 'আজকের সেল-এ ট্যাপ করুন' : 'Tap today’s cell in the sidebar' },
+            { href: '../azkar/index.html', num: azkarToday, label: BN ? 'আজকের আযকার' : 'Adhkar today', sub: (BN ? 'সর্বমোট ' : 'All-time ') + azkarTotal },
+            { href: '../hadith/index.html', num: favs.length, label: BN ? 'হাদিস বুকমার্ক' : 'Hadith bookmarks', sub: BN ? 'Hadith Library-এ যান' : 'Open the Hadith Library' },
+            { href: '../prayer-times/index.html', num: city, label: BN ? 'নামাজের শহর' : 'Prayer city', sub: BN ? 'আজকের ওয়াক্ত ও কাউন্টডাউন' : 'Today’s waqts & countdown' },
+            { href: '../quran/index.html', num: 114, label: BN ? 'সুরা পড়ার জন্য' : 'Surahs to read & listen', sub: BN ? 'Qur’an মডিউল খুলুন' : 'Open the Qur’an module' }
+        ];
+        document.getElementById('journey-grid').innerHTML = cards.map(c => `
+            <a class="journey-card" href="${c.href}">
+                <div class="journey-num">${c.num}</div>
+                <div class="journey-label">${c.label}</div>
+                <div class="journey-sub">${c.sub}</div>
+            </a>`).join('');
+
+    </script>
+</body>
+</html>
