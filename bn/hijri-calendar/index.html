@@ -84,7 +84,7 @@
                         <button class="quran-btn secondary" id="cal-next" type="button">পরের মাস →</button>
                     </div>
                     <h3 id="cal-month-title" style="text-align:center;margin:0.8rem 0 0.2rem;"></h3>
-                    <div class="cal-grid" id="cal-grid" role="grid" aria-label="ক্যালেন্ডার"></div>
+                    <div class="cal-grid" id="cal-grid" aria-label="ক্যালেন্ডার"></div>
                     <div class="wisdom-box" id="day-detail" role="status">
                         <strong>তারিখ বেছে নিন</strong><br>উপরের যেকোনো তারিখে ট্যাপ করলে ইংরেজি, বাংলা ও হিজরি তারিখ দেখবে।
                     </div>
@@ -310,7 +310,7 @@
                 const isToday = daysUntil(today, d) === 0;
                 const isSel = daysUntil(selectedDate, d) === 0;
                 const ev = eventOn(d);
-                html += `<button type="button" role="gridcell" class="cal-cell${isToday ? ' today' : ''}${isSel ? ' selected' : ''}${ev ? ' eventday' : ''}${h.day === 1 ? ' month-start' : ''}" data-y="${year}" data-m="${month}" data-d="${day}" style="animation-delay:${(day - 1) * 12}ms" aria-label="${fmtGreg(d)} — ${fmtHijri(d)}">
+                html += `<button type="button" class="cal-cell${isToday ? ' today' : ''}${isSel ? ' selected' : ''}${ev ? ' eventday' : ''}${h.day === 1 ? ' month-start' : ''}" data-y="${year}" data-m="${month}" data-d="${day}" style="animation-delay:${(day - 1) * 12}ms" aria-label="${fmtGreg(d)} — ${fmtHijri(d)}">
                     <span class="cal-g">${BN ? bnNum(day) : day}</span><span class="cal-h">${BN ? bnNum(h.day) : h.day}</span></button>`;
             }
             document.getElementById('cal-grid').innerHTML = html;

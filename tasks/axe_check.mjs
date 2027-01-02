@@ -58,8 +58,12 @@ function walk(dir) {
   return out;
 }
 
-const TARGETS = walk(ROOT).sort().map((page) => ({ page, width: 375 }));
-TARGETS.push({ page: '/en/index.html', width: 1440 });
+const TARGETS_ALL = walk(ROOT).sort().map((page) => ({ page, width: 375 }));
+TARGETS_ALL.push({ page: '/en/index.html', width: 1440 });
+const onlyEnv = process.env.QA_ONLY;
+const TARGETS = onlyEnv
+  ? TARGETS_ALL.filter(t => onlyEnv.split(',').map(s => s.trim()).includes(t.page))
+  : TARGETS_ALL;
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
