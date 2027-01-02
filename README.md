@@ -76,6 +76,8 @@ To ensure users receive the latest content updates, follow these steps after mak
 
 ## 📝 Changelog
 
+- **1.0.78 / jannah-toolkit-v83 (2027-01-02)** — Hadith module upgrade (search, daily shuffle, copy/share, font size) and toolbar overflow fix.
+
 - **1.0.76 / jannah-toolkit-v81 (2027-01-02)** — Toolkit expansion: Azkar & Tasbeeh counter (daily counts, targets, streak-safe storage), Qibla Finder (GPS + city presets, live compass needle, bearing/distance), and My Journey dashboard aggregating parenting progress, habit streak, hadith bookmarks and adhkar.
 
 - **1.0.76 / jannah-toolkit-v81 (2027-01-02)** — Hadith Library module: Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami` at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah, Muwatta Malik and Riyad as-Salihin with Arabic text, Bengali and English translation, chapter browsing, daily hadith and bookmarks.
