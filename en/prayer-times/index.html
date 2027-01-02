@@ -72,6 +72,7 @@
                             <div class="prayer-countdown" id="countdown">--:--:--</div>
                         </div>
                     </div>
+                    <div class="prayer-current" id="current-label"></div>
                     <div class="quran-status" id="today-date"></div>
                 </div>
 
@@ -176,15 +177,37 @@
             const w = WAQTS.find(x => x[0] === key);
             return BN ? w[2] : w[1];
         }
+                function fmtHM(d) {
+            return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        }
+        function bnNum(n) {
+            return String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[Number(d)]);
+        }
+        function windowText(key) {
+            if (!todayTimings) return '';
+            if (key === 'Sunrise') return BN ? 'নামাজের ওয়াক্ত নয়' : 'Not a prayer time';
+            if (key === 'Sunset') return BN ? 'মাগরিবের সময়' : 'Maghrib time';
+            if (key === 'Isha') {
+                const f = tomorrowFajr ? fmtHM(tomorrowFajr) : 'Fajr';
+                return BN ? `পরদিন ফজর ${f} পর্যন্ত` : `until Fajr tomorrow ${f}`;
+            }
+            const endKey = { Fajr: 'Sunrise', Dhuhr: 'Asr', Asr: 'Maghrib', Maghrib: 'Isha' }[key];
+            const endName = BN ? WAQTS.find(w => w[0] === endKey)[2] : endKey;
+            return BN ? `${endName} ${todayTimings[endKey]} পর্যন্ত` : `until ${endName} ${todayTimings[endKey]}`;
+        }
         function nextAndCurrent(now) {
             if (!todayTimings) return null;
-            let current = null;
-            for (const [key] of WAQTS.filter(w => w[0] !== 'Sunset')) {
-                const t = atTime(now, todayTimings[key]);
-                if (t > now) return { nextKey: key, nextAt: t, currentKey: current };
-                current = key;
-            }
-            return { nextKey: 'Fajr', nextAt: tomorrowFajr, currentKey: 'Isha' };
+            const at = (k) => atTime(now, todayTimings[k]);
+            const fajr = at('Fajr'), sunrise = at('Sunrise'), dhuhr = at('Dhuhr'), asr = at('Asr'), maghrib = at('Maghrib'), isha = at('Isha');
+            let currentKey = null, currentEnd = null, nextKey = null, nextAt = null;
+            if (now < fajr) { currentKey = 'Isha'; currentEnd = fajr; nextKey = 'Fajr'; nextAt = fajr; }
+            else if (now < sunrise) { currentKey = 'Fajr'; currentEnd = sunrise; nextKey = 'Dhuhr'; nextAt = dhuhr; }
+            else if (now < dhuhr) { nextKey = 'Dhuhr'; nextAt = dhuhr; }
+            else if (now < asr) { currentKey = 'Dhuhr'; currentEnd = asr; nextKey = 'Asr'; nextAt = asr; }
+            else if (now < maghrib) { currentKey = 'Asr'; currentEnd = maghrib; nextKey = 'Maghrib'; nextAt = maghrib; }
+            else if (now < isha) { currentKey = 'Maghrib'; currentEnd = isha; nextKey = 'Isha'; nextAt = isha; }
+            else { currentKey = 'Isha'; currentEnd = tomorrowFajr; nextKey = 'Fajr'; nextAt = tomorrowFajr; }
+            return { nextKey, nextAt, currentKey, currentEnd };
         }
                 const WAQT_ICONS = {
             Fajr: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 18h16"/><path d="M7 18a5 5 0 0 1 10 0"/><path d="M12 6V3M4.5 10l1.8 1.8M19.5 10l-1.8 1.8"/></svg>',
@@ -201,7 +224,7 @@
             const nc = nextAndCurrent(now);
             todayList.innerHTML = WAQTS.map(([key], idx) => `
                 <div class="prayer-row${nc && nc.currentKey === key ? ' current' : ''}" style="animation-delay:${idx * 60}ms">
-                    <span class="prayer-icon">${WAQT_ICONS[key] || ''}<span>${waqtName(key)}${nc && nc.currentKey === key ? ' ●' : ''}</span></span>
+                    <span class="prayer-icon">${WAQT_ICONS[key] || ''}<span>${waqtName(key)}${nc && nc.currentKey === key ? ' ●' : ''}<span class="prayer-window">${windowText(key)}</span></span></span>
                     <span class="ptime">${todayTimings[key]}</span>
                 </div>`).join('');
             if (nc && nc.nextAt) {
@@ -217,6 +240,19 @@
             const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
             const s = String(diff % 60).padStart(2, '0');
             countdownEl.textContent = `${h}:${m}:${s}`;
+            const currentLabel = document.getElementById('current-label');
+            if (currentLabel && nc) {
+                if (nc.currentKey && nc.currentEnd) {
+                    const remain = Math.max(0, Math.floor((nc.currentEnd - now) / 1000));
+                    const rh = Math.floor(remain / 3600), rm = Math.floor((remain % 3600) / 60);
+                    const dur = BN ? `${bnNum(rh)}ঘণ্টা ${bnNum(rm)}মিনিট` : `${rh}h ${rm}m`;
+                    currentLabel.textContent = (BN ? 'বর্তমান ওয়াক্ত: ' : 'Current waqt: ') + waqtName(nc.currentKey) +
+                        (BN ? ' · শেষ সময় ' : ' · valid until ') + fmtHM(nc.currentEnd) +
+                        (BN ? ' · বাকি ' : ' · left ') + dur;
+                } else {
+                    currentLabel.textContent = BN ? 'এখন ফরজ নামাজের ওয়াক্ত নেই' : 'No obligatory prayer at the moment';
+                }
+            }
             const ring = document.getElementById('ring-prog');
             if (ring && nc.nextAt) {
                 const prevAt = nc.currentKey ? atTime(now, todayTimings[nc.currentKey]) : new Date(now.getFullYear(), now.getMonth(), now.getDate());
