@@ -88,6 +88,7 @@
         const subEl = document.getElementById('surah-subtitle');
         const audio = new Audio();
         let ayahAudios = [];
+        let ayahPlain = [];
         let currentIdx = -1;
         let playingAll = false;
 
@@ -194,6 +195,7 @@
                     const ucRoman = clean((trs.find(t => t.resource_id === 57) || {}).text);
                     const uc = lang === 'bn' ? toBnUccharon(ucRoman) : ucRoman;
                     const ucLabel = lang === 'bn' ? 'উচ্চারণ: ' : 'Pronunciation (Roman): ';
+                    ayahPlain[i] = [(v.text_uthmani || '').trim(), tr, `${nameSimple} ${surahNo}:${v.verse_number}`].filter(Boolean).join(String.fromCharCode(10));
                     return `<article class="ayah-card" id="ayah-${v.verse_number}">
                         <div class="ayah-top">
                             <span class="ayah-num">${lang === 'bn' ? 'আয়াত' : 'Ayah'} ${v.verse_number}</span>
@@ -202,10 +204,43 @@
                         <p class="ayah-arabic" lang="ar" dir="rtl">${(v.text_uthmani || '').trim()}</p>
                         <p class="ayah-transliteration">${uc ? `<em>${ucLabel}${uc}</em>` : ''}</p>
                         <p class="ayah-translation">${tr}</p>
+                        <div class="card-actions">
+                            <button class="quran-btn secondary ayah-copy" type="button" data-idx="${i}">${lang === 'bn' ? 'কপি করুন' : 'Copy'}</button>
+                            <button class="quran-btn secondary ayah-share" type="button" data-idx="${i}">${lang === 'bn' ? 'শেয়ার করুন' : 'Share'}</button>
+                        </div>
                     </article>`;
                 }).join('');
                 listEl.querySelectorAll('.play-btn').forEach(btn => {
                     btn.addEventListener('click', () => { playingAll = false; playAyah(parseInt(btn.dataset.idx, 10)); });
+                });
+                const copyAyah = async (idx, btn) => {
+                    const t = ayahPlain[idx];
+                    if (!t) return;
+                    try { await navigator.clipboard.writeText(t); }
+                    catch (e) {
+                        const ta = document.createElement('textarea');
+                        ta.value = t;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+                        ta.remove();
+                    }
+                    const old = btn.textContent;
+                    btn.textContent = lang === 'bn' ? 'কপি হয়েছে ✓' : 'Copied ✓';
+                    setTimeout(() => { btn.textContent = old; }, 1800);
+                };
+                listEl.querySelectorAll('.ayah-copy').forEach(btn => {
+                    btn.addEventListener('click', () => copyAyah(parseInt(btn.dataset.idx, 10), btn));
+                });
+                listEl.querySelectorAll('.ayah-share').forEach(btn => {
+                    btn.addEventListener('click', async () => {
+                        const idx = parseInt(btn.dataset.idx, 10);
+                        const t = ayahPlain[idx];
+                        if (navigator.share && t) {
+                            try { await navigator.share({ title: document.title, text: t }); return; } catch (e) { /* fall through */ }
+                        }
+                        copyAyah(idx, btn);
+                    });
                 });
                 setStatus(lang === 'bn' ? `${verses.length}টি আয়াত লোড হয়েছে।` : verses.length + ' ayahs loaded.');
             } catch (e) {

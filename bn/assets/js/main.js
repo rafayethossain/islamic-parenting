@@ -785,5 +785,50 @@ document.addEventListener('DOMContentLoaded', () => {
         }, { threshold: 0.08 });
         revealEls.forEach(el => io.observe(el));
     }
+
+    // --- Copy/Share buttons on dua cards (phrase-card) for easy sharing ---
+    (function addCardShare() {
+        const BN = document.documentElement.lang === 'bn';
+        document.querySelectorAll('.phrase-card').forEach(card => {
+            if (card.querySelector('.card-actions')) return;
+            const plain = [...card.querySelectorAll('p')].map(p => p.textContent.trim()).filter(Boolean).join('\n');
+            if (!plain) return;
+            const row = document.createElement('div');
+            row.className = 'card-actions';
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'quran-btn secondary card-action-btn';
+            copyBtn.textContent = BN ? 'কপি করুন' : 'Copy';
+            const shareBtn = document.createElement('button');
+            shareBtn.type = 'button';
+            shareBtn.className = 'quran-btn secondary card-action-btn';
+            shareBtn.textContent = BN ? 'শেয়ার করুন' : 'Share';
+            async function doCopy() {
+                try {
+                    await navigator.clipboard.writeText(plain);
+                } catch (e) {
+                    const ta = document.createElement('textarea');
+                    ta.value = plain;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try { document.execCommand('copy'); } catch (err) { /* ignore */ }
+                    ta.remove();
+                }
+                const old = copyBtn.textContent;
+                copyBtn.textContent = BN ? 'কপি হয়েছে ✓' : 'Copied ✓';
+                setTimeout(() => { copyBtn.textContent = old; }, 1800);
+            }
+            copyBtn.addEventListener('click', doCopy);
+            shareBtn.addEventListener('click', async () => {
+                if (navigator.share) {
+                    try { await navigator.share({ title: document.title, text: plain }); return; } catch (e) { /* fall through to copy */ }
+                }
+                doCopy();
+            });
+            row.appendChild(copyBtn);
+            row.appendChild(shareBtn);
+            card.appendChild(row);
+        });
+    })();
 });
 

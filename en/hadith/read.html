@@ -157,6 +157,7 @@
                 const engH = eng ? find(eng, targetN) : null;
                 const bookName = bn.metadata?.name || book;
                 document.getElementById('read-title').textContent = bookName + ' — ' + (BN ? 'হাদিস ' : 'Hadith ') + targetN;
+                document.getElementById('read-eyebrow').textContent = BN ? 'হাদিস' : 'Hadith';
                 document.getElementById('read-subtitle').textContent = bnH.arabicnumber && String(bnH.arabicnumber) !== String(targetN)
                     ? (BN ? 'আরবি নম্বর: ' : 'Arabic number: ') + bnH.arabicnumber : '';
                 document.title = bookName + ' — ' + (BN ? 'হাদিস ' : 'Hadith ') + targetN + ' | ' + (BN ? 'জান্নাতের সন্তান' : 'Raising Children of Jannah');

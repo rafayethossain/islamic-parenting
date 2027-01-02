@@ -1795,6 +1795,11 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
 .hadith-pager { display: flex; gap: 0.6rem; align-items: center; margin: 1rem 0; flex-wrap: wrap; }
 .fav-btn.active { background: var(--accent-gold); color: #17102B; border-color: var(--accent-gold); }
 .hadith-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+.card-action-btn { min-height: 44px; }
+.topic-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.8rem 0; }
+.topic-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0.5rem 0.95rem; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--accent-green); text-decoration: none; font-family: var(--font-ui); font-weight: 600; background: var(--surface); }
+.topic-chip:active { transform: scale(0.97); }
 @media (max-width: 600px) {
     .hadith-book-link { min-height: 60px; padding: 0.7rem 0.85rem; }
     .hadith-item { padding: 0.75rem 0.85rem; }

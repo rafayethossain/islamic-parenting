@@ -4,7 +4,7 @@ A bilingual (English/Bengali) Islamic parenting PWA: a complete family toolkit w
 
 Live site: [rafayethossain.github.io/islamic-parenting](https://rafayethossain.github.io/islamic-parenting)
 
-Current release: 1.0.78 / jannah-toolkit-v83
+Current release: 1.0.79 / jannah-toolkit-v84
 
 ## Modules
 
@@ -74,7 +74,7 @@ The QA scripts, plans, audits and reports live in a local `tasks/` folder that i
 
 ## 📝 Changelog
 
-- **1.0.78 / jannah-toolkit-v83 (2027-01-02)** — Hadith module upgrade (search, daily shuffle, copy/share, font size) and toolbar overflow fix.
+- **1.0.79 / jannah-toolkit-v84 (2027-01-02)** — Hadith module upgrade (search, daily shuffle, copy/share, font size) and toolbar overflow fix.
 
 - **1.0.76 / jannah-toolkit-v81 (2027-01-02)** — Toolkit expansion: Azkar & Tasbeeh counter (daily counts, targets, streak-safe storage), Qibla Finder (GPS + city presets, live compass needle, bearing/distance), and My Journey dashboard aggregating parenting progress, habit streak, hadith bookmarks and adhkar.
 
