@@ -1879,3 +1879,7 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
     .prayer-hero::after { animation: heroSheen 7s ease-in-out infinite; }
     @keyframes heroSheen { 0%, 55% { transform: translateX(-130%); } 85%, 100% { transform: translateX(130%); } }
 }
+
+/* Hadith toolbar: prevent long chapter titles from overflowing */
+.hadith-toolbar > div { flex: 1 1 150px; min-width: 0; }
+.hadith-toolbar select, .hadith-toolbar input { width: 100%; max-width: 100%; }
