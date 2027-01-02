@@ -1750,3 +1750,21 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
 .prayer-table th { background: var(--accent-green); color: var(--bg-color); }
 .prayer-table tr.today-row td { background: var(--surface-alt); font-weight: 700; color: var(--accent-green); }
 .prayer-alert-btn { min-height: 48px; padding: 0.6rem 1.2rem; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--accent-green); color: var(--bg-color); font-family: var(--font-ui); font-weight: 700; cursor: pointer; }
+
+/* Prayer hero (royal panel) + waqt icons */
+.prayer-hero { background: #412F6B; border-color: #412F6B; }
+.prayer-hero .prayer-next-label { color: #E8C87A; }
+.prayer-hero .prayer-countdown { color: #FFFFFF; }
+.prayer-hero .quran-status { color: #D9D2F2; }
+.prayer-ring-wrap { position: relative; width: 170px; height: 170px; margin: 0 auto; }
+.prayer-ring { width: 170px; height: 170px; transform: rotate(-90deg); }
+.prayer-ring circle { fill: none; stroke-width: 7; }
+.prayer-ring .ring-track { stroke: rgba(255,255,255,0.22); }
+.prayer-ring .ring-prog { stroke: #E8C87A; stroke-linecap: round; stroke-dasharray: 389.6; stroke-dashoffset: 389.6; transition: stroke-dashoffset 0.6s linear; }
+.prayer-hero-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 1.2rem; text-align: center; }
+.prayer-icon { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--accent-gold); }
+.prayer-icon svg { width: 24px; height: 24px; flex: 0 0 auto; }
+@media (prefers-reduced-motion: no-preference) {
+    .prayer-row { animation: prayerIn 0.45s ease both; }
+    @keyframes prayerIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+}
