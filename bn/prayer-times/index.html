@@ -58,7 +58,8 @@
                 <div class="prayer-controls">
                     <div>
                         <label for="city-select">শহর</label>
-                        <select id="city-select"><option value="Dhaka">ঢাকা</option><option value="Chattogram">চট্টগ্রাম</option><option value="Khulna">খুলনা</option><option value="Rajshahi">রাজশাহী</option><option value="Sylhet">সিলেট</option><option value="Barishal">বরিশাল</option><option value="Rangpur">রংপুর</option><option value="Mymensingh">ময়মনসিংহ</option><option value="Cumilla">কুমিল্লা</option><option value="Narayanganj">নারায়ণগঞ্জ</option><option value="Gazipur">গাজীপুর</option><option value="Cox's Bazar">কক্সবাজার</option><option value="Bogura">বগুড়া</option><option value="Jashore">যশোর</option></select>
+                        <select id="city-select">
+                        <option value="__geo__">📍 আমার অবস্থান (GPS)</option><option value="Dhaka">ঢাকা</option><option value="Chattogram">চট্টগ্রাম</option><option value="Khulna">খুলনা</option><option value="Rajshahi">রাজশাহী</option><option value="Sylhet">সিলেট</option><option value="Barishal">বরিশাল</option><option value="Rangpur">রংপুর</option><option value="Mymensingh">ময়মনসিংহ</option><option value="Cumilla">কুমিল্লা</option><option value="Narayanganj">নারায়ণগঞ্জ</option><option value="Gazipur">গাজীপুর</option><option value="Cox's Bazar">কক্সবাজার</option><option value="Bogura">বগুড়া</option><option value="Jashore">যশোর</option></select>
                     </div>
                     <button class="prayer-alert-btn" id="alert-btn" type="button">ওয়াক্তের সতর্কতা চালু করুন</button>
                 </div>
@@ -188,7 +189,7 @@
             if (key === 'Sunrise') return BN ? 'নামাজের ওয়াক্ত নয়' : 'Not a prayer time';
             if (key === 'Sunset') return BN ? 'মাগরিবের সময়' : 'Maghrib time';
             if (key === 'Isha') {
-                const f = tomorrowFajr ? fmtHM(tomorrowFajr) : 'Fajr';
+                const f = tomorrowFajr ? fmtHM(tomorrowFajr) : (BN ? 'ফজর' : 'Fajr');
                 return BN ? `পরদিন ফজর ${f} পর্যন্ত` : `until Fajr tomorrow ${f}`;
             }
             const endKey = { Fajr: 'Sunrise', Dhuhr: 'Asr', Asr: 'Maghrib', Maghrib: 'Isha' }[key];
@@ -262,7 +263,39 @@
             }
             if (diff === 0) { renderToday(); scheduleAlert(); }
         }
-        async function fetchTimings(dateStr) {
+        let geoCache = null;
+        async function ensureGeo() {
+            if (geoCache) return geoCache;
+            try {
+                const saved = JSON.parse(localStorage.getItem('prayer_geo') || 'null');
+                if (saved && saved.lat) { geoCache = saved; return saved; }
+            } catch (e) { /* ignore */ }
+            if (!navigator.geolocation) return null;
+            return new Promise(res => {
+                navigator.geolocation.getCurrentPosition(
+                    pos => {
+                        geoCache = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+                        try { localStorage.setItem('prayer_geo', JSON.stringify(geoCache)); } catch (e) { /* ignore */ }
+                        res(geoCache);
+                    },
+                    () => res(null),
+                    { timeout: 10000 }
+                );
+            });
+        }
+        async function fetchTimings(dateStr, dateObj) {
+            if (citySel.value === '__geo__') {
+                const geo = await ensureGeo();
+                if (!geo) throw new Error('geo-denied');
+                const d = new Date(dateObj || new Date());
+                d.setHours(0, 0, 0, 0);
+                const ts = Math.floor(d.getTime() / 1000);
+                const url = `https://api.aladhan.com/v1/timings/${ts}?latitude=${geo.lat}&longitude=${geo.lng}&method=1&school=1`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const j = await res.json();
+                return j.data;
+            }
             const city = citySel.value;
             const url = `https://api.aladhan.com/v1/timingsByCity/${dateStr}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`;
             const res = await fetch(url);
@@ -273,7 +306,7 @@
         async function loadToday() {
             try {
                 const today = new Date();
-                const data = await fetchTimings(fmtDate(today));
+                const data = await fetchTimings(fmtDate(today), today);
                 todayTimings = data.timings;
                 const hijri = data.date.hijri;
                 const hijriText = BN
@@ -285,7 +318,7 @@
                 const tomorrow = new Date(today);
                 tomorrow.setDate(tomorrow.getDate() + 1);
                 try {
-                    const tData = await fetchTimings(fmtDate(tomorrow));
+                    const tData = await fetchTimings(fmtDate(tomorrow), tomorrow);
                     tomorrowFajr = atTime(tomorrow, tData.timings.Fajr);
                 } catch (e) { tomorrowFajr = null; }
                 renderToday();
@@ -294,7 +327,9 @@
                 tick();
                 scheduleAlert();
             } catch (e) {
-                nextLabel.textContent = BN ? 'সময় লোড হয়নি — ইন্টারনেট সংযোগ দেখুন।' : 'Could not load times — check your connection.';
+                nextLabel.textContent = (e && e.message === 'geo-denied')
+                    ? (BN ? 'লোকেশন অনুমতি পাওয়া যায়নি — শহর বেছে নিন।' : 'Location permission was not granted — please pick a city.')
+                    : (BN ? 'সময় লোড হয়নি — ইন্টারনেট সংযোগ দেখুন।' : 'Could not load times — check your connection.');
             }
         }
         async function loadMonth() {
@@ -302,8 +337,14 @@
             const month = monthSel.value;
             monthStatus.textContent = BN ? 'লোড হচ্ছে…' : 'Loading…';
             try {
-                const city = citySel.value;
-                const url = `https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`;
+                let url;
+                if (citySel.value === '__geo__') {
+                    const geo = await ensureGeo();
+                    if (!geo) throw new Error('geo-denied');
+                    url = `https://api.aladhan.com/v1/calendar/${year}/${month}?latitude=${geo.lat}&longitude=${geo.lng}&method=1&school=1`;
+                } else {
+                    url = `https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=${encodeURIComponent(citySel.value)}&country=Bangladesh&method=1&school=1`;
+                }
                 const res = await fetch(url);
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const j = await res.json();
@@ -359,6 +400,7 @@
         });
         citySel.addEventListener('change', () => {
             localStorage.setItem('prayer_city', citySel.value);
+            if (citySel.value === '__geo__') { geoCache = null; try { localStorage.removeItem('prayer_geo'); } catch (e) { /* ignore */ } }
             if (tickTimer) clearInterval(tickTimer);
             loadToday();
             loadMonth();

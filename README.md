@@ -76,7 +76,7 @@ To ensure users receive the latest content updates, follow these steps after mak
 
 ## 📝 Changelog
 
-- **1.0.58 / jannah-toolkit-v63 (2027-01-02)** — Prayer Times polish: current-waqt window in hero and rows, royal countdown ring with correct spacing, explicit Sunset row, rolling calendar years (current −2 … +15 generated at runtime, never expires).
+- **1.0.59 / jannah-toolkit-v64 (2027-01-02)** — Prayer Times polish: current-waqt window in hero and rows, royal countdown ring with correct spacing, explicit Sunset row, rolling calendar years (current −2 … +15 generated at runtime, never expires).
 
 - **1.0.54 / jannah-toolkit-v59 (2027-01-02)** — Qur'an module: all 114 surahs with Arabic (Uthmani), Bengali/English translation and per-ayah recitation audio streamed from Quran.com + Islamic Network APIs; opened surahs cached by the service worker for offline revisits.
 
