@@ -1699,4 +1699,5 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
 .play-btn { flex: 0 0 auto; width: 48px; height: 48px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--accent-green); color: var(--bg-color); font-size: 1.05rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 .ayah-arabic { font-size: 1.55rem; line-height: 2.1; text-align: right; color: var(--text-color); margin: 0.7rem 0; }
 .ayah-translation { color: var(--text-color); line-height: 1.8; }
+.ayah-transliteration { color: var(--text-muted); font-style: italic; line-height: 1.7; margin: 0.2rem 0 0.5rem; }
 .quran-basmala { text-align: center; font-size: 1.4rem; color: var(--accent-gold); margin: 1.2rem 0 0.4rem; }

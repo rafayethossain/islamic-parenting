@@ -120,7 +120,7 @@
         async function load() {
             try {
                 const [vRes, aRes, cRes] = await Promise.all([
-                    fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahNo}?fields=text_uthmani&translations=${TID}&per_page=300`),
+                    fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahNo}?fields=text_uthmani&translations=${TID},57&per_page=300`),
                     fetch(`https://api.alquran.cloud/v1/surah/${surahNo}/ar.alafasy`),
                     fetch(`https://api.quran.com/api/v4/chapters/${surahNo}?language=${lang}`)
                 ]);
@@ -148,13 +148,18 @@
                 }
 
                 listEl.innerHTML = verses.map((v, i) => {
-                    const tr = (v.translations && v.translations[0] && v.translations[0].text) || '';
+                    const trs = v.translations || [];
+                    const clean = (t) => (t || '').replace(/<[^>]+>/g, '');
+                    const tr = clean((trs.find(t => t.resource_id === TID) || trs[0] || {}).text);
+                    const uc = clean((trs.find(t => t.resource_id === 57) || {}).text);
+                    const ucLabel = lang === 'bn' ? 'উচ্চারণ (Roman): ' : 'Pronunciation (Roman): ';
                     return `<article class="ayah-card" id="ayah-${v.verse_number}">
                         <div class="ayah-top">
                             <span class="ayah-num">${lang === 'bn' ? 'আয়াত' : 'Ayah'} ${v.verse_number}</span>
                             <button class="play-btn" type="button" data-idx="${i}" aria-label="${lang === 'bn' ? 'আয়াত ' + v.verse_number + ' শুনুন' : 'Play ayah ' + v.verse_number}">▶</button>
                         </div>
                         <p class="ayah-arabic" lang="ar" dir="rtl">${(v.text_uthmani || '').trim()}</p>
+                        <p class="ayah-transliteration">${uc ? `<em>${ucLabel}${uc}</em>` : ''}</p>
                         <p class="ayah-translation">${tr}</p>
                     </article>`;
                 }).join('');
