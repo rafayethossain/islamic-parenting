@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jannah-toolkit-v49';
+const CACHE_NAME = 'jannah-toolkit-v50';
 
 const ASSETS = [
     './',
@@ -53,7 +53,7 @@ const parentingChapters = [
     'chapter-01.html', 'chapter-02.html', 'chapter-03.html', 
     'chapter-04.html', 'chapter-05.html', 'chapter-06.html', 
     'chapter-07.html', 'chapter-08.html', 'toolkit.html', 
-    'troubleshooting.html', 'conclusion.html'
+    'troubleshooting.html', 'conclusion.html', 'little-steps.html'
 ];
 
 parentingChapters.forEach(ch => {
