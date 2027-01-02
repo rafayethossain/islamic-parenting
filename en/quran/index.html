@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>Qur’an — Read & Listen | Raising Children of Jannah</title>
+    <meta name="description" content="Read the whole Qur’an surah by surah: Arabic text, translation and ayah-by-ayah audio recitation.">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/en/quran/index.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/quran/index.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/quran/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/quran/index.html">
+    <meta property="og:title" content="Qur’an — Read & Listen | Raising Children of Jannah">
+    <meta property="og:description" content="Read the whole Qur’an surah by surah: Arabic text, translation and ayah-by-ayah audio recitation.">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/en/quran/index.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Qur’an — Read & Listen | Raising Children of Jannah">
+    <meta name="twitter:description" content="Read the whole Qur’an surah by surah: Arabic text, translation and ayah-by-ayah audio recitation.">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Qur’an</h2>
+            <div class="lang-switch"><a href="../../bn/quran/index.html">বাংলা</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../en/index.html">🏠 Back to Main Hub</a></li>
+                    <li><a href="index.html" class="active">Qur’an Home (Surah List)</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;">Read &amp; Listen</p>
+                    <h1>The Qur’an, Surah by Surah</h1>
+                    <p class="subtitle" style="font-size: 1.4rem; margin-top: -1rem; color: var(--text-color); font-style: italic;">Arabic text, translation, ayah-by-ayah recitation</p>
+                </header>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <p>Pick a surah to read and listen. Text and translation come from the Quran.com API; audio is per-ayah recitation streamed online. Surahs you open are kept in the app cache, so they can be revisited offline.</p>
+
+                <label for="quran-search" class="sr-only">Search surahs</label>
+                <input class="quran-search" id="quran-search" type="search" placeholder="Search by number or name…" autocomplete="off">
+                <p class="quran-status" id="quran-status" role="status">Loading surah list…</p>
+                <div class="quran-list" id="quran-list"></div>
+
+                <div class="nav-footer">
+                    <span></span>
+                    <a href="../../en/index.html" class="btn">Main Hub →</a>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const listEl = document.getElementById('quran-list');
+        const statusEl = document.getElementById('quran-status');
+        const searchEl = document.getElementById('quran-search');
+        let all = [];
+        function render(filter) {
+            const f = (filter || '').trim().toLowerCase();
+            const shown = all.filter(c => !f || String(c.id) === f || (c.name_simple || '').toLowerCase().includes(f) || (c.name_arabic || '').includes(f) || ((c.translated_name || {}).name || '').toLowerCase().includes(f));
+            listEl.innerHTML = shown.map(c => `
+                <a class="quran-surah-link" href="surah.html?s=${c.id}">
+                    <span class="quran-num">${c.id}</span>
+                    <span><span class="qname">${c.name_simple}</span><br><span class="qmeta">${c.verses_count} ayahs · ${c.revelation_place === 'makkah' ? 'Makki' : 'Madani'}</span></span>
+                    <span class="qar" lang="ar" dir="rtl">${c.name_arabic}</span>
+                </a>`).join('');
+            statusEl.textContent = shown.length + ' surahs';
+        }
+        async function load() {
+            try {
+                const res = await fetch('https://api.quran.com/api/v4/chapters?language=' + lang + '&per_page=114');
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                all = data.chapters || [];
+                render('');
+            } catch (e) {
+                statusEl.textContent = lang === 'bn' ? 'তালিকা লোড হয়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।' : 'Could not load the surah list. Check your connection and try again.';
+            }
+        }
+        searchEl.addEventListener('input', () => render(searchEl.value));
+        load();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>Surah — Qur’an | Raising Children of Jannah</title>
+    <meta name="description" content="Listen ayah by ayah with Arabic text and translation.">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/en/quran/surah.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/quran/surah.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/quran/surah.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/quran/surah.html">
+    <meta property="og:title" content="Surah — Qur’an | Raising Children of Jannah">
+    <meta property="og:description" content="Listen ayah by ayah with Arabic text and translation.">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/en/quran/surah.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Surah — Qur’an | Raising Children of Jannah">
+    <meta name="twitter:description" content="Listen ayah by ayah with Arabic text and translation.">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Qur’an</h2>
+            <div class="lang-switch"><a href="../../bn/quran/index.html">বাংলা</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../en/index.html">🏠 Back to Main Hub</a></li>
+                    <li><a href="index.html">Qur’an Home (Surah List)</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;">Surah</p>
+                    <h1 id="surah-title">Loading…</h1>
+                    <p class="subtitle" id="surah-subtitle" style="font-size: 1.15rem; margin-top: -1rem; color: var(--text-color); font-style: italic;"></p>
+                </header>
+
+                <div class="quran-controls">
+                    <button class="quran-btn" id="play-all-btn" type="button">▶ Play all</button>
+                    <button class="quran-btn secondary" id="stop-btn" type="button">Stop</button>
+                    <span class="quran-status" id="quran-status" role="status">Loading…</span>
+                </div>
+
+                <div id="quran-basmala"></div>
+                <div id="ayah-list"></div>
+
+                <p style="font-size:0.85rem;color:var(--text-muted);">Text &amp; translation: Quran.com API. Audio: Mishary Rashid Alafasy per-ayah recitation (Islamic Network CDN), streamed online; opened surahs are cached by the app.</p>
+
+                <div class="nav-footer">
+                    <a href="index.html" class="btn">← All Surahs</a>
+                    <span></span>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const params = new URLSearchParams(location.search);
+        const surahNo = Math.min(114, Math.max(1, parseInt(params.get('s') || params.get('surah') || '1', 10) || 1));
+        const TID = lang === 'bn' ? 161 : 20;
+        const statusEl = document.getElementById('quran-status');
+        const listEl = document.getElementById('ayah-list');
+        const titleEl = document.getElementById('surah-title');
+        const subEl = document.getElementById('surah-subtitle');
+        const audio = new Audio();
+        let ayahAudios = [];
+        let currentIdx = -1;
+        let playingAll = false;
+
+        function setStatus(msg) { statusEl.textContent = msg; }
+        function markPlaying(idx) {
+            document.querySelectorAll('.ayah-card.playing').forEach(c => c.classList.remove('playing'));
+            currentIdx = idx;
+            const card = document.getElementById('ayah-' + (idx + 1));
+            if (card) {
+                card.classList.add('playing');
+                card.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+            }
+        }
+        function playAyah(idx) {
+            const src = ayahAudios[idx];
+            if (!src) return;
+            audio.src = src;
+            audio.play().then(() => { markPlaying(idx); setStatus((lang === 'bn' ? 'চলছে — আয়াত ' : 'Playing ayah ') + (idx + 1)); }).catch(() => setStatus(lang === 'bn' ? 'অডিও চালানো যায়নি। সংযোগ দেখুন।' : 'Audio could not play. Check your connection.'));
+        }
+        audio.addEventListener('ended', () => {
+            if (playingAll && currentIdx + 1 < ayahAudios.length) {
+                playAyah(currentIdx + 1);
+            } else {
+                playingAll = false;
+                document.querySelectorAll('.ayah-card.playing').forEach(c => c.classList.remove('playing'));
+                setStatus(lang === 'bn' ? 'শেষ।' : 'Finished.');
+            }
+        });
+        document.getElementById('play-all-btn').addEventListener('click', () => { playingAll = true; playAyah(0); });
+        document.getElementById('stop-btn').addEventListener('click', () => { playingAll = false; audio.pause(); audio.currentTime = 0; document.querySelectorAll('.ayah-card.playing').forEach(c => c.classList.remove('playing')); setStatus(lang === 'bn' ? 'থামানো হয়েছে।' : 'Stopped.'); });
+
+        async function load() {
+            try {
+                const [vRes, aRes, cRes] = await Promise.all([
+                    fetch(`https://api.quran.com/api/v4/verses/by_chapter/${surahNo}?fields=text_uthmani&translations=${TID}&per_page=300`),
+                    fetch(`https://api.alquran.cloud/v1/surah/${surahNo}/ar.alafasy`),
+                    fetch(`https://api.quran.com/api/v4/chapters/${surahNo}?language=${lang}`)
+                ]);
+                if (!vRes.ok) throw new Error('verses HTTP ' + vRes.status);
+                const vData = await vRes.json();
+                const aData = aRes.ok ? await aRes.json() : null;
+                const cData = cRes.ok ? await cRes.json() : null;
+                const chapter = cData && cData.chapter ? cData.chapter : {};
+                const nameSimple = chapter.name_simple || ('Surah ' + surahNo);
+                const nameArabic = chapter.name_arabic || '';
+                titleEl.textContent = nameSimple + (nameArabic ? ' — ' + nameArabic : '');
+                const place = chapter.revelation_place === 'makkah' ? (lang === 'bn' ? 'মাক্কি' : 'Makki') : (lang === 'bn' ? 'মাদানি' : 'Madani');
+                subEl.textContent = `${chapter.verses_count || ''} ${lang === 'bn' ? 'আয়াত' : 'ayahs'} · ${place}`;
+                document.title = `${nameSimple} — ${lang === 'bn' ? 'কুরআন' : 'Qur’an'} | ${lang === 'bn' ? 'জান্নাতের সন্তান' : 'Raising Children of Jannah'}`;
+
+                const verses = vData.verses || [];
+                const aAyahs = aData && aData.data && aData.data.ayahs ? aData.data.ayahs : [];
+                ayahAudios = verses.map((v, i) => {
+                    const a = aAyahs.find(x => x.numberInSurah === v.verse_number);
+                    return a ? a.audio : '';
+                });
+
+                if (chapter.bismillah_pre && surahNo !== 1 && surahNo !== 9) {
+                    document.getElementById('quran-basmala').innerHTML = '<p class="quran-basmala" lang="ar" dir="rtl">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>';
+                }
+
+                listEl.innerHTML = verses.map((v, i) => {
+                    const tr = (v.translations && v.translations[0] && v.translations[0].text) || '';
+                    return `<article class="ayah-card" id="ayah-${v.verse_number}">
+                        <div class="ayah-top">
+                            <span class="ayah-num">${lang === 'bn' ? 'আয়াত' : 'Ayah'} ${v.verse_number}</span>
+                            <button class="play-btn" type="button" data-idx="${i}" aria-label="${lang === 'bn' ? 'আয়াত ' + v.verse_number + ' শুনুন' : 'Play ayah ' + v.verse_number}">▶</button>
+                        </div>
+                        <p class="ayah-arabic" lang="ar" dir="rtl">${(v.text_uthmani || '').trim()}</p>
+                        <p class="ayah-translation">${tr}</p>
+                    </article>`;
+                }).join('');
+                listEl.querySelectorAll('.play-btn').forEach(btn => {
+                    btn.addEventListener('click', () => { playingAll = false; playAyah(parseInt(btn.dataset.idx, 10)); });
+                });
+                setStatus(lang === 'bn' ? `${verses.length}টি আয়াত লোড হয়েছে।` : verses.length + ' ayahs loaded.');
+            } catch (e) {
+                setStatus(lang === 'bn' ? 'লোড হয়নি। ইন্টারনেট সংযোগ দেখে পেজটি আবার খুলুন।' : 'Could not load this surah. Check your connection and reopen the page.');
+            }
+        }
+        load();
+
+    </script>
+</body>
+</html>
