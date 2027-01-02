@@ -748,6 +748,44 @@
             });
         }
     }
+
+    // --- Mobile bottom navigation (thumb reach; shown on small screens via CSS) ---
+    (function addMobileBottomNav() {
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        const langIdx = parts.findIndex(p => p === 'en' || p === 'bn');
+        if (langIdx < 0) return;
+        const lang = parts[langIdx];
+        const up = '../'.repeat(parts.length - langIdx - 1);
+        const base = up + lang + '/';
+        const here = parts[langIdx + 1] || '';
+        const icon = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+        const defs = [
+            ['', 'Home', icon('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>')],
+            ['parenting', 'Parenting', icon('<path d="M12 21v-8"/><path d="M12 13c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 11c0-3 2.5-5.5 6-5.5 0 3.5-2.5 5.5-6 5.5z"/>')],
+            ['salat', 'Salat', icon('<path d="M3 21h18"/><path d="M5 21v-7l7-5 7 5v7"/><path d="M10 21v-4a2 2 0 0 1 4 0v4"/><path d="M12 3v3"/><path d="M10.5 4.5h3"/>')],
+            ['siyam', 'Siyam', icon('<path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/>')],
+            ['duas', "Du'as", icon('<path d="M12 20.5S4 15.5 2.8 11C2 7.8 4.2 4.5 7.4 4.5c1.9 0 3.4 1 4.6 2.7 1.2-1.7 2.7-2.7 4.6-2.7 3.2 0 5.4 3.3 4.6 6.5C20 15.5 12 20.5 12 20.5z"/>')],
+        ];
+        const nav = document.createElement('nav');
+        nav.className = 'mobile-bottom-nav';
+        nav.setAttribute('aria-label', 'Main sections');
+        nav.innerHTML = defs.map(([dir, label, svg]) => {
+            const href = dir ? base + dir + '/index.html' : base + 'index.html';
+            const cls = (dir === here || (!dir && (!here || here === 'index.html'))) ? ' class="active"' : '';
+            return `<a href="${href}"${cls}>${svg}<span>${label}</span></a>`;
+        }).join('');
+        document.body.appendChild(nav);
+    })();
+
+    // --- Gentle reveal on scroll (progressive: content visible without JS) ---
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealEls = document.querySelectorAll('.phrase-card, .module-card, .wisdom-box, .diagram-steps li');
+        revealEls.forEach(el => el.classList.add('reveal'));
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+        }, { threshold: 0.08 });
+        revealEls.forEach(el => io.observe(el));
+    }
 });
 
 
