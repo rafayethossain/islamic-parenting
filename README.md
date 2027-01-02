@@ -76,6 +76,8 @@ To ensure users receive the latest content updates, follow these steps after mak
 
 ## 📝 Changelog
 
+- **1.0.58 / jannah-toolkit-v63 (2027-01-02)** — Prayer Times polish: current-waqt window in hero and rows, royal countdown ring with correct spacing, explicit Sunset row, rolling calendar years (current −2 … +15 generated at runtime, never expires).
+
 - **1.0.54 / jannah-toolkit-v59 (2027-01-02)** — Qur'an module: all 114 surahs with Arabic (Uthmani), Bengali/English translation and per-ayah recitation audio streamed from Quran.com + Islamic Network APIs; opened surahs cached by the service worker for offline revisits.
 
 - **1.0.54 / jannah-toolkit-v59 (2027-01-02)** — FTR Round 2 fixes: site-wide `sitemap.xml` regenerated (90 URLs with `<lastmod>`), `robots.txt` added, WebSite JSON-LD on hubs, dark-mode contrast root-cause fixes, honorific `lang="ar"` wrapping, `islamic_ref_check.py` crash fix. FTR Round 2 package kept local (`tasks/ftr2/`).

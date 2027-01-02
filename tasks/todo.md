@@ -1,6 +1,6 @@
 # UI/UX Improvement Tasks (tracked)
 
-Last updated: 2027-01-02 (FTR Round 2 validation; release 1.0.54 / jannah-toolkit-v59)
+Last updated: 2027-01-02 (FTR Round 2 validation; release 1.0.58 / jannah-toolkit-v63)
 
 ## Phase 0 — Plan / baseline
 - [x] Audit structure, PWA/SW, CSS/JS, mobile/contrast pitfalls
