@@ -4,7 +4,7 @@ A bilingual (English/Bengali) Islamic parenting PWA: a complete family toolkit w
 
 Live site: [rafayethossain.github.io/islamic-parenting](https://rafayethossain.github.io/islamic-parenting)
 
-Current release: 1.0.80 / jannah-toolkit-v85
+Current release: 1.0.81 / jannah-toolkit-v86
 
 ## Modules
 

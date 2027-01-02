@@ -205,8 +205,8 @@
                         <p class="ayah-transliteration">${uc ? `<em>${ucLabel}${uc}</em>` : ''}</p>
                         <p class="ayah-translation">${tr}</p>
                         <div class="card-actions">
-                            <button class="quran-btn secondary ayah-copy" type="button" data-idx="${i}">${lang === 'bn' ? 'কপি করুন' : 'Copy'}</button>
-                            <button class="quran-btn secondary ayah-share" type="button" data-idx="${i}">${lang === 'bn' ? 'শেয়ার করুন' : 'Share'}</button>
+                            <button class="quran-btn secondary ayah-copy" type="button" data-idx="${i}" id="ayah-copy-${v.verse_number}" aria-label="${lang === 'bn' ? 'আয়াত ' + v.verse_number + ' কপি করুন (' + nameSimple + ' ' + surahNo + ':' + v.verse_number + ')' : 'Copy ayah ' + v.verse_number + ' (' + nameSimple + ' ' + surahNo + ':' + v.verse_number + ')'}">${lang === 'bn' ? 'কপি করুন' : 'Copy'}</button>
+                            <button class="quran-btn secondary ayah-share" type="button" data-idx="${i}" id="ayah-share-${v.verse_number}" aria-label="${lang === 'bn' ? 'আয়াত ' + v.verse_number + ' শেয়ার করুন (' + nameSimple + ' ' + surahNo + ':' + v.verse_number + ')' : 'Share ayah ' + v.verse_number + ' (' + nameSimple + ' ' + surahNo + ':' + v.verse_number + ')'}">${lang === 'bn' ? 'শেয়ার করুন' : 'Share'}</button>
                         </div>
                     </article>`;
                 }).join('');

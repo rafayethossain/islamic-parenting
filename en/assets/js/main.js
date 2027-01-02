@@ -790,20 +790,27 @@
     // --- Copy/Share buttons on dua cards (phrase-card) for easy sharing ---
     (function addCardShare() {
         const BN = document.documentElement.lang === 'bn';
+        let cardIdx = 0;
         document.querySelectorAll('.phrase-card').forEach(card => {
             if (card.querySelector('.card-actions')) return;
             const plain = [...card.querySelectorAll('p')].map(p => p.textContent.trim()).filter(Boolean).join('\n');
             if (!plain) return;
+            cardIdx += 1;
+            const ctx = plain.split('\n')[0].slice(0, 50);
             const row = document.createElement('div');
             row.className = 'card-actions';
             const copyBtn = document.createElement('button');
             copyBtn.type = 'button';
+            copyBtn.id = 'card-copy-' + cardIdx;
             copyBtn.className = 'quran-btn secondary card-action-btn';
             copyBtn.textContent = BN ? 'কপি করুন' : 'Copy';
+            copyBtn.setAttribute('aria-label', (BN ? 'কপি করুন: ' : 'Copy: ') + ctx);
             const shareBtn = document.createElement('button');
             shareBtn.type = 'button';
+            shareBtn.id = 'card-share-' + cardIdx;
             shareBtn.className = 'quran-btn secondary card-action-btn';
             shareBtn.textContent = BN ? 'শেয়ার করুন' : 'Share';
+            shareBtn.setAttribute('aria-label', (BN ? 'শেয়ার করুন: ' : 'Share: ') + ctx);
             async function doCopy() {
                 try {
                     await navigator.clipboard.writeText(plain);
