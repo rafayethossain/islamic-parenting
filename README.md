@@ -4,7 +4,7 @@ A bilingual (English/Bengali) Islamic parenting PWA: a complete family toolkit w
 
 Live site: [rafayethossain.github.io/islamic-parenting](https://rafayethossain.github.io/islamic-parenting)
 
-Current release: 1.0.79 / jannah-toolkit-v84
+Current release: 1.0.80 / jannah-toolkit-v85
 
 ## Modules
 
@@ -18,6 +18,7 @@ Current release: 1.0.79 / jannah-toolkit-v84
 8. **Hijri Calendar** — Gregorian, Bengali and Hijri dates together (offline), Islamic events with countdowns, white days (Ayyam al-Bid).
 9. **Azkar & Tasbeeh** — tap counter with targets, daily/total counts saved on device.
 10. **Qibla Finder** — bearing and distance to the Ka'bah from GPS or city, live compass dial.
+11. **More Ibadat** — voluntary worship guide: tahajjud (last-third window from your prayer city), Laylatul Qadr, rawatib sunnahs, duha and voluntary fasts; Hajj guide with countdown to the Day of Arafah and a preparation checklist; zakat calculator (nisab, gold/silver prices you enter, debts, 2.5%) with haul-year tracking, and a fitra calculator; sadaqah log (monthly/all-time totals, on-device) with sadaqah jariyah ideas.
 11. **My Journey** — your progress across parenting steps, habit streak, bookmarks and adhkar in one dashboard.
 
 ## Features
@@ -36,14 +37,14 @@ Current release: 1.0.79 / jannah-toolkit-v84
 ├── manifest.webmanifest        # PWA configuration
 ├── sw.js                       # Service worker (precache + runtime cache)
 ├── version.json                # Release marker (bumped with sw.js CACHE_NAME)
-├── sitemap.xml                 # 112 URLs with <lastmod> (regenerate with the local harness)
+├── sitemap.xml                 # 122 URLs with <lastmod> (regenerate with the local harness)
 ├── robots.txt                  # Crawl rules (+ sitemap reference)
 ├── update-version.ps1          # Release bumper (version.json + sw.js)
-├── en/                         # English (assets/ + 11 module folders)
-└── bn/                         # Bengali (assets/ + 11 module folders)
+├── en/                         # English (assets/ + 12 module folders)
+└── bn/                         # Bengali (assets/ + 12 module folders)
 ```
 
-Module folders (both languages): `parenting/`, `salat/`, `siyam/`, `duas/`, `quran/`, `prayer-times/`, `hadith/`, `hijri-calendar/`, `azkar/`, `qibla/`, `journey/`.
+Module folders (both languages): `parenting/`, `salat/`, `siyam/`, `duas/`, `quran/`, `prayer-times/`, `hadith/`, `hijri-calendar/`, `azkar/`, `qibla/`, `journey/`, `ibadat/`.
 
 ## Data Sources & Attribution
 

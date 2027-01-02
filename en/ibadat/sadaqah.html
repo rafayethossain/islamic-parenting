@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>Sadaqah & Sadaqah Jariyah | Raising Children of Jannah</title>
+    <meta name="description" content="Track your giving, ongoing-charity (sadaqah jariyah) ideas, and calculate fitra.">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/en/ibadat/sadaqah.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/ibadat/sadaqah.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/ibadat/sadaqah.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/ibadat/sadaqah.html">
+    <meta property="og:title" content="Sadaqah & Sadaqah Jariyah | Raising Children of Jannah">
+    <meta property="og:description" content="Track your giving, ongoing-charity (sadaqah jariyah) ideas, and calculate fitra.">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/en/ibadat/sadaqah.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sadaqah & Sadaqah Jariyah | Raising Children of Jannah">
+    <meta name="twitter:description" content="Track your giving, ongoing-charity (sadaqah jariyah) ideas, and calculate fitra.">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>More Ibadat</h2>
+            <div class="lang-switch"><a href="../../bn/ibadat/sadaqah.html">বাংলা</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../en/index.html">🏠 Back to Main Hub</a></li>
+                    <li><a href="index.html">Ibadat Home</a></li>
+                    <li><a href="nafal.html">Nafal & Tahajjud</a></li>
+                    <li><a href="hajj.html">Hajj Guide</a></li>
+                    <li><a href="zakat.html">Zakat & Fitra</a></li>
+                    <li><a href="sadaqah.html" class="active">Sadaqah & Jariyah</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;">Charity</p>
+                    <h1>Sadaqah &amp; Sadaqah Jariyah</h1>
+                    <p class="subtitle" style="font-size: 1.2rem; margin-top: -1rem; color: var(--text-color); font-style: italic;">Small, regular giving — beloved to Allah</p>
+                </header>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+
+                <section id="log">
+                    <h2>My Giving Log</h2>
+                    <p>Record each act of charity — small or large. The log stays only on this device.</p>
+                    <div class="calc-grid">
+                        <div class="calc-field"><label for="s-amount">Amount (BDT)</label><input id="s-amount" type="number" min="0" placeholder="e.g. 100"></div>
+                        <div class="calc-field"><label for="s-note">For what (optional)</label><input id="s-note" type="text" placeholder="e.g. food for a passer-by"></div>
+                        <div class="calc-field"><label for="s-date">Date</label><input id="s-date" type="date"></div>
+                    </div>
+                    <button class="quran-btn" id="s-add" type="button">Add charity</button>
+                    <p class="quran-status" id="s-status" role="status"></p>
+                    <div id="s-list"></div>
+                    <div class="calc-result" id="s-totals" role="status"></div>
+                </section>
+
+                <section id="jariyah">
+                    <h2>Sadaqah Jariyah — Ongoing Charity Ideas</h2>
+                    <p>When a person dies, their deeds end except for three: ongoing charity (sadaqah jariyah), beneficial knowledge, and a righteous child's dua. (<a href="../hadith/read.html?book=muslim&n=4223">Sahih Muslim 1631</a>)</p>
+                    <p class="quran-status" id="jariyah-status" role="status"></p>
+                    <label class="checklist-item"><input type="checkbox" data-jariyah="0"><span>Plant a fruit tree</span></label><label class="checklist-item"><input type="checkbox" data-jariyah="1"><span>Give water to the thirsty</span></label><label class="checklist-item"><input type="checkbox" data-jariyah="2"><span>Teach a child a surah</span></label><label class="checklist-item"><input type="checkbox" data-jariyah="3"><span>Donate a Qur’an to a mosque</span></label><label class="checklist-item"><input type="checkbox" data-jariyah="4"><span>Fix a leaking tap for neighbours</span></label><label class="checklist-item"><input type="checkbox" data-jariyah="5"><span>Give warm winter clothes</span></label><label class="checklist-item"><input type="checkbox" data-jariyah="6"><span>Keep a street clean</span></label><label class="checklist-item"><input type="checkbox" data-jariyah="7"><span>Gift a book of knowledge</span></label>
+                </section>
+
+                <section id="hadith-charity">
+                    <h2>About Charity</h2>
+                    <p>“Indeed, charity extinguishes the Lord's anger and protects against an evil death.” (<a href="../hadith/read.html?book=tirmidhi&n=664">Jami` at-Tirmidhi 664</a>) For zakat and fitra calculations see the <a href="zakat.html">Zakat &amp; Fitra Calculator</a>.</p>
+                </section>
+
+                                <div class="nav-footer">
+                    <a href="index.html" class="btn">← More Ibadat</a>
+                    <a href="../../en/index.html" class="btn">Main Hub →</a>
+                </div>
+
+
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const BN = lang === 'bn';
+        const fmt = (n) => Math.round(n).toLocaleString(BN ? 'bn-BD' : 'en-US');
+        const LOG_KEY = 'sadaqah_log';
+        const JAR_KEY = 'sadaqah_jariyah';
+        function loadLog() {
+            try { return JSON.parse(localStorage.getItem(LOG_KEY) || '[]'); } catch (e) { return []; }
+        }
+        function saveLog(items) {
+            try { localStorage.setItem(LOG_KEY, JSON.stringify(items)); } catch (e) { /* ignore */ }
+        }
+        function renderLog() {
+            const items = loadLog();
+            const list = document.getElementById('s-list');
+            const now = new Date();
+            const thisMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            let total = 0, monthTotal = 0;
+            const sorted = [...items].sort((a, b) => (a.date < b.date ? 1 : -1));
+            list.innerHTML = sorted.map((it, idx) => {
+                total += Number(it.amount) || 0;
+                if ((it.date || '').startsWith(thisMonth)) monthTotal += Number(it.amount) || 0;
+                return `<div class="log-row"><span>৳${fmt(it.amount)} · ${esc(it.note || '')}<br><small style="color:var(--text-muted);">${esc(it.date)}</small></span><button class="log-del" type="button" data-del="${it.id}" aria-label="${BN ? 'মুছে ফেলুন' : 'Delete'}">✕</button></div>`;
+            }).join('') || `<p class="quran-status">${BN ? 'এখনো কোনো দান লেখা হয়নি।' : 'No charity recorded yet.'}</p>`;
+            list.querySelectorAll('[data-del]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    saveLog(loadLog().filter(x => String(x.id) !== btn.dataset.del));
+                    renderLog();
+                });
+            });
+            document.getElementById('s-totals').innerHTML = BN
+                ? `<strong>এই মাসে:</strong> ৳${fmt(monthTotal)}<br><strong>সর্বমোট:</strong> ৳${fmt(total)}`
+                : `<strong>This month:</strong> ৳${fmt(monthTotal)}<br><strong>All-time:</strong> ৳${fmt(total)}`;
+        }
+        function esc(s) {
+            const d = document.createElement('div');
+            d.textContent = s || '';
+            return d.innerHTML;
+        }
+        const dateInput = document.getElementById('s-date');
+        dateInput.value = new Date().toISOString().slice(0, 10);
+        document.getElementById('s-add').addEventListener('click', () => {
+            const amount = parseFloat(document.getElementById('s-amount').value) || 0;
+            const status = document.getElementById('s-status');
+            if (amount <= 0) {
+                status.textContent = BN ? 'পরিমাণ লিখুন।' : 'Enter an amount.';
+                return;
+            }
+            const items = loadLog();
+            items.push({
+                id: Date.now(),
+                amount,
+                note: document.getElementById('s-note').value.trim(),
+                date: dateInput.value || new Date().toISOString().slice(0, 10)
+            });
+            saveLog(items);
+            document.getElementById('s-amount').value = '';
+            document.getElementById('s-note').value = '';
+            status.textContent = BN ? 'যোগ হয়েছে — জাযাকাল্লাহু খাইরান।' : 'Added — jazakumullah khayran.';
+            renderLog();
+        });
+        renderLog();
+
+        function loadJariyah() {
+            try { return JSON.parse(localStorage.getItem(JAR_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function renderJariyah() {
+            const saved = loadJariyah();
+            const boxes = document.querySelectorAll('[data-jariyah]');
+            let done = 0;
+            boxes.forEach(cb => {
+                cb.checked = !!saved[cb.dataset.jariyah];
+                if (cb.checked) done++;
+            });
+            document.getElementById('jariyah-status').textContent =
+                (BN ? 'সম্পন্ন: ' : 'Done: ') + done + ' / ' + boxes.length;
+        }
+        document.querySelectorAll('[data-jariyah]').forEach(cb => {
+            cb.addEventListener('change', () => {
+                const saved = loadJariyah();
+                saved[cb.dataset.jariyah] = cb.checked;
+                try { localStorage.setItem(JAR_KEY, JSON.stringify(saved)); } catch (e) { /* ignore */ }
+                renderJariyah();
+            });
+        });
+        renderJariyah();
+
+    </script>
+</body>
+</html>
