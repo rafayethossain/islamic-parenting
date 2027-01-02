@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>হাদিস বই | জান্নাতের সন্তান</title>
+    <meta name="description" content="অধ্যায় অনুযায়ী হাদিসের তালিকা।">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/bn/hadith/book.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/hadith/book.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/hadith/book.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/hadith/book.html">
+    <meta property="og:title" content="হাদিস বই | জান্নাতের সন্তান">
+    <meta property="og:description" content="অধ্যায় অনুযায়ী হাদিসের তালিকা।">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/bn/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/bn/hadith/book.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="হাদিস বই | জান্নাতের সন্তান">
+    <meta name="twitter:description" content="অধ্যায় অনুযায়ী হাদিসের তালিকা।">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/bn/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>হাদিস গ্রন্থ</h2>
+            <div class="lang-switch"><a href="../../en/hadith/index.html">English</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../bn/index.html">🏠 মেইন হাবে ফিরুন</a></li>
+                    <li><a href="index.html">হাদিস হোম (বইয়ের তাক)</a></li>
+                    <li><a href="book.html?book=bukhari">সহিহ বুখারী</a></li>
+                    <li><a href="book.html?book=muslim">সহিহ মুসলিম</a></li>
+                    <li><a href="book.html?book=abudawud">সুনান আবু দাউদ</a></li>
+                    <li><a href="book.html?book=tirmidhi">জামে তিরমিজি</a></li>
+                    <li><a href="book.html?book=nasai">সুনান নাসাঈ</a></li>
+                    <li><a href="book.html?book=ibnmajah">সুনান ইবনে মাজাহ</a></li>
+                    <li><a href="book.html?book=malik">মুয়াত্তা মালিক</a></li>
+                    <li><a href="book.html?book=nawawi">রিয়াদুস সালেহীন</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;" id="book-eyebrow">Hadith Book</p>
+                    <h1 id="book-title">Loading…</h1>
+                    <p class="subtitle" id="book-subtitle" style="font-size: 1.15rem; margin-top: -1rem; color: var(--text-color); font-style: italic;"></p>
+                </header>
+
+                <div class="hadith-toolbar">
+                    <div>
+                        <label for="chapter-select" id="chapter-label">Chapter</label>
+                        <select id="chapter-select"><option value="">All chapters</option></select>
+                    </div>
+                    <div>
+                        <label for="goto-input" id="goto-label">Go to hadith no.</label>
+                        <input id="goto-input" type="number" min="1" inputmode="numeric" style="width:9rem;">
+                    </div>
+                    <button class="quran-btn" id="goto-btn" type="button">Go</button>
+                </div>
+                <p class="quran-status" id="book-status" role="status">Loading…</p>
+                <div id="hadith-list"></div>
+                <div class="hadith-pager">
+                    <button class="quran-btn secondary" id="prev-btn" type="button">← Prev</button>
+                    <span class="quran-status" id="page-status"></span>
+                    <button class="quran-btn secondary" id="next-btn" type="button">Next →</button>
+                </div>
+
+                <div class="nav-footer">
+                    <a href="index.html" class="btn">← All Books</a>
+                    <span></span>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="ডার্ক মোড পরিবর্তন করুন">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const BN = lang === 'bn';
+        const params = new URLSearchParams(location.search);
+        const book = (params.get('book') || 'bukhari').toLowerCase();
+        const API = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
+        const PAGE_SIZE = 50;
+        let entries = [];
+        let chapters = [];
+        let filtered = [];
+        let page = 0;
+
+        function esc(s) {
+            const d = document.createElement('div');
+            d.textContent = s || '';
+            return d.innerHTML;
+        }
+        function toast(msg) { document.getElementById('book-status').textContent = msg; }
+
+        async function load() {
+            try {
+                const [bn, ara] = await Promise.all([
+                    fetch(API + 'ben-' + book + '.json').then(r => { if (!r.ok) throw new Error('bn ' + r.status); return r.json(); }),
+                    fetch(API + 'ara-' + book + '.json').then(r => { if (!r.ok) throw new Error('ara ' + r.status); return r.json(); })
+                ]);
+                const araMap = new Map((ara.hadiths || []).map(h => [String(h.hadithnumber), h.text || '']));
+                entries = (bn.hadiths || [])
+                    .filter(h => h.text && h.text.trim().length > 0)
+                    .map(h => ({ n: h.hadithnumber, arabicnumber: h.arabicnumber, text: h.text, arabic: araMap.get(String(h.hadithnumber)) || '', grades: h.grades || [] }));
+                if (!entries.length) throw new Error('empty book');
+
+                document.getElementById('book-title').textContent = bn.metadata?.name || book;
+                document.getElementById('book-subtitle').textContent = BN ? 'অধ্যায় বেছে নিন বা সরাসরি নম্বরে যান' : 'Pick a chapter or jump to a number';
+                document.title = (bn.metadata?.name || book) + ' | ' + (BN ? 'হাদিস | জান্নাতের সন্তান' : 'Hadith | Raising Children of Jannah');
+
+                const sections = bn.metadata?.sections || {};
+                const details = bn.metadata?.section_details || {};
+                chapters = Object.keys(details)
+                    .map(id => ({ id, title: sections[id] || '', first: details[id].hadithnumber_first, last: details[id].hadithnumber_last }))
+                    .filter(c => c.last > 0 && (c.title || c.first))
+                    .sort((a, b) => a.first - b.first);
+                const sel = document.getElementById('chapter-select');
+                sel.innerHTML = `<option value="">${BN ? 'সব অধ্যায় (' + entries.length + ')' : 'All chapters (' + entries.length + ')'}</option>` +
+                    chapters.map(c => `<option value="${c.id}">${c.id}. ${esc(c.title)}</option>`).join('');
+                sel.addEventListener('change', () => { applyFilter(); });
+                document.getElementById('goto-btn').addEventListener('click', () => {
+                    const v = parseInt(document.getElementById('goto-input').value, 10);
+                    if (!v || v < 1) return;
+                    location.href = 'read.html?book=' + book + '&n=' + v;
+                });
+                document.getElementById('prev-btn').addEventListener('click', () => { if (page > 0) { page--; renderPage(); } });
+                document.getElementById('next-btn').addEventListener('click', () => { if ((page + 1) * PAGE_SIZE < filtered.length) { page++; renderPage(); } });
+                applyFilter();
+            } catch (e) {
+                toast(BN ? 'বই লোড হয়নি — সংযোগ দেখে আবার চেষ্টা করুন।' : 'Could not load this book — check your connection and retry.');
+            }
+        }
+        function applyFilter() {
+            const cid = document.getElementById('chapter-select').value;
+            if (!cid) {
+                filtered = entries;
+            } else {
+                const ch = chapters.find(c => String(c.id) === String(cid));
+                filtered = ch ? entries.filter(e => e.n >= ch.first && e.n <= ch.last) : entries;
+            }
+            page = 0;
+            renderPage();
+        }
+        function renderPage() {
+            const slice = filtered.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+            document.getElementById('hadith-list').innerHTML = slice.map(h => `
+                <a class="hadith-item" href="read.html?book=${book}&n=${h.n}">
+                    <span class="hn">${BN ? 'হাদিস' : 'Hadith'} ${h.n}${h.arabicnumber && String(h.arabicnumber) !== String(h.n) ? ' · ' + h.arabicnumber : ''}</span><br>
+                    <span>${esc(h.text.slice(0, 170))}${h.text.length > 170 ? '…' : ''}</span>
+                </a>`).join('');
+            const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+            document.getElementById('page-status').textContent = (BN ? 'পেজ ' : 'Page ') + (page + 1) + ' / ' + totalPages + ' · ' + filtered.length;
+            document.getElementById('prev-btn').disabled = page === 0;
+            document.getElementById('next-btn').disabled = (page + 1) * PAGE_SIZE >= filtered.length;
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        }
+        load();
+
+    </script>
+</body>
+</html>

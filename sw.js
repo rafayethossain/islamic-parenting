@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jannah-toolkit-v64';
+const CACHE_NAME = 'jannah-toolkit-v65';
 
 const ASSETS = [
     './',
@@ -26,6 +26,12 @@ const ASSETS = [
     './bn/quran/surah.html',
     './en/prayer-times/index.html',
     './bn/prayer-times/index.html',
+    './en/hadith/index.html',
+    './bn/hadith/index.html',
+    './en/hadith/book.html',
+    './bn/hadith/book.html',
+    './en/hadith/read.html',
+    './bn/hadith/read.html',
     './en/duas/quranic-duas.html',
     './bn/duas/quranic-duas.html',
     './en/parenting/index.html',
@@ -162,7 +168,7 @@ self.addEventListener('fetch', event => {
     const url = new URL(event.request.url);
     const isSameOrigin = url.origin === self.location.origin;
     const isFont = url.origin === 'https://fonts.googleapis.com' || url.origin === 'https://fonts.gstatic.com';
-    const isQuranData = url.origin === 'https://api.quran.com' || url.origin === 'https://api.alquran.cloud' || url.origin === 'https://cdn.islamic.network' || url.origin === 'https://api.aladhan.com';
+    const isQuranData = url.origin === 'https://api.quran.com' || url.origin === 'https://api.alquran.cloud' || url.origin === 'https://cdn.islamic.network' || url.origin === 'https://api.aladhan.com' || url.origin === 'https://cdn.jsdelivr.net';
     // Skip unrelated cross-origin requests
     if (!isSameOrigin && !isFont && !isQuranData) return;
 

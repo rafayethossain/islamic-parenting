@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>Hadith | Raising Children of Jannah</title>
+    <meta name="description" content="A hadith with Arabic, Bengali and English translation and source.">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/en/hadith/read.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/hadith/read.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/hadith/read.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/hadith/read.html">
+    <meta property="og:title" content="Hadith | Raising Children of Jannah">
+    <meta property="og:description" content="A hadith with Arabic, Bengali and English translation and source.">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/en/hadith/read.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hadith | Raising Children of Jannah">
+    <meta name="twitter:description" content="A hadith with Arabic, Bengali and English translation and source.">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Hadith Books</h2>
+            <div class="lang-switch"><a href="../../bn/hadith/index.html">বাংলা</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../en/index.html">🏠 Back to Main Hub</a></li>
+                    <li><a href="index.html">Hadith Home (Bookshelf)</a></li>
+                    <li><a href="book.html?book=bukhari">Sahih al-Bukhari</a></li>
+                    <li><a href="book.html?book=muslim">Sahih Muslim</a></li>
+                    <li><a href="book.html?book=abudawud">Sunan Abi Dawud</a></li>
+                    <li><a href="book.html?book=tirmidhi">Jami` at-Tirmidhi</a></li>
+                    <li><a href="book.html?book=nasai">Sunan an-Nasa'i</a></li>
+                    <li><a href="book.html?book=ibnmajah">Sunan Ibn Majah</a></li>
+                    <li><a href="book.html?book=malik">Muwatta Malik</a></li>
+                    <li><a href="book.html?book=nawawi">Riyad as-Salihin</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;" id="read-eyebrow">Hadith</p>
+                    <h1 id="read-title">Loading…</h1>
+                    <p class="subtitle" id="read-subtitle" style="font-size: 1.15rem; margin-top: -1rem; color: var(--text-color); font-style: italic;"></p>
+                </header>
+
+                <p class="quran-status" id="read-status" role="status">Loading…</p>
+                <div id="read-body"></div>
+
+                <div class="hadith-pager">
+                    <a class="quran-btn secondary" id="prev-link" href="#" style="text-decoration:none;">← Prev</a>
+                    <button class="quran-btn fav-btn" id="fav-btn" type="button">☆ Bookmark</button>
+                    <a class="quran-btn secondary" id="next-link" href="#" style="text-decoration:none;">Next →</a>
+                </div>
+
+                <div class="nav-footer">
+                    <a class="btn" id="back-book" href="index.html">← All Books</a>
+                    <span></span>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const BN = lang === 'bn';
+        const params = new URLSearchParams(location.search);
+        const book = (params.get('book') || 'bukhari').toLowerCase();
+        const targetN = parseInt(params.get('n') || '1', 10) || 1;
+        const API = 'https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';
+
+        function esc(s) {
+            const d = document.createElement('div');
+            d.textContent = s || '';
+            return d.innerHTML;
+        }
+        function gradeText(grades) {
+            if (!grades || !grades.length) return '';
+            return grades.map(g => {
+                const name = g.name || g.grade || '';
+                const by = g.graded_by || '';
+                return name + (by ? ' — ' + by : '');
+            }).filter(Boolean).join('; ');
+        }
+        function getFavs() {
+            try { return JSON.parse(localStorage.getItem('hadith_favs') || '[]'); } catch (e) { return []; }
+        }
+        function isFav() {
+            return getFavs().some(f => f.book === book && f.n === targetN);
+        }
+        function refreshFavBtn() {
+            const btn = document.getElementById('fav-btn');
+            const fav = isFav();
+            btn.classList.toggle('active', fav);
+            btn.textContent = fav ? (BN ? '★ বুকমার্ক করা' : '★ Bookmarked') : (BN ? '☆ Bookmark' : '☆ Bookmark');
+        }
+
+        async function load() {
+            const status = document.getElementById('read-status');
+            try {
+                const fetchEd = (prefix) => fetch(API + prefix + book + '.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+                const [bn, ara, eng] = await Promise.all([fetchEd('ben-'), fetchEd('ara-'), fetchEd('eng-').catch(() => null)]);
+                const find = (data, n) => (data.hadiths || []).find(h => h.hadithnumber === n);
+                const bnH = find(bn, targetN);
+                if (!bnH || !bnH.text) throw new Error('not found');
+                const araH = find(ara, targetN);
+                const engH = eng ? find(eng, targetN) : null;
+                const bookName = bn.metadata?.name || book;
+                document.getElementById('read-title').textContent = bookName + ' — ' + (BN ? 'হাদিস ' : 'Hadith ') + targetN;
+                document.getElementById('read-subtitle').textContent = bnH.arabicnumber && String(bnH.arabicnumber) !== String(targetN)
+                    ? (BN ? 'আরবি নম্বর: ' : 'Arabic number: ') + bnH.arabicnumber : '';
+                document.title = bookName + ' — ' + (BN ? 'হাদিস ' : 'Hadith ') + targetN + ' | ' + (BN ? 'জান্নাতের সন্তান' : 'Raising Children of Jannah');
+
+                const order = BN ? ['bn', 'en'] : ['en', 'bn'];
+                const transBlocks = order.map(k => {
+                    const h = k === 'bn' ? bnH : engH;
+                    if (!h || !h.text) return '';
+                    const label = k === 'bn' ? (BN ? 'বাংলা অনুবাদ' : 'Bengali translation') : (BN ? 'English translation' : 'English translation');
+                    return `<h3>${label}</h3><p class="hadith-translation">${esc(h.text)}</p>`;
+                }).join('');
+                const grade = gradeText(bnH.grades) || gradeText(araH && araH.grades);
+                document.getElementById('read-body').innerHTML = `
+                    <article class="ayah-card">
+                        <p class="hadith-arabic" lang="ar" dir="rtl">${esc(araH ? araH.text : '')}</p>
+                    </article>
+                    ${transBlocks}
+                    ${grade ? `<p><strong>${BN ? 'মর্যাদা (সূত্রের ডেটা অনুযায়ী):' : 'Grade (per source data):'}</strong> ${esc(grade)}</p>` : ''}
+                    <p style="font-size:0.85rem;color:var(--text-muted);">${BN ? 'সূত্র: ' : 'Source: '}${esc(bookName)} — ${BN ? 'হাদিস' : 'Hadith'} ${targetN}${bnH.arabicnumber && String(bnH.arabicnumber) !== String(targetN) ? ' / ' + esc(String(bnH.arabicnumber)) : ''}</p>`;
+
+                const numbers = (bn.hadiths || []).filter(h => h.text && h.text.trim()).map(h => h.hadithnumber).sort((x, y) => x - y);
+                const idx = numbers.indexOf(targetN);
+                const prevLink = document.getElementById('prev-link');
+                const nextLink = document.getElementById('next-link');
+                if (idx > 0) prevLink.href = 'read.html?book=' + book + '&n=' + numbers[idx - 1];
+                else prevLink.style.display = 'none';
+                if (idx >= 0 && idx < numbers.length - 1) nextLink.href = 'read.html?book=' + book + '&n=' + numbers[idx + 1];
+                else nextLink.style.display = 'none';
+                document.getElementById('back-book').href = 'book.html?book=' + book;
+                document.getElementById('back-book').textContent = BN ? '← বইয়ের পেজে ফিরুন' : '← Back to book';
+                status.textContent = '';
+                refreshFavBtn();
+            } catch (e) {
+                status.textContent = BN ? 'হাদিসটি লোড হয়নি — সংযোগ দেখে আবার চেষ্টা করুন।' : 'Could not load this hadith — check your connection and retry.';
+            }
+        }
+        document.getElementById('fav-btn').addEventListener('click', () => {
+            let favs = getFavs();
+            const i = favs.findIndex(f => f.book === book && f.n === targetN);
+            if (i >= 0) favs.splice(i, 1);
+            else favs.push({ book, n: targetN });
+            try { localStorage.setItem('hadith_favs', JSON.stringify(favs)); } catch (e) { /* ignore */ }
+            refreshFavBtn();
+        });
+        load();
+
+    </script>
+</body>
+</html>
