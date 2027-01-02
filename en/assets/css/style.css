@@ -1787,3 +1787,22 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
 .journey-num { font-family: var(--font-heading); font-size: 1.9rem; font-weight: 700; color: var(--accent-green); line-height: 1.2; }
 .journey-label { font-family: var(--font-ui); font-weight: 700; }
 .journey-sub { font-size: 0.9rem; color: var(--text-muted); }
+
+/* Hub guided landing */
+.hub-guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 1rem; margin: 1.4rem 0; text-align: left; }
+.guide-card { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.2rem; border: 1px solid var(--border-color); border-top: 4px solid var(--accent-gold); border-radius: 16px; background: var(--surface); color: var(--text-color); text-decoration: none; box-shadow: var(--shadow-sm); min-height: 44px; }
+.guide-card:active { transform: scale(0.98); }
+.guide-card .g-step { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-gold); }
+.guide-card .g-title { font-family: var(--font-heading); font-size: 1.15rem; font-weight: 700; color: var(--accent-green); }
+.guide-card .g-text { font-size: 0.92rem; color: var(--text-muted); line-height: 1.55; }
+.hub-prayer { background: #412F6B; border-radius: 18px; padding: 1.2rem 1.3rem; margin: 1.2rem 0; color: #FFFFFF; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+.hub-prayer .hp-label { font-family: var(--font-ui); font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase; color: #E8C87A; font-weight: 700; }
+.hub-prayer .hp-next { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: #FFFFFF; line-height: 1.25; }
+.hub-prayer .hp-count { font-family: var(--font-heading); font-size: 1.9rem; font-weight: 700; color: #E8C87A; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.hub-times { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.hub-time-chip { border: 1px solid rgba(255,255,255,0.35); border-radius: 999px; padding: 0.35rem 0.7rem; font-family: var(--font-ui); font-size: 0.85rem; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.hub-time-chip.current { background: #E8C87A; color: #221B36; border-color: #E8C87A; font-weight: 700; }
+.hub-prayer .start-btn { color: #E8C87A; }
+.hub-progress { border: 1px solid var(--border-color); border-left: 4px solid var(--accent-green); border-radius: 12px; background: var(--surface); padding: 0.9rem 1.1rem; margin: 1rem 0; font-family: var(--font-ui); }
+.hub-progress .hp-bar { height: 8px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border-color); overflow: hidden; margin-top: 0.5rem; }
+.hub-progress .hp-fill { height: 100%; background: var(--accent-gold); }

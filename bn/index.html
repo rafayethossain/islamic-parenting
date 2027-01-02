@@ -52,6 +52,42 @@
         </header>
 
         <h2 class="sr-only">শিক্ষামূলক মডিউলসমূহ</h2>
+        <section aria-labelledby="start-here-title">
+            <h2 id="start-here-title" style="text-align:left;">এখান থেকে শুরু করুন — পথ বেছে নিন</h2>
+            <div class="hub-guide-grid">
+                <a class="guide-card" href="parenting/little-steps.html">
+                    <span class="g-step">ধাপ ১ · বয়স ৩–৬</span>
+                    <span class="g-title">ছোট বাচ্চাদের জন্য</span>
+                    <span class="g-text">একসাথে করা দুই মিনিটের দৈনিক রুটিন: সালাম, খাবারের আদব, সালাতের খেলা আর দয়া।</span>
+                </a>
+                <a class="guide-card" href="salat/index.html">
+                    <span class="g-step">ধাপ ২ · বয়স ৭+</span>
+                    <span class="g-title">সালাত ও রোজা শেখা</span>
+                    <span class="g-text">সালাত ও রমজানের ধাপে ধাপে মডিউল, আর কুরআন মডিউলে তিলাওয়াতের অডিও।</span>
+                </a>
+                <a class="guide-card" href="prayer-times/index.html">
+                    <span class="g-step">প্রতিদিন</span>
+                    <span class="g-title">নামাজের সময় ও আযকার</span>
+                    <span class="g-text">আজকের ওয়াক্ত কাউন্টডাউনসহ, মাসের ক্যালেন্ডার, সতর্কতা আর তাসবিহ কাউন্টার।</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="hub-prayer" aria-labelledby="hub-prayer-title">
+            <div>
+                <div class="hp-label" id="hub-prayer-title">পরবর্তী নামাজ</div>
+                <div class="hp-next" id="hub-next-name">লোড হচ্ছে…</div>
+                <div class="hp-count" id="hub-countdown">--:--:--</div>
+            </div>
+            <div class="hub-times" id="hub-times"></div>
+            <a class="start-btn" href="prayer-times/index.html">পুরো সময়সূচী <span>→</span></a>
+        </section>
+
+        <div class="hub-progress" id="hub-progress" hidden>
+            <span id="hub-progress-text"></span>
+            <div class="hp-bar"><div class="hp-fill" id="hub-progress-fill"></div></div>
+        </div>
+
         <div class="module-grid">
             <!-- Parenting Module -->
             <a href="parenting/index.html" class="module-card parenting">
@@ -183,6 +219,98 @@
     <script>
         // Save preference when user visits Bengali hub
         localStorage.setItem('preferredLanguage', 'bn');
+    </script>
+
+    <script>
+        // Hub live prayer widget + continue-progress strip (progressive enhancement)
+        (function () {
+            const BN = document.documentElement.lang === 'bn';
+            const nextNameEl = document.getElementById('hub-next-name');
+            const countdownEl = document.getElementById('hub-countdown');
+            const timesEl = document.getElementById('hub-times');
+            const WAQTS = [['Fajr', 'Fajr', 'ফজর'], ['Sunrise', 'Sunrise', 'সূর্যোদয়'], ['Dhuhr', 'Dhuhr', 'যোহর'], ['Asr', 'Asr', 'আসর'], ['Maghrib', 'Maghrib', 'মাগরিব'], ['Isha', 'Isha', 'ইশা']];
+            let timings = null;
+            let tomorrowFajr = null;
+            function atTime(base, hhmm) {
+                const [h, m] = String(hhmm).split(':').map(Number);
+                const d = new Date(base);
+                d.setHours(h, m, 0, 0);
+                return d;
+            }
+            function nextInfo(now) {
+                if (!timings) return null;
+                let current = null;
+                for (const [key] of WAQTS) {
+                    const t = atTime(now, timings[key]);
+                    if (t > now) return { nextKey: key, nextAt: t, currentKey: current };
+                    current = key;
+                }
+                return { nextKey: 'Fajr', nextAt: tomorrowFajr, currentKey: 'Isha' };
+            }
+            function waqtName(key) {
+                const w = WAQTS.find(x => x[0] === key);
+                return BN ? w[2] : w[1];
+            }
+            function renderChips(currentKey) {
+                timesEl.innerHTML = WAQTS.map(([key]) =>
+                    `<span class="hub-time-chip${currentKey === key ? ' current' : ''}">${waqtName(key)} ${timings[key]}</span>`).join('');
+            }
+            function tick() {
+                const nc = nextInfo(new Date());
+                if (!nc || !nc.nextAt) return;
+                const diff = Math.max(0, Math.floor((nc.nextAt - new Date()) / 1000));
+                const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+                const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+                const s = String(diff % 60).padStart(2, '0');
+                countdownEl.textContent = `${h}:${m}:${s}`;
+                nextNameEl.textContent = waqtName(nc.nextKey) + ' · ' + (timings[nc.nextKey] || '');
+                renderChips(nc.currentKey);
+            }
+            async function loadTomorrowFajr() {
+                try {
+                    const city = localStorage.getItem('prayer_city') || 'Dhaka';
+                    const t = new Date();
+                    t.setDate(t.getDate() + 1);
+                    const ds = `${String(t.getDate()).padStart(2, '0')}-${String(t.getMonth() + 1).padStart(2, '0')}-${t.getFullYear()}`;
+                    const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${ds}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`);
+                    if (!res.ok) return;
+                    const j = await res.json();
+                    tomorrowFajr = atTime(t, j.data.timings.Fajr);
+                } catch (e) { /* countdown after Isha needs this; retry on next tick cycle */ }
+            }
+            async function loadWidget() {
+                try {
+                    const city = localStorage.getItem('prayer_city') || 'Dhaka';
+                    const now = new Date();
+                    const ds = `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`;
+                    const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${ds}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`);
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const j = await res.json();
+                    timings = j.data.timings;
+                    await loadTomorrowFajr();
+                    tick();
+                    setInterval(tick, 1000);
+                } catch (e) {
+                    nextNameEl.textContent = BN ? 'সময় লোড হয়নি' : 'Times unavailable';
+                    countdownEl.textContent = '--:--:--';
+                }
+            }
+            loadWidget();
+
+            try {
+                const progress = JSON.parse(localStorage.getItem('user_progress') || 'null');
+                const done = progress && Array.isArray(progress.completed) ? progress.completed.length : 0;
+                if (done > 0) {
+                    const box = document.getElementById('hub-progress');
+                    const pct = Math.min(100, Math.round((done / 28) * 100));
+                    document.getElementById('hub-progress-text').innerHTML = (BN
+                        ? `আপনি ${done}টি ধাপ শেষ করেছেন — চালিয়ে যান <a href="parenting/index.html">Parenting Blueprint</a>-এ।`
+                        : `You have finished ${done} of 28 steps — continue in the <a href="parenting/index.html">Parenting Blueprint</a>.`);
+                    document.getElementById('hub-progress-fill').style.width = pct + '%';
+                    box.hidden = false;
+                }
+            } catch (e) { /* progress strip is progressive enhancement */ }
+        })();
     </script>
 </body>
 </html>
