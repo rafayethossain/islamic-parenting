@@ -189,6 +189,16 @@
                     <span class="start-btn">See my progress <span>→</span></span>
                 </div>
             </a>
+            <!-- Hijri Calendar Module -->
+            <a href="hijri-calendar/index.html" class="module-card parenting">
+                <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+                <h3>Hijri Calendar</h3>
+                <p>English, Bengali and Hijri dates together, with Islamic events, countdowns and the white days.</p>
+                <div class="card-footer">
+                    <span class="card-meta">3 Calendars • Events</span>
+                    <span class="start-btn">Open calendar <span>→</span></span>
+                </div>
+            </a>
         </div>
 
         <div class="lang-toggle">
@@ -246,6 +256,25 @@
                 const w = WAQTS.find(x => x[0] === key);
                 return BN ? w[2] : w[1];
             }
+            async function fetchDayTimings(dateObj) {
+                const ds = `${String(dateObj.getDate()).padStart(2, '0')}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${dateObj.getFullYear()}`;
+                const saved = localStorage.getItem('prayer_city');
+                if (saved === '__geo__') {
+                    let geo = null;
+                    try { geo = JSON.parse(localStorage.getItem('prayer_geo') || 'null'); } catch (e) { geo = null; }
+                    if (geo && geo.lat) {
+                        const d0 = new Date(dateObj);
+                        d0.setHours(0, 0, 0, 0);
+                        const ts = Math.floor(d0.getTime() / 1000);
+                        const res = await fetch(`https://api.aladhan.com/v1/timings/${ts}?latitude=${geo.lat}&longitude=${geo.lng}&method=1&school=1`);
+                        if (res.ok) return (await res.json()).data.timings;
+                    }
+                }
+                const city = (!saved || saved === '__geo__') ? 'Dhaka' : saved;
+                const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${ds}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return (await res.json()).data.timings;
+            }
             function renderChips(currentKey) {
                 timesEl.innerHTML = WAQTS.map(([key]) =>
                     `<span class="hub-time-chip${currentKey === key ? ' current' : ''}">${waqtName(key)} ${timings[key]}</span>`).join('');
@@ -263,25 +292,15 @@
             }
             async function loadTomorrowFajr() {
                 try {
-                    const city = localStorage.getItem('prayer_city') || 'Dhaka';
                     const t = new Date();
                     t.setDate(t.getDate() + 1);
-                    const ds = `${String(t.getDate()).padStart(2, '0')}-${String(t.getMonth() + 1).padStart(2, '0')}-${t.getFullYear()}`;
-                    const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${ds}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`);
-                    if (!res.ok) return;
-                    const j = await res.json();
-                    tomorrowFajr = atTime(t, j.data.timings.Fajr);
-                } catch (e) { /* countdown after Isha needs this; retry on next tick cycle */ }
+                    const timingsTomorrow = await fetchDayTimings(t);
+                    tomorrowFajr = atTime(t, timingsTomorrow.Fajr);
+                } catch (e) { /* retry next cycle */ }
             }
             async function loadWidget() {
                 try {
-                    const city = localStorage.getItem('prayer_city') || 'Dhaka';
-                    const now = new Date();
-                    const ds = `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`;
-                    const res = await fetch(`https://api.aladhan.com/v1/timingsByCity/${ds}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`);
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const j = await res.json();
-                    timings = j.data.timings;
+                    timings = await fetchDayTimings(new Date());
                     await loadTomorrowFajr();
                     tick();
                     setInterval(tick, 1000);

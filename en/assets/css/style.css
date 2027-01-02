@@ -1806,3 +1806,20 @@ body.dark-mode #save-tracker-btn { color: #221B36; }
 .hub-progress { border: 1px solid var(--border-color); border-left: 4px solid var(--accent-green); border-radius: 12px; background: var(--surface); padding: 0.9rem 1.1rem; margin: 1rem 0; font-family: var(--font-ui); }
 .hub-progress .hp-bar { height: 8px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border-color); overflow: hidden; margin-top: 0.5rem; }
 .hub-progress .hp-fill { height: 100%; background: var(--accent-gold); }
+
+/* Hijri calendar module */
+.date-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 0.9rem; margin: 1.1rem 0; }
+.date-card { border: 1px solid var(--border-color); border-top: 4px solid var(--accent-gold); border-radius: 14px; background: var(--surface); padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); text-align: center; }
+.date-card .dc-label { font-family: var(--font-ui); font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent-gold); }
+.date-card .dc-value { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 700; color: var(--accent-green); line-height: 1.35; margin-top: 0.3rem; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; margin: 1rem 0; }
+.cal-head { text-align: center; font-family: var(--font-ui); font-size: 0.78rem; font-weight: 700; color: var(--text-muted); padding: 0.3rem 0; }
+.cal-cell { min-height: 56px; border: 1px solid var(--border-color); border-radius: 10px; background: var(--surface); color: var(--text-color); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer; font-family: var(--font-ui); padding: 0.25rem; }
+.cal-cell .cal-g { font-weight: 700; font-size: 1rem; }
+.cal-cell .cal-h { font-size: 0.72rem; color: var(--accent-gold); font-weight: 600; }
+.cal-cell.today { border-color: var(--accent-gold); background: var(--surface-alt); }
+.cal-cell.selected { border-color: var(--accent-green); background: var(--surface-alt); box-shadow: var(--shadow-sm); }
+.cal-cell.eventday .cal-h { color: var(--accent-green); }
+.cal-empty { min-height: 56px; }
+.event-row { display: flex; justify-content: space-between; align-items: center; gap: 0.8rem; min-height: 52px; padding: 0.6rem 1rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--surface); margin: 0.55rem 0; font-family: var(--font-ui); }
+.event-row .ev-when { color: var(--accent-gold); font-weight: 700; white-space: nowrap; }

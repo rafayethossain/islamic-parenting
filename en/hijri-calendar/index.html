@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>Hijri Calendar | Raising Children of Jannah</title>
+    <meta name="description" content="Gregorian, Bengali and Hijri dates together, with countdowns to Islamic events and the white days.">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/en/hijri-calendar/index.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/hijri-calendar/index.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/hijri-calendar/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/hijri-calendar/index.html">
+    <meta property="og:title" content="Hijri Calendar | Raising Children of Jannah">
+    <meta property="og:description" content="Gregorian, Bengali and Hijri dates together, with countdowns to Islamic events and the white days.">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/en/hijri-calendar/index.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Hijri Calendar | Raising Children of Jannah">
+    <meta name="twitter:description" content="Gregorian, Bengali and Hijri dates together, with countdowns to Islamic events and the white days.">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Hijri Calendar</h2>
+            <div class="lang-switch"><a href="../../bn/hijri-calendar/index.html">বাংলা</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../en/index.html">🏠 Back to Main Hub</a></li>
+                    <li><a href="index.html" class="active">Calendar Home</a></li>
+                    <li><a href="../prayer-times/index.html">Prayer Times</a></li>
+                    <li><a href="../quran/index.html">Qur’an module</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;">Arabic Calendar</p>
+                    <h1>Hijri Calendar</h1>
+                    <p class="subtitle" style="font-size: 1.4rem; margin-top: -1rem; color: var(--text-color); font-style: italic;">English, Bengali and Hijri dates — together</p>
+                </header>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <div class="date-cards">
+                    <div class="date-card"><div class="dc-label">Gregorian</div><div class="dc-value" id="date-gregorian">—</div></div>
+                    <div class="date-card"><div class="dc-label">Bengali</div><div class="dc-value" id="date-bengali">—</div></div>
+                    <div class="date-card"><div class="dc-label">Hijri</div><div class="dc-value" id="date-hijri">—</div></div>
+                </div>
+
+                <div class="prayer-hero" style="text-align:center;">
+                    <div class="prayer-next-label" id="next-event-label">Next Islamic event</div>
+                    <div class="prayer-countdown" id="next-event-count" style="font-size:clamp(1.6rem,6vw,2.2rem);">—</div>
+                    <div class="quran-status" id="next-event-date" style="color:#D9D2F2;"></div>
+                </div>
+
+                <section id="month">
+                    <h2>Month View</h2>
+                    <p>Numbers in gold are the Hijri day. Tap any day to see all three dates.</p>
+                    <div class="prayer-controls">
+                        <div>
+                            <label for="month-select">Month</label>
+                            <select id="month-select"></select>
+                        </div>
+                        <div>
+                            <label for="year-select">Year</label>
+                            <select id="year-select"></select>
+                        </div>
+                        <button class="quran-btn" id="today-btn" type="button">Today</button>
+                    </div>
+                    <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendar"></div>
+                    <div class="wisdom-box" id="day-detail" role="status">
+                        <strong>Pick a day</strong><br>Tap any date above to see its Gregorian, Bengali and Hijri dates.
+                    </div>
+                </section>
+
+                <section id="events">
+                    <h2>Upcoming Islamic Events</h2>
+                    <div id="event-list"></div>
+                </section>
+
+                <section id="white-days">
+                    <h2>Ayyam al-Bid — The White Days</h2>
+                    <p>The 13th, 14th and 15th of every Hijri month are the recommended days for fasting. Your next white days:</p>
+                    <div id="white-list"></div>
+                </section>
+
+                <section id="months">
+                    <h2>The Twelve Hijri Months</h2>
+                    <div id="months-list"></div>
+                </section>
+
+                <p style="font-size:0.85rem;color:var(--text-muted);">Hijri dates use the Umm al-Qura calculation in your browser (no internet needed). Actual moon-sighting dates in Bangladesh may differ by a day — follow the local announcement for Ramadan and Eid.</p>
+
+                <div class="nav-footer">
+                    <span></span>
+                    <a href="../../en/index.html" class="btn">Main Hub →</a>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const BN = lang === 'bn';
+        const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
+        const bnNum = (n) => BN ? String(n).replace(/\d/g, d => BN_DIGITS[Number(d)]) : String(n);
+        const HIJRI_MONTHS_EN = ['Muharram', 'Safar', 'Rabiʿ al-Awwal', 'Rabiʿ al-Thani', 'Jumada al-Ula', 'Jumada al-Akhirah', 'Rajab', 'Shaʿban', 'Ramadan', 'Shawwal', 'Dhul-Qa‘dah', 'Dhul-Hijjah'];
+        const HIJRI_MONTHS_BN = ['মুহররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ্জ'];
+        const BN_MONTHS_EN = ['Boishakh', 'Joishtho', 'Asharh', 'Srabon', 'Bhadro', 'Ashwin', 'Kartik', 'Ogrohayon', 'Poush', 'Magh', 'Falgun', 'Choitro'];
+        const BN_MONTHS_BN = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
+        const EVENTS = [
+            { m: 1, d: 1, en: 'Islamic New Year', bn: 'ইসলামি নববর্ষ' },
+            { m: 1, d: 10, en: 'Ashura', bn: 'আশুরা' },
+            { m: 3, d: 12, en: 'Milad-un-Nabi', bn: 'মিলাদুন্নবী' },
+            { m: 9, d: 1, en: 'Ramadan begins', bn: 'রমজান শুরু' },
+            { m: 9, d: 21, en: 'Laylatul Qadr window (last 10 nights begin)', bn: 'লাইলাতুল কদরের দশরাত্রি শুরু' },
+            { m: 10, d: 1, en: 'Eid al-Fitr', bn: 'ঈদুল ফিতর' },
+            { m: 12, d: 9, en: 'Day of Arafah', bn: 'আরাফার দিন' },
+            { m: 12, d: 10, en: 'Eid al-Adha', bn: 'ঈদুল আযহা' }
+        ];
+        const hijriFmt = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', { day: 'numeric', month: 'numeric', year: 'numeric' });
+        function hijriParts(date) {
+            const parts = {};
+            hijriFmt.formatToParts(date).forEach(p => { parts[p.type] = p.value; });
+            return { day: parseInt(parts.day, 10), month: parseInt(parts.month, 10), year: parseInt(parts.year, 10) };
+        }
+        function isLeap(gregYear) {
+            return (gregYear % 4 === 0 && gregYear % 100 !== 0) || gregYear % 400 === 0;
+        }
+        function toBangla(date) {
+            let startGregYear = date.getFullYear();
+            if (date < new Date(startGregYear, 3, 14)) startGregYear -= 1;
+            const bnYear = startGregYear - 593;
+            let remain = Math.round((date - new Date(startGregYear, 3, 14)) / 86400000);
+            const lengths = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, isLeap(startGregYear + 1) ? 30 : 29, 30];
+            for (let i = 0; i < 12; i++) {
+                if (remain < lengths[i]) return { day: remain + 1, monthIdx: i, year: bnYear };
+                remain -= lengths[i];
+            }
+            return { day: 1, monthIdx: 0, year: bnYear + 1 };
+        }
+        function fmtGreg(date) {
+            return date.toLocaleDateString(BN ? 'bn-BD' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        function fmtHijri(date) {
+            const h = hijriParts(date);
+            return BN
+                ? `${bnNum(h.day)} ${HIJRI_MONTHS_BN[h.month - 1]} ${bnNum(h.year)} হিজরি`
+                : `${h.day} ${HIJRI_MONTHS_EN[h.month - 1]} ${h.year} AH`;
+        }
+        function fmtBangla(date) {
+            const b = toBangla(date);
+            return BN
+                ? `${bnNum(b.day)} ${BN_MONTHS_BN[b.monthIdx]} ${bnNum(b.year)}`
+                : `${b.day} ${BN_MONTHS_EN[b.monthIdx]} ${b.year}`;
+        }
+        function eventOn(date) {
+            const h = hijriParts(date);
+            return EVENTS.find(e => e.m === h.month && e.d === h.day) || null;
+        }
+        function isWhiteDay(date) {
+            const h = hijriParts(date);
+            return h.day === 13 || h.day === 14 || h.day === 15;
+        }
+        function daysUntil(from, to) {
+            return Math.round((new Date(to.getFullYear(), to.getMonth(), to.getDate()) - new Date(from.getFullYear(), from.getMonth(), from.getDate())) / 86400000);
+        }
+
+        const today = new Date();
+        document.getElementById('date-gregorian').textContent = fmtGreg(today);
+        document.getElementById('date-bengali').textContent = fmtBangla(today);
+        document.getElementById('date-hijri').textContent = fmtHijri(today);
+
+        // Next event countdown (scan forward up to 400 days)
+        let nextEvent = null;
+        const upcoming = [];
+        const seenEvents = new Set();
+        for (let off = 0; off < 400 && (upcoming.length < 6 || !nextEvent); off++) {
+            const d = new Date(today);
+            d.setDate(d.getDate() + off);
+            const ev = eventOn(d);
+            if (ev && !seenEvents.has(ev.en)) {
+                seenEvents.add(ev.en);
+                const item = { ev, date: d, inDays: off };
+                upcoming.push(item);
+                if (!nextEvent) nextEvent = item;
+            }
+            if (off > 370 && upcoming.length >= 5) break;
+        }
+        if (nextEvent) {
+            document.getElementById('next-event-label').textContent = BN ? 'পরবর্তী ইসলামি দিন' : 'Next Islamic event';
+            document.getElementById('next-event-count').textContent =
+                (BN ? nextEvent.ev.bn : nextEvent.ev.en) + (nextEvent.inDays === 0 ? (BN ? ' — আজ!' : ' — today!') : '');
+            document.getElementById('next-event-date').textContent =
+                fmtGreg(nextEvent.date) + ' · ' + fmtHijri(nextEvent.date) +
+                ' · ' + (BN ? `${bnNum(nextEvent.inDays)} দিন বাকি` : `${nextEvent.inDays} day(s) left`);
+        }
+        document.getElementById('event-list').innerHTML = upcoming.slice(0, 5).map(u => `
+            <div class="event-row"><span>${BN ? u.ev.bn : u.ev.en}<br><small style="color:var(--text-muted);">${fmtHijri(u.date)}</small></span><span class="ev-when">${BN ? bnNum(u.inDays) + ' দিন' : u.inDays + 'd'}</span></div>`).join('');
+
+        // White days (next 3 groups)
+        const whites = [];
+        for (let off = 0; off < 120 && whites.length < 9; off++) {
+            const d = new Date(today);
+            d.setDate(d.getDate() + off);
+            if (isWhiteDay(d)) whites.push(d);
+        }
+        document.getElementById('white-list').innerHTML = whites.length ? whites.map(d => `
+            <div class="event-row"><span>${fmtHijri(d)}</span><span class="ev-when">${fmtGreg(d).split(',')[0] || ''} · ${BN ? bnNum(daysUntil(today, d)) + ' দিন' : daysUntil(today, d) + 'd'}</span></div>`).join('')
+            : `<p>${BN ? 'সামনের দিনগুলোতে কোনো সাদা দিন নেই।' : 'No white days coming up.'}</p>`;
+
+        // Hijri months list (current marked)
+        const curH = hijriParts(today);
+        document.getElementById('months-list').innerHTML = HIJRI_MONTHS_EN.map((en, i) =>
+            `<div class="event-row"${i + 1 === curH.month ? ' style="border-color:var(--accent-gold);"' : ''}><span>${i + 1}. ${BN ? HIJRI_MONTHS_BN[i] : en}</span>${i + 1 === curH.month ? `<span class="ev-when">${BN ? 'চলছে' : 'Current'}</span>` : ''}</div>`).join('');
+
+        // Month grid
+        const monthSel = document.getElementById('month-select');
+        const yearSel = document.getElementById('year-select');
+        const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const MONTHS_BN = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+        for (let m = 1; m <= 12; m++) {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = BN ? MONTHS_BN[m - 1] : MONTHS_EN[m - 1];
+            if (m === today.getMonth() + 1) opt.selected = true;
+            monthSel.appendChild(opt);
+        }
+        for (let y = today.getFullYear() - 2; y <= today.getFullYear() + 15; y++) {
+            const opt = document.createElement('option');
+            opt.value = y;
+            opt.textContent = BN ? bnNum(y) : y;
+            if (y === today.getFullYear()) opt.selected = true;
+            yearSel.appendChild(opt);
+        }
+        let selectedDate = new Date(today);
+        function showDetail(date) {
+            const ev = eventOn(date);
+            const white = isWhiteDay(date);
+            const tags = [];
+            if (ev) tags.push(BN ? ev.bn : ev.en);
+            if (white) tags.push(BN ? 'আয়্যামুল বীজ (সাদা দিন)' : 'Ayyam al-Bid (white day)');
+            document.getElementById('day-detail').innerHTML =
+                `<strong>${fmtGreg(date)}</strong><br>` +
+                (BN ? 'বাংলা: ' : 'Bengali: ') + fmtBangla(date) + '<br>' +
+                (BN ? 'হিজরি: ' : 'Hijri: ') + fmtHijri(date) +
+                (tags.length ? `<br><span style="color:var(--accent-gold);font-weight:700;">${tags.join(' · ')}</span>` : '');
+        }
+        function renderMonth() {
+            const year = parseInt(yearSel.value, 10);
+            const month = parseInt(monthSel.value, 10);
+            const first = new Date(year, month - 1, 1);
+            const daysInMonth = new Date(year, month, 0).getDate();
+            const startDow = first.getDay();
+            const headLabels = BN ? ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহ', 'শুক্র', 'শনি'] : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+            let html = headLabels.map(l => `<div class="cal-head">${l}</div>`).join('');
+            for (let i = 0; i < startDow; i++) html += '<div class="cal-empty"></div>';
+            for (let day = 1; day <= daysInMonth; day++) {
+                const d = new Date(year, month - 1, day);
+                const h = hijriParts(d);
+                const isToday = daysUntil(today, d) === 0;
+                const isSel = daysUntil(selectedDate, d) === 0;
+                const ev = eventOn(d);
+                html += `<button type="button" role="gridcell" class="cal-cell${isToday ? ' today' : ''}${isSel ? ' selected' : ''}${ev ? ' eventday' : ''}" data-y="${year}" data-m="${month}" data-d="${day}" aria-label="${fmtGreg(d)} — ${fmtHijri(d)}">
+                    <span class="cal-g">${BN ? bnNum(day) : day}</span><span class="cal-h">${BN ? bnNum(h.day) : h.day}</span></button>`;
+            }
+            document.getElementById('cal-grid').innerHTML = html;
+            document.querySelectorAll('.cal-cell').forEach(cell => {
+                cell.addEventListener('click', () => {
+                    selectedDate = new Date(parseInt(cell.dataset.y, 10), parseInt(cell.dataset.m, 10) - 1, parseInt(cell.dataset.d, 10));
+                    document.querySelectorAll('.cal-cell.selected').forEach(c => c.classList.remove('selected'));
+                    cell.classList.add('selected');
+                    showDetail(selectedDate);
+                });
+            });
+        }
+        monthSel.addEventListener('change', renderMonth);
+        yearSel.addEventListener('change', renderMonth);
+        document.getElementById('today-btn').addEventListener('click', () => {
+            const t = new Date();
+            monthSel.value = String(t.getMonth() + 1);
+            yearSel.value = String(t.getFullYear());
+            selectedDate = t;
+            renderMonth();
+            showDetail(t);
+        });
+        renderMonth();
+        showDetail(selectedDate);
+
+    </script>
+</body>
+</html>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jannah-toolkit-v69';
+const CACHE_NAME = 'jannah-toolkit-v70';
 
 const ASSETS = [
     './',
@@ -38,6 +38,8 @@ const ASSETS = [
     './bn/qibla/index.html',
     './en/journey/index.html',
     './bn/journey/index.html',
+    './en/hijri-calendar/index.html',
+    './bn/hijri-calendar/index.html',
     './en/duas/quranic-duas.html',
     './bn/duas/quranic-duas.html',
     './en/parenting/index.html',
