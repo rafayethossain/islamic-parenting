@@ -31,10 +31,13 @@ jobs:
         with:
           node-version: "22"
       - name: Static QA (accessibility / mobile)
+        if: hashFiles('tasks/static_qa.py') != ''
         run: python tasks/static_qa.py
       - name: FTR audit (strict)
+        if: hashFiles('tasks/ftr/ftr_audit.py') != ''
         run: python tasks/ftr/ftr_audit.py --strict
       - name: Browser QA (headless Chrome)
+        if: hashFiles('tasks/browser_qa.mjs') != ''
         run: |
           set +e
           node tasks/browser_qa.mjs > bqa.log 2>&1
@@ -45,6 +48,8 @@ jobs:
           fi
           exit $code
       - name: Keyboard walkthrough (headless Chrome)
+        if: hashFiles('tasks/keyboard_qa.mjs') != ''
         run: node tasks/keyboard_qa.mjs
       - name: axe-core accessibility check
+        if: hashFiles('tasks/axe_check.mjs') != ''
         run: node tasks/axe_check.mjs

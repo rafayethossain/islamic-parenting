@@ -1,78 +1,76 @@
 # Raising Children of Jannah | জান্নাতের সন্তান গড়ে তোলা
 
-A comprehensive Islamic Parenting Platform and PWA (Progressive Web App) providing a Prophetic blueprint for character development, prayer training, and digital resilience.
+A bilingual (English/Bengali) Islamic parenting PWA: a complete family toolkit where parents learn while teaching their children — parenting, salat, siyam, duas, Qur'an reading with audio, prayer times, hadith library, Hijri calendar, adhkar counter, qibla finder and a personal progress dashboard.
 
-## 🌟 Modules
+Live site: [rafayethossain.github.io/islamic-parenting](https://rafayethossain.github.io/islamic-parenting)
 
-The platform is designed as a modular hub, currently featuring:
+Current release: 1.0.78 / jannah-toolkit-v83
 
-1.  **Parenting Blueprint**: An 8-pillar guide to nurturing honest and resilient children using Prophetic psychology.
-2.  **Prayer Training (Salat)**: A child-centric toolkit designed to help 7-10 year olds build a loving connection with Allah through Salat.
-3.  **Fasting & Siyam**: A comprehensive 10-module guide for children and parents to experience the spiritual beauty of Ramadan, including interactive trackers and quick-action toolkits.
+## Modules
 
-## ✨ Features
+1. **Parenting Blueprint** — 8 pillars, family character toolkit, troubleshooting, plus **Little Steps** (ages 3–6 picture routines). Every long chapter has an in-page TOC and a 3-step pillar diagram.
+2. **Salat (Prayer Training, ages 7–10)** — step-by-step modules with diagrams, wudu and salah posture flows.
+3. **Siyam (Fasting & Ramadan)** — fasting-day timeline, Ramadan tracker, quick toolkit.
+4. **Dua & Dhikr** — daily duas with Arabic, pronunciation and meaning, plus **74 Qur'anic duas** organized by prophet/figure (Yunus, Adam, Ibrahim, Musa, Luqman and more) with short contexts.
+5. **Qur'an** — all 114 surahs: Uthmani Arabic, Bengali (Taisirul Quran) / English (Saheeh International) translation, Roman/Bengali pronunciation on the BN page, and per-ayah recitation audio. Opened surahs stay cached offline.
+6. **Prayer Times** — today's waqts with live countdown, current-waqt window (valid until), sun-path, month calendar for any month/year, Bangladesh cities + GPS location, and in-app waqt alerts.
+7. **Hadith Library** — Sahih al-Bukhari, Sahih Muslim, Sunan Abu Dawud, Jami' at-Tirmidhi, Sunan an-Nasa'i, Sunan Ibn Majah, Muwatta Malik, Riyad as-Salihin: Arabic + Bengali + English, chapter browsing, daily hadith, bookmarks.
+8. **Hijri Calendar** — Gregorian, Bengali and Hijri dates together (offline), Islamic events with countdowns, white days (Ayyam al-Bid).
+9. **Azkar & Tasbeeh** — tap counter with targets, daily/total counts saved on device.
+10. **Qibla Finder** — bearing and distance to the Ka'bah from GPS or city, live compass dial.
+11. **My Journey** — your progress across parenting steps, habit streak, bookmarks and adhkar in one dashboard.
 
--   **Multi-Module Platform**: A card-based "Main Hub" for selecting different toolkits.
--   **Dual Language Support**: Full content available in English (`en/`) and Bengali (`bn/`).
--   **PWA Ready**: Offline-first experience; installable on mobile and desktop.
--   **Child-Centric UI**: Interactive Tajwid guides, "Fun Facts" for kids, and "Pro-Tips" for parents.
--   **Smart Redirection**: Remembers language preferences and defaults to Bengali for first-time visitors.
--   **Dark Mode**: Eye-friendly reading with specialized themes for each module (Emerald for Siyam, Navy for Salat).
+## Features
 
-## 📂 Project Structure
+- **Guided landing (mobile-first)**: pick-your-path cards (ages 3–6, ages 7+ learning, daily practice), a live prayer widget on the hub, and a continue-progress strip for returning parents.
+- **Mobile bottom navigation** (thumb reach) plus sidebar navigation on larger screens; safe-area aware.
+- **Royal Lavender & Modern Gold theme** (portfolio Deep Lavender & Sand palette) in light and dark, WCAG 2.2 AA contrast targets, visible focus, skip link, reduced-motion respected.
+- **PWA ready**: installable, offline precache for pages/app shell, runtime cache for opened API/audio content, explicit "Refresh Now" update flow (`version.json` is the source of truth and is never cached).
+- **Private by design**: no accounts, no analytics, no tracking. Progress, streaks, bookmarks and preferences live only in your browser's localStorage.
+- **Time-aware prayer hero**: the sky theme follows dawn/day/sunset/night with a sun-glow and stars after Maghrib.
+
+## Project Structure
 
 ```text
-├── index.html              # Language Redirector
-├── manifest.webmanifest    # PWA Configuration
-├── sw.js                   # Service Worker (Offline Caching)
-├── sitemap.xml             # Search Engine Optimization
-├── bn/                     # Bengali Module Hub
-│   ├── index.html          # Hub Page (Cards)
-│   ├── assets/             # Bengali-specific assets (CSS, JS, Icons)
-│   ├── parenting/          # Parenting Blueprint Module
-│   ├── salat/              # Salat Training Toolkit Module
-│   └── siyam/              # Siyam & Ramadan Module
-├── en/                     # English Module Hub
-│   ├── index.html          # Hub Page (Cards)
-│   ├── assets/             # English-specific assets (CSS, JS, Icons)
-│   ├── parenting/          # Parenting Blueprint Module
-│   ├── salat/              # Salat Training Toolkit Module
-│   └── siyam/              # Siyam & Ramadan Module
-└── version.json            # PWA Version Tracking
+├── index.html                  # Language redirector (defaults to Bengali)
+├── manifest.webmanifest        # PWA configuration
+├── sw.js                       # Service worker (precache + runtime cache)
+├── version.json                # Release marker (bumped with sw.js CACHE_NAME)
+├── sitemap.xml                 # 112 URLs with <lastmod> (regenerate with the local harness)
+├── robots.txt                  # Crawl rules (+ sitemap reference)
+├── update-version.ps1          # Release bumper (version.json + sw.js)
+├── en/                         # English (assets/ + 11 module folders)
+└── bn/                         # Bengali (assets/ + 11 module folders)
 ```
 
-## 🛠️ Maintenance
+Module folders (both languages): `parenting/`, `salat/`, `siyam/`, `duas/`, `quran/`, `prayer-times/`, `hadith/`, `hijri-calendar/`, `azkar/`, `qibla/`, `journey/`.
 
-### Adding a New Module (e.g., Siyam)
-1.  Create `en/siyam/` and `bn/siyam/` directories.
-2.  Add a new Card link to the Hub pages (`en/index.html` and `bn/index.html`).
-3.  Update the `sw.js` with the new file paths for offline caching.
-4.  Update the `sitemap.xml` with the new module URLs.
-5.  Follow the established HTML template (Sidebar + Main Content) for consistency.
+## Data Sources & Attribution
 
-### Triggering Content Synchronization
-To ensure users receive the latest content updates, follow these steps after making changes:
+- Qur'an text, translations and transliteration: [Quran.com API](https://api.quran.com) (Bengali: Taisirul Quran — Tawheed Publication; English: Saheeh International).
+- Recitation audio: Islamic Network CDN via AlQuran Cloud (Mishary Rashid Alafasy, per-ayah MP3).
+- Prayer times: [Aladhan API](https://aladhan.com) (University of Islamic Sciences, Karachi; Hanafi) — local mosque timetables remain authoritative.
+- Hadith texts: Fawaz Ahmed hadith-api via jsDelivr (Arabic, Bengali and English editions aligned by hadith number).
+- Fonts: Google Fonts (Inter, Merriweather, Playfair Display; Noto Sans/Serif Bengali, Hind Siliguri).
 
-1.  **Run the Update Script**:
-    Open your terminal in the root directory and run this exact command:
-    ```powershell
-    powershell -ExecutionPolicy Bypass -File ./update-version.ps1
-    ```
-    *Note: If you just type the filename, Windows might open it in Notepad instead of running it.*
-    
-    This script automatically:
-    - Increments the version in `version.json`.
-    - Updates the `last_updated` timestamp.
-    - Increments the `CACHE_NAME` in `sw.js`.
-2.  **Commit and Push**:
-    Commit the changes to `version.json`, `sw.js`, and your content files, then push to GitHub.
-3.  **Automatic Detection**:
-    The PWA will detect the new version (either on page load, via the 1-hour poll, or when coming back online) and prompt the user with a "Refresh Now" notification.
+## Maintenance
 
-### Technical Implementation Details
-- **Stale-While-Revalidate**: Assets are served from cache immediately while being updated in the background.
-- **version.json**: Acts as the remote source of truth; specifically excluded from Service Worker caching.
-- **Immediate Activation**: New Service Workers install and wait; the page shows a Refresh Now prompt, and only then does the waiting worker receive `skipWaiting` (with `clients.claim` on activation).
+### Adding or changing content
+1. Edit pages in both `en/` and `bn/` following the existing templates (sidebar + main content, `phrase-card` pattern for duas/hadith).
+2. For new pages: add hub card links, precache entries in `sw.js`, and regenerate `sitemap.xml`.
+3. Run the local QA harness (see Development below), then bump the release:
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File ./update-version.ps1
+   ```
+   This increments `version.json` and the `CACHE_NAME` in `sw.js` together. Commit and push; installed users get a "Refresh Now" prompt.
+
+### Development & QA (local-only harness)
+The QA scripts, plans, audits and reports live in a local `tasks/` folder that is **not published** to this repository (owner decision: working documents stay private). The `QA` GitHub workflow guards every harness step with `hashFiles('tasks/...')`, so CI stays green and simply skips those steps on a fresh clone.
+
+### Technical notes
+- **Stale-While-Revalidate** for the app shell; Quran/Prayer/Hadith API responses and audio are runtime-cached so opened content survives offline.
+- **version.json** is excluded from SW caching (network-first) and drives the update prompt.
+- New service workers install and wait; the page shows "Refresh Now", and only then does the waiting worker receive `skipWaiting`.
 
 ## 📝 Changelog
 

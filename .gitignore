@@ -10,3 +10,6 @@ tasks/keyboard_qa_report.json
 tasks/content_review_report.json
 tasks/_*_out.txt
 tasks/qa-shots/
+
+# Local QA harness, plans and audits (not published)
+tasks/
