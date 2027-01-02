@@ -60,7 +60,7 @@
                 <div id="quran-basmala"></div>
                 <div id="ayah-list"></div>
 
-                <p style="font-size:0.85rem;color:var(--text-muted);">টেক্সট ও অনুবাদ: Quran.com API (বাংলা: Taisirul Quran, Tawheed Publication)। অডিও: Mishary Rashid Alafasy-এর আয়াতভিত্তিক তিলাওয়াত (Islamic Network CDN), অনলাইনে স্ট্রিম হয়; খোলা সুরা অ্যাপ ক্যাশে থাকে।</p>
+                <p style="font-size:0.85rem;color:var(--text-muted);">টেক্সট ও অনুবাদ: Quran.com API (বাংলা: Taisirul Quran, Tawheed Publication)। বাংলা উচ্চারণ আরবি টেক্সট থেকে স্বয়ংক্রিয়ভাবে তৈরি (আনুমানিক) — শুদ্ধ উচ্চারণের জন্য অডিও শুনুন। অডিও: Mishary Rashid Alafasy-এর আয়াতভিত্তিক তিলাওয়াত (Islamic Network CDN), অনলাইনে স্ট্রিম হয়; খোলা সুরা অ্যাপ ক্যাশে থাকে।</p>
 
                 <div class="nav-footer">
                     <a href="index.html" class="btn">← সব সুরা</a>
@@ -89,6 +89,33 @@
         let currentIdx = -1;
         let playingAll = false;
 
+        function cleanHtml(t) { return (t || '').replace(/<[^>]+>/g, ''); }
+        // Bengali uccharon generated from the Arabic text (letter+diacritic rules).
+        // Approximation aid only — listen to the audio for exact pronunciation.
+        function toBnUccharon(roman) {
+            const DIGRAPH = {kh:'খ', gh:'গ', sh:'শ', dh:'য', th:'স'};
+            const CONS = {b:'ব', t:'ত', j:'জ', h:'হ', d:'দ', r:'র', z:'য', s:'স', f:'ফ', q:'ক্ব', k:'ক', l:'ল', m:'ম', n:'ন', v:'ভ', p:'প', g:'গ', w:'ওয়', y:'ইয়', c:'স'};
+            const V_START = {a:'আ', i:'ই', u:'উ', e:'এ'};
+            const V_MID = {a:'া', i:'ি', u:'ু', e:'ে'};
+            const LONG_START = {'aa':'আ', 'ee':'ঈ', 'oo':'ঊ', 'ai':'আই', 'au':'আউ', 'ay':'আয়', 'ey':'এই'};
+            const LONG_MID = {'aa':'া', 'ee':'ী', 'oo':'ু', 'ai':'াই', 'au':'াউ', 'ay':'ায়', 'ey':'েই'};
+            return (roman || '').split(/\s+/).filter(Boolean).map(word => {
+                const w = word.toLowerCase().replace(/[^a-z'-]/g, '');
+                let out = '', i = 0, start = true;
+                while (i < w.length) {
+                    const two = w.substr(i, 2);
+                    if (two === 'yy') { out += start ? 'ইয়' : 'য়্য'; i += 2; start = false; continue; }
+                    if (LONG_START[two]) { out += start ? LONG_START[two] : LONG_MID[two]; i += 2; start = false; continue; }
+                    if (DIGRAPH[two]) { out += DIGRAPH[two]; i += 2; start = false; continue; }
+                    const c = w[i];
+                    if (c === "'" || c === '-') { i++; continue; }
+                    if ('aeiou'.includes(c)) { out += start ? V_START[c] : V_MID[c]; i++; start = false; continue; }
+                    if (CONS[c]) { out += CONS[c]; i++; start = false; continue; }
+                    i++;
+                }
+                return out;
+            }).join(' ');
+        }
         function setStatus(msg) { statusEl.textContent = msg; }
         function markPlaying(idx) {
             document.querySelectorAll('.ayah-card.playing').forEach(c => c.classList.remove('playing'));
@@ -151,8 +178,9 @@
                     const trs = v.translations || [];
                     const clean = (t) => (t || '').replace(/<[^>]+>/g, '');
                     const tr = clean((trs.find(t => t.resource_id === TID) || trs[0] || {}).text);
-                    const uc = clean((trs.find(t => t.resource_id === 57) || {}).text);
-                    const ucLabel = lang === 'bn' ? 'উচ্চারণ (Roman): ' : 'Pronunciation (Roman): ';
+                    const ucRoman = clean((trs.find(t => t.resource_id === 57) || {}).text);
+                    const uc = lang === 'bn' ? toBnUccharon(ucRoman) : ucRoman;
+                    const ucLabel = lang === 'bn' ? 'উচ্চারণ: ' : 'Pronunciation (Roman): ';
                     return `<article class="ayah-card" id="ayah-${v.verse_number}">
                         <div class="ayah-top">
                             <span class="ayah-num">${lang === 'bn' ? 'আয়াত' : 'Ayah'} ${v.verse_number}</span>
