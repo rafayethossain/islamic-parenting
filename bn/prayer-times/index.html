@@ -82,6 +82,18 @@
                     <div class="prayer-list" id="today-list"></div>
                 </section>
 
+                                <section id="sunpath">
+                    <h2>আজ সূর্যের পথ</h2>
+                    <p>ফজর থেকে ইশা পর্যন্ত সূর্যের চাপের ওপর — সোনালিটি এখন।</p>
+                    <svg class="diagram-svg" viewBox="0 0 800 210" role="img" aria-label="আজ সূর্যের পথে নামাজের চিহ্ন" style="width:100%;height:auto;display:block;">
+                        <path d="M60 175 A 340 340 0 0 1 740 175" fill="none" stroke="var(--accent-gold)" stroke-width="3" stroke-dasharray="7 6"/>
+                        <line x1="30" y1="175" x2="770" y2="175" stroke="var(--border-strong)" stroke-width="2"/>
+                        <g id="sun-markers"></g>
+                        <circle id="sun-now" r="10" fill="var(--accent-gold)" stroke="var(--surface)" stroke-width="3" style="display:none;"/>
+                    </svg>
+                    <p class="quran-status" id="sunpath-status" role="status"></p>
+                </section>
+
                 <section id="month">
                     <h2>মাসের ক্যালেন্ডার</h2>
                     <p>পুরো বছরের যেকোনো মাস দেখুন — বছর ও মাস বদলালেই ক্যালেন্ডার বদলাবে।</p>
@@ -304,6 +316,41 @@
             const j = await res.json();
             return j.data;
         }
+        
+        function renderSunPath() {
+            const g = document.getElementById('sun-markers');
+            if (!g || !todayTimings) return;
+            const start = atTime(new Date(), todayTimings.Fajr).getTime();
+            const end = atTime(new Date(), todayTimings.Maghrib).getTime();
+            const cx = 400, cy = 175, r = 340;
+            const point = (frac) => {
+                const a = Math.PI * (1 - Math.max(0, Math.min(1, frac)));
+                return { x: cx + r * Math.cos(a), y: cy - r * Math.sin(a) };
+            };
+            const keys = ['Sunrise', 'Dhuhr', 'Asr', 'Maghrib'];
+            let html = '';
+            for (const key of ['Fajr', ...keys]) {
+                const t = atTime(new Date(), todayTimings[key]).getTime();
+                const p = point((t - start) / (end - start));
+                html += `<circle cx="${p.x}" cy="${p.y}" r="6" fill="var(--accent-green)" stroke="var(--surface)" stroke-width="2"/>`;
+                html += `<text x="${p.x}" y="${p.y - 14}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accent-green)" font-family="Inter,sans-serif">${waqtName(key)}</text>`;
+            }
+            g.innerHTML = html;
+            const nowDot = document.getElementById('sun-now');
+            const fracNow = (Date.now() - start) / (end - start);
+            if (fracNow >= 0 && fracNow <= 1) {
+                const p = point(fracNow);
+                nowDot.setAttribute('cx', p.x);
+                nowDot.setAttribute('cy', p.y);
+                nowDot.style.display = '';
+            } else {
+                nowDot.style.display = 'none';
+            }
+            const status = document.getElementById('sunpath-status');
+            if (status) status.textContent = BN
+                ? `সূর্যাস্ত (মাগরিব) ${todayTimings.Maghrib} · দিনের দৈর্ঘ্য ${Math.round((end - start) / 3600000)} ঘণ্টা`
+                : `Sunset (Maghrib) ${todayTimings.Maghrib} · daylight ${Math.round((end - start) / 3600000)} hours`;
+        }
         async function loadToday() {
             try {
                 const today = new Date();
@@ -315,6 +362,7 @@
                     : `${hijri.day} ${hijri.month.en} ${hijri.year} AH`;
                 todayDateEl.textContent = today.toLocaleDateString(BN ? 'bn-BD' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + hijriText;
                 renderToday();
+                renderSunPath();
                 // tomorrow Fajr (for countdown after Isha)
                 const tomorrow = new Date(today);
                 tomorrow.setDate(tomorrow.getDate() + 1);
