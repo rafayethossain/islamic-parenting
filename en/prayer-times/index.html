@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#412F6B">
+    <title>Prayer Times | Raising Children of Jannah</title>
+    <meta name="description" content="Today’s prayer times with live countdown, month calendar and waqt alerts for cities in Bangladesh.">
+    <link rel="canonical" href="https://rafayethossain.github.io/islamic-parenting/en/prayer-times/index.html">
+    <link rel="alternate" hreflang="en" href="https://rafayethossain.github.io/islamic-parenting/en/prayer-times/index.html">
+    <link rel="alternate" hreflang="bn" href="https://rafayethossain.github.io/islamic-parenting/bn/prayer-times/index.html">
+    <link rel="alternate" hreflang="x-default" href="https://rafayethossain.github.io/islamic-parenting/bn/prayer-times/index.html">
+    <meta property="og:title" content="Prayer Times | Raising Children of Jannah">
+    <meta property="og:description" content="Today’s prayer times with live countdown, month calendar and waqt alerts for cities in Bangladesh.">
+    <meta property="og:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <meta property="og:url" content="https://rafayethossain.github.io/islamic-parenting/en/prayer-times/index.html">
+    <meta property="og:type" content="article">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prayer Times | Raising Children of Jannah">
+    <meta name="twitter:description" content="Today’s prayer times with live countdown, month calendar and waqt alerts for cities in Bangladesh.">
+    <meta name="twitter:image" content="https://rafayethossain.github.io/islamic-parenting/en/assets/icons/icon-512.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@700&family=Merriweather:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/icons/favicon-32.png">
+    <link rel="manifest" href="../../manifest.webmanifest">
+    <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h2>Prayer Times</h2>
+            <div class="lang-switch"><a href="../../bn/prayer-times/index.html">বাংলা</a></div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="../../en/index.html">🏠 Back to Main Hub</a></li>
+                    <li><a href="index.html" class="active">Prayer Times</a></li>
+                    <li><a href="../en/salat/index.html">Learn Salat module</a></li>
+                    <li><a href="../en/duas/prayer.html">Du'as before & after prayer</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <article class="reading-column">
+                <header>
+                    <p style="text-transform: uppercase; font-family: var(--font-ui); font-size: 0.85rem; letter-spacing: 2px; color: var(--accent-gold); font-weight: 600;">Salah</p>
+                    <h1>Prayer Times</h1>
+                    <p class="subtitle" style="font-size: 1.4rem; margin-top: -1rem; color: var(--text-color); font-style: italic;">Today’s waqts, countdown to the next prayer, and the month calendar</p>
+                </header>
+
+                <hr style="margin: 3rem 0; border: none; border-top: 1px solid var(--border-color);">
+
+                <div class="prayer-controls">
+                    <div>
+                        <label for="city-select">City</label>
+                        <select id="city-select"><option value="Dhaka">Dhaka</option><option value="Chattogram">Chattogram</option><option value="Khulna">Khulna</option><option value="Rajshahi">Rajshahi</option><option value="Sylhet">Sylhet</option><option value="Barishal">Barishal</option><option value="Rangpur">Rangpur</option><option value="Mymensingh">Mymensingh</option><option value="Cumilla">Cumilla</option><option value="Narayanganj">Narayanganj</option><option value="Gazipur">Gazipur</option><option value="Cox's Bazar">Cox's Bazar</option><option value="Bogura">Bogura</option><option value="Jashore">Jashore</option></select>
+                    </div>
+                    <button class="prayer-alert-btn" id="alert-btn" type="button">Enable waqt alerts</button>
+                </div>
+                <p class="quran-status" id="alert-status" role="status"></p>
+
+                <div class="prayer-hero">
+                    <div class="prayer-next-label" id="next-label">Loading…</div>
+                    <div class="prayer-countdown" id="countdown">--:--:--</div>
+                    <div class="quran-status" id="today-date"></div>
+                </div>
+
+                <section id="today">
+                    <h2>Today’s Waqt</h2>
+                    <div class="prayer-list" id="today-list"></div>
+                </section>
+
+                <section id="month">
+                    <h2>Month Calendar</h2>
+                    <p>Browse any month of the year — change the month or year and the calendar updates.</p>
+                    <div class="prayer-controls">
+                        <div>
+                            <label for="month-select">Month</label>
+                            <select id="month-select"></select>
+                        </div>
+                        <div>
+                            <label for="year-select">Year</label>
+                            <select id="year-select"></select>
+                        </div>
+                    </div>
+                    <div class="prayer-table-wrap" role="region" aria-label="Monthly timetable" tabindex="0">
+                        <table class="prayer-table" id="month-table"></table>
+                    </div>
+                    <p class="quran-status" id="month-status" role="status">Loading…</p>
+                </section>
+
+                <p style="font-size:0.85rem;color:var(--text-muted);">Calculation: University of Islamic Sciences, Karachi (Hanafi) via the Aladhan API. Times may differ by a few minutes from the Islamic Foundation timetable — your local mosque’s time is final. Alerts work while the app/tab is open.</p>
+
+                <div class="nav-footer">
+                    <span></span>
+                    <a href="../../en/index.html" class="btn">Main Hub →</a>
+                </div>
+            </article>
+        </main>
+    </div>
+
+    <button class="theme-toggle" id="theme-btn" aria-label="Toggle Dark Mode">🌓</button>
+
+    <script src="../assets/js/main.js"></script>
+    <script>
+
+        const lang = document.documentElement.lang || 'en';
+        const BN = lang === 'bn';
+        const WAQTS = [
+            ['Fajr', 'Fajr', 'ফজর'],
+            ['Sunrise', 'Sunrise', 'সূর্যোদয়'],
+            ['Dhuhr', 'Dhuhr', 'যোহর'],
+            ['Asr', 'Asr', 'আসর'],
+            ['Maghrib', 'Maghrib', 'মাগরিব'],
+            ['Isha', 'Isha', 'ইশা']
+        ];
+        const HIJRI_BN = ['মুহররম', 'সফর', 'রবিউল আউয়াল', 'রবিউস সানি', 'জমাদিউল আউয়াল', 'জমাদিউস সানি', 'রজব', 'শাবান', 'রমজান', 'শাওয়াল', 'জিলকদ', 'জিলহজ্জ'];
+        const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const MONTHS_BN = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+        const citySel = document.getElementById('city-select');
+        const monthSel = document.getElementById('month-select');
+        const yearSel = document.getElementById('year-select');
+        const todayList = document.getElementById('today-list');
+        const nextLabel = document.getElementById('next-label');
+        const countdownEl = document.getElementById('countdown');
+        const todayDateEl = document.getElementById('today-date');
+        const monthStatus = document.getElementById('month-status');
+        const alertBtn = document.getElementById('alert-btn');
+        const alertStatus = document.getElementById('alert-status');
+        let todayTimings = null;
+        let tomorrowFajr = null;
+        let alertTimer = null;
+        let tickTimer = null;
+
+        const savedCity = localStorage.getItem('prayer_city');
+        if (savedCity && [...citySel.options].some(o => o.value === savedCity)) citySel.value = savedCity;
+        const now0 = new Date();
+        for (let m = 1; m <= 12; m++) {
+            const opt = document.createElement('option');
+            opt.value = m;
+            opt.textContent = BN ? MONTHS_BN[m - 1] : MONTHS_EN[m - 1];
+            if (m === now0.getMonth() + 1) opt.selected = true;
+            monthSel.appendChild(opt);
+        }
+        for (let y = now0.getFullYear() - 1; y <= now0.getFullYear() + 2; y++) {
+            const opt = document.createElement('option');
+            opt.value = y;
+            opt.textContent = y;
+            if (y === now0.getFullYear()) opt.selected = true;
+            yearSel.appendChild(opt);
+        }
+
+        function fmtDate(d) {
+            const dd = String(d.getDate()).padStart(2, '0');
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            return `${dd}-${mm}-${d.getFullYear()}`;
+        }
+        function atTime(dateObj, hhmm) {
+            const [h, m] = String(hhmm).split(':').map(Number);
+            const d = new Date(dateObj);
+            d.setHours(h, m, 0, 0);
+            return d;
+        }
+        function waqtName(key) {
+            const w = WAQTS.find(x => x[0] === key);
+            return BN ? w[2] : w[1];
+        }
+        function nextAndCurrent(now) {
+            if (!todayTimings) return null;
+            let current = null;
+            for (const [key] of WAQTS) {
+                const t = atTime(now, todayTimings[key]);
+                if (t > now) return { nextKey: key, nextAt: t, currentKey: current };
+                current = key;
+            }
+            return { nextKey: 'Fajr', nextAt: tomorrowFajr, currentKey: 'Isha' };
+        }
+        function renderToday() {
+            if (!todayTimings) return;
+            const now = new Date();
+            const nc = nextAndCurrent(now);
+            todayList.innerHTML = WAQTS.map(([key]) => `
+                <div class="prayer-row${nc && nc.currentKey === key ? ' current' : ''}">
+                    <span>${waqtName(key)}${nc && nc.currentKey === key ? ' ●' : ''}</span>
+                    <span class="ptime">${todayTimings[key]}</span>
+                </div>`).join('');
+            if (nc && nc.nextAt) {
+                nextLabel.textContent = (BN ? 'পরবর্তী নামাজ: ' : 'Next: ') + waqtName(nc.nextKey) + ' · ' + todayTimings[nc.nextKey];
+            }
+        }
+        function tick() {
+            const now = new Date();
+            const nc = nextAndCurrent(now);
+            if (!nc || !nc.nextAt) return;
+            let diff = Math.max(0, Math.floor((nc.nextAt - now) / 1000));
+            const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+            const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+            const s = String(diff % 60).padStart(2, '0');
+            countdownEl.textContent = `${h}:${m}:${s}`;
+            if (diff === 0) { renderToday(); scheduleAlert(); }
+        }
+        async function fetchTimings(dateStr) {
+            const city = citySel.value;
+            const url = `https://api.aladhan.com/v1/timingsByCity/${dateStr}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const j = await res.json();
+            return j.data;
+        }
+        async function loadToday() {
+            try {
+                const today = new Date();
+                const data = await fetchTimings(fmtDate(today));
+                todayTimings = data.timings;
+                const hijri = data.date.hijri;
+                const hijriText = BN
+                    ? `${hijri.day} ${HIJRI_BN[hijri.month.number - 1]} ${hijri.year} হিজরি`
+                    : `${hijri.day} ${hijri.month.en} ${hijri.year} AH`;
+                todayDateEl.textContent = today.toLocaleDateString(BN ? 'bn-BD' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + ' · ' + hijriText;
+                renderToday();
+                // tomorrow Fajr (for countdown after Isha)
+                const tomorrow = new Date(today);
+                tomorrow.setDate(tomorrow.getDate() + 1);
+                try {
+                    const tData = await fetchTimings(fmtDate(tomorrow));
+                    tomorrowFajr = atTime(tomorrow, tData.timings.Fajr);
+                } catch (e) { tomorrowFajr = null; }
+                renderToday();
+                if (tickTimer) clearInterval(tickTimer);
+                tickTimer = setInterval(tick, 1000);
+                tick();
+                scheduleAlert();
+            } catch (e) {
+                nextLabel.textContent = BN ? 'সময় লোড হয়নি — ইন্টারনেট সংযোগ দেখুন।' : 'Could not load times — check your connection.';
+            }
+        }
+        async function loadMonth() {
+            const year = yearSel.value;
+            const month = monthSel.value;
+            monthStatus.textContent = BN ? 'লোড হচ্ছে…' : 'Loading…';
+            try {
+                const city = citySel.value;
+                const url = `https://api.aladhan.com/v1/calendarByCity/${year}/${month}?city=${encodeURIComponent(city)}&country=Bangladesh&method=1&school=1`;
+                const res = await fetch(url);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const j = await res.json();
+                const days = j.data || [];
+                const todayStr = fmtDate(new Date());
+                const head = `<thead><tr><th>${BN ? 'তারিখ' : 'Date'}</th>${WAQTS.map(([, en, bn]) => `<th>${BN ? bn : en}</th>`).join('')}</tr></thead>`;
+                const rows = days.map(d => {
+                    const g = d.date.gregorian;
+                    const iso = `${g.year}-${String(g.month.number).padStart(2, '0')}-${String(g.day).padStart(2, '0')}`;
+                    const isToday = fmtDate(new Date()) === `${g.day}-${String(g.month.number).padStart(2, '0')}-${g.year}`;
+                    return `<tr${isToday ? ' class="today-row"' : ''}><td>${g.day} ${BN ? MONTHS_BN[g.month.number - 1] : MONTHS_EN[g.month.number - 1]}</td>${WAQTS.map(([k]) => `<td>${d.timings[k]}</td>`).join('')}</tr>`;
+                }).join('');
+                document.getElementById('month-table').innerHTML = head + '<tbody>' + rows + '</tbody>';
+                monthStatus.textContent = days.length + (BN ? ' দিন' : ' days');
+            } catch (e) {
+                monthStatus.textContent = BN ? 'ক্যালেন্ডার লোড হয়নি — আবার চেষ্টা করুন।' : 'Calendar could not load — please retry.';
+            }
+        }
+        function scheduleAlert() {
+            if (alertTimer) { clearTimeout(alertTimer); alertTimer = null; }
+            if (!('Notification' in window) || Notification.permission !== 'granted' || !todayTimings) return;
+            const nc = nextAndCurrent(new Date());
+            if (!nc || !nc.nextAt) return;
+            const delay = Math.max(0, nc.nextAt - new Date());
+            alertTimer = setTimeout(() => {
+                try {
+                    new Notification(BN ? 'নামাজের সময় হয়েছে' : 'Time for prayer', {
+                        body: (BN ? 'এখন ওয়াক্ত: ' : 'Now: ') + waqtName(nc.nextKey)
+                    });
+                } catch (e) { /* notifications unsupported */ }
+                loadToday();
+            }, delay);
+        }
+        function refreshAlertButton() {
+            if (!('Notification' in window)) {
+                alertBtn.disabled = true;
+                alertStatus.textContent = BN ? 'এই ব্রাউজারে সতর্কতা সাপোর্ট নেই।' : 'Alerts are not supported in this browser.';
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                alertBtn.textContent = BN ? 'সতর্কতা চালু আছে ✓' : 'Alerts on ✓';
+                alertStatus.textContent = BN ? 'ওয়াক্তের সময় নোটিফিকেশন আসবে (অ্যাপ খোলা থাকলে)।' : 'You will be notified at waqt (while the app is open).';
+            } else if (Notification.permission === 'denied') {
+                alertBtn.textContent = BN ? 'সতর্কতা ব্লক করা' : 'Alerts blocked';
+                alertStatus.textContent = BN ? 'ব্রাউজার সেটিংস থেকে অনুমতি দিন।' : 'Allow notifications in your browser settings.';
+            }
+        }
+        alertBtn.addEventListener('click', async () => {
+            if (!('Notification' in window)) return;
+            const perm = await Notification.requestPermission();
+            refreshAlertButton();
+            if (perm === 'granted') scheduleAlert();
+        });
+        citySel.addEventListener('change', () => {
+            localStorage.setItem('prayer_city', citySel.value);
+            if (tickTimer) clearInterval(tickTimer);
+            loadToday();
+            loadMonth();
+        });
+        monthSel.addEventListener('change', loadMonth);
+        yearSel.addEventListener('change', loadMonth);
+        refreshAlertButton();
+        loadToday();
+        loadMonth();
+
+    </script>
+</body>
+</html>
